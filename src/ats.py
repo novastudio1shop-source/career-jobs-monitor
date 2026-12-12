@@ -22,28 +22,51 @@ class NotFound(Exception):
     pass
 
 
-def http_json(url: str, body: dict | None = None):
+# Proxy URLs (Apify Proxy sessions) set by main.py on the platform. Only sources that
+# rate-limit shared cloud IPs (Workday) use them; everything else goes direct.
+PROXIES: list[str] = []
+_proxy_pos = [0]
+
+
+def _opener(use_proxy: bool):
+    if use_proxy and PROXIES:
+        p = PROXIES[_proxy_pos[0] % len(PROXIES)]
+        return urllib.request.build_opener(urllib.request.ProxyHandler({"http": p, "https": p}))
+    return urllib.request.build_opener()
+
+
+def http_json(url: str, body: dict | None = None, use_proxy: bool = False):
+    import time
     headers = {"User-Agent": UA, "Accept": "application/json"}
     data = None
     if body is not None:
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
-    import time
-    for attempt in range(5):
+    tries = 8 if (use_proxy and PROXIES) else 5
+    for attempt in range(tries):
         req = urllib.request.Request(url, data=data, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            with _opener(use_proxy).open(req, timeout=TIMEOUT) as r:
                 return json.loads(r.read().decode("utf-8", "replace"))
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 raise NotFound(url) from e
-            if e.code in (429, 503) and attempt < 4:
-                # be polite to rate limits: honor Retry-After, else back off 2, 4, 8, 16 s
+            if e.code in (429, 503) and attempt < tries - 1:
+                if use_proxy and PROXIES:
+                    _proxy_pos[0] += 1  # switch to another proxy IP
+                    time.sleep(1 + attempt)
+                    continue
+                # no proxy: honor Retry-After, else back off 2, 4, 8, 16 s
                 try:
                     wait = float(e.headers.get("Retry-After") or 0)
                 except (TypeError, ValueError):
                     wait = 0
                 time.sleep(min(max(wait, 2 ** (attempt + 1)), 30))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if use_proxy and PROXIES and attempt < tries - 1:
+                _proxy_pos[0] += 1
                 continue
             raise
 
@@ -313,6 +336,7 @@ def _wd_split(slug: str):
 
 
 def workday(slug: str, details: bool, limit: int | None = None):
+    import time
     tenant, wd, site = _wd_split(slug)
     host = f"https://{tenant}.{wd}.myworkdayjobs.com"
     api = f"{host}/wday/cxs/{tenant}/{site}"
@@ -320,7 +344,7 @@ def workday(slug: str, details: bool, limit: int | None = None):
     cap = min(limit or 2000, 2000)
     while len(postings) < cap:
         try:
-            data = http_json(api + "/jobs", {"limit": 20, "offset": offset, "searchText": "", "appliedFacets": {}})
+            data = http_json(api + "/jobs", {"limit": 20, "offset": offset, "searchText": "", "appliedFacets": {}}, use_proxy=True)
         except urllib.error.HTTPError as e:
             if offset == 0 and e.code in (400, 401, 403, 422, 500):
                 raise NotFound(slug) from e
@@ -330,6 +354,7 @@ def workday(slug: str, details: bool, limit: int | None = None):
             total = data.get("total") or 0  # Workday only fills 'total' on the first page
         postings.extend(page)
         offset += 20
+        time.sleep(0.25)  # be gentle with Workday
         if not page or offset >= total:
             break
     postings = postings[:cap]
@@ -366,7 +391,7 @@ def workday_enrich(jobs: list[dict]) -> int:
         if not url.startswith(prefix + "/job/"):
             return False
         try:
-            d = http_json(f"{host}/wday/cxs/{tenant}/{site}{url[len(prefix):]}").get("jobPostingInfo") or {}
+            d = http_json(f"{host}/wday/cxs/{tenant}/{site}{url[len(prefix):]}", use_proxy=True).get("jobPostingInfo") or {}
         except Exception:
             return False
         if not d:

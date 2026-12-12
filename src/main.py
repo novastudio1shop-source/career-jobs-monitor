@@ -9,6 +9,7 @@ import re
 
 from apify import Actor
 
+from . import ats as ats_mod
 from .ats import NotFound, fetch_company, matches, parse_target, workday_enrich
 
 EVENT = "job"
@@ -41,6 +42,16 @@ async def main() -> None:
         remote_only = bool(inp.get("remoteOnly", False))
         posted_days = int(inp.get("postedWithinDays") or 0)
         cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=posted_days) if posted_days else None
+
+        # Workday rate-limits shared cloud IPs, so Workday requests go through Apify Proxy
+        # (a few sessions = a few IPs, rotated on HTTP 429). Other systems are fetched directly.
+        if any(parse_target(t)[0] == "workday" for t in targets) and Actor.is_at_home():
+            try:
+                cfg = await Actor.create_proxy_configuration(groups=None)
+                if cfg:
+                    ats_mod.PROXIES[:] = [await cfg.new_url(session_id=f"wd{i}") for i in range(8)]
+            except Exception as e:
+                Actor.log.warning(f"Apify Proxy not available, fetching Workday directly: {e!r}")
 
         seen_store = None
         seen: dict = {}
