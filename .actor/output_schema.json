@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Career page jobs",
+  "description": "Job postings collected from company career pages, one row per job, plus a run summary per company.",
+  "properties": {
+    "jobs": {
+      "type": "string",
+      "title": "Jobs",
+      "description": "One row per job posting with company, title, location, remote flag, department, employment type, salary (when published), posting date, job URL and whether it is new since the last run.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per company: job-board system found, board name, jobs on the board and jobs saved.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

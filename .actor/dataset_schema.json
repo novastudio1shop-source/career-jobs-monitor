@@ -1,24 +1,225 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "company": {
+        "type": "string",
+        "title": "Company",
+        "description": "Company name as shown on the job board.",
+        "example": "Airbnb"
+      },
+      "ats": {
+        "type": "string",
+        "title": "Job-board system",
+        "description": "greenhouse, lever, ashby, workable, smartrecruiters or recruitee.",
+        "example": "greenhouse"
+      },
+      "boardSlug": {
+        "type": "string",
+        "title": "Board name",
+        "description": "The company's board name on that system.",
+        "example": "airbnb"
+      },
+      "jobId": {
+        "type": "string",
+        "title": "Job ID",
+        "description": "The job's ID on the job-board system.",
+        "example": "8394382"
+      },
+      "title": {
+        "type": "string",
+        "title": "Job title",
+        "description": "Job title.",
+        "example": "Senior Software Engineer"
+      },
+      "department": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Department",
+        "description": "Department, when published.",
+        "example": "Engineering"
+      },
+      "team": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Team",
+        "description": "Team, when published.",
+        "example": "Payments"
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Location",
+        "description": "Location text as published.",
+        "example": "Remote - USA"
+      },
+      "country": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Country",
+        "description": "Country, when published.",
+        "example": "US"
+      },
+      "remote": {
+        "type": "boolean",
+        "title": "Remote",
+        "description": "True when the job is marked remote or the location says remote.",
+        "example": true
+      },
+      "employmentType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Employment type",
+        "description": "Full-time, part-time, contract and so on, when published.",
+        "example": "Full-time"
+      },
+      "postedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Posted at",
+        "description": "Date the job was first published (ISO 8601), when available.",
+        "example": "2026-11-16T19:52:32-05:00"
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Updated at",
+        "description": "Last update time, when available.",
+        "example": "2026-12-09T15:52:56-05:00"
+      },
+      "salary": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Salary",
+        "description": "Salary or compensation range, when the company publishes it.",
+        "example": "$211K - $290K"
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Job URL",
+        "description": "Public job page.",
+        "example": "https://careers.airbnb.com/positions/8394382"
+      },
+      "applyUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Apply URL",
+        "description": "Application page.",
+        "example": "https://careers.airbnb.com/positions/8394382"
+      },
+      "descriptionText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Description",
+        "description": "Plain-text job description (only when 'Include full job description' is on).",
+        "example": null
+      },
+      "isNew": {
+        "type": "boolean",
+        "title": "New",
+        "description": "True when this job had not been seen in earlier runs with the same monitor name.",
+        "example": true
+      },
+      "firstSeenAt": {
+        "type": "string",
+        "title": "First seen at",
+        "description": "When this Actor first saw the job.",
+        "example": "2026-12-12T05:27:54Z"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When this run collected the job.",
+        "example": "2026-12-12T05:27:54Z"
+      }
+    },
+    "required": [
+      "company",
+      "ats",
+      "jobId",
+      "title"
+    ]
+  },
   "views": {
     "overview": {
       "title": "Jobs",
-      "transformation": { "fields": ["company", "title", "location", "remote", "department", "employmentType", "salary", "postedAt", "isNew", "url", "ats"] },
+      "transformation": {
+        "fields": [
+          "company",
+          "title",
+          "location",
+          "remote",
+          "department",
+          "employmentType",
+          "salary",
+          "postedAt",
+          "isNew",
+          "url",
+          "ats"
+        ]
+      },
       "display": {
         "component": "table",
         "properties": {
-          "company": { "label": "Company" },
-          "title": { "label": "Title" },
-          "location": { "label": "Location" },
-          "remote": { "label": "Remote" },
-          "department": { "label": "Department" },
-          "employmentType": { "label": "Type" },
-          "salary": { "label": "Salary" },
-          "postedAt": { "label": "Posted" },
-          "isNew": { "label": "New" },
-          "url": { "label": "Job page", "format": "link" },
-          "ats": { "label": "Source" }
+          "company": {
+            "label": "Company"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "location": {
+            "label": "Location"
+          },
+          "remote": {
+            "label": "Remote"
+          },
+          "department": {
+            "label": "Department"
+          },
+          "employmentType": {
+            "label": "Type"
+          },
+          "salary": {
+            "label": "Salary"
+          },
+          "postedAt": {
+            "label": "Posted"
+          },
+          "isNew": {
+            "label": "New"
+          },
+          "url": {
+            "label": "Job page",
+            "format": "link"
+          },
+          "ats": {
+            "label": "Source"
+          }
         }
       }
     }
