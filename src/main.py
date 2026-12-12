@@ -83,31 +83,36 @@ async def main() -> None:
                         pass
                 key = hashlib.sha1(f"{ats}|{slug}|{j['jobId']}".encode()).hexdigest()[:16]
                 first = seen.get(key)
+                if only_new and first:
+                    continue
                 j["isNew"] = first is None
                 j["firstSeenAt"] = first or now
                 j["scrapedAt"] = now
-                if only_new:
-                    new_seen[key] = first or now
-                    if first:
-                        continue
-                batch.append(j)
+                batch.append((key, j))
                 if max_per and len(batch) >= max_per:
                     break
             if max_total:
                 batch = batch[: max(0, max_total - pushed)]
+            saved = 0
             if batch:
-                res = await Actor.push_data(batch, charged_event_name=EVENT)
-                pushed += len(batch)
+                res = await Actor.push_data([j for _, j in batch], charged_event_name=EVENT)
+                saved = len(batch)
                 if getattr(res, "event_charge_limit_reached", False):
+                    # the SDK only stores (and charges) the items that fit under the buyer's cost limit
+                    saved = min(len(batch), int(getattr(res, "charged_count", 0) or 0))
                     Actor.log.info("Reached the maximum cost you set for this run; stopping.")
                     stop = True
-            summary.append({"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": len(jobs), "jobsSaved": len(batch)})
-            Actor.log.info(f"{raw} -> {ats}:{slug}: {len(jobs)} on board, {len(batch)} saved")
+                pushed += saved
+                if only_new and seen_store is not None and saved:
+                    # remember only jobs that were really delivered, so cut-off jobs come next run
+                    for key, j in batch[:saved]:
+                        new_seen[key] = j["firstSeenAt"]
+                    await seen_store.set_value("SEEN", new_seen)
+            summary.append({"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": len(jobs), "jobsSaved": saved})
+            Actor.log.info(f"{raw} -> {ats}:{slug}: {len(jobs)} on board, {saved} saved")
             if max_total and pushed >= max_total:
                 break
 
-        if only_new and seen_store is not None:
-            await seen_store.set_value("SEEN", new_seen)
         await Actor.set_value("SUMMARY", {"jobsSaved": pushed, "companies": summary, "onlyNewJobs": only_new, "monitorName": monitor if only_new else None})
         found = sum(1 for s in summary if s["status"] == "ok")
         await Actor.set_status_message(f"Saved {pushed} jobs from {found} of {len(summary)} companies" + (" (new since last run)" if only_new else ""))
