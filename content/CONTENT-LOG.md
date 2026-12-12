@@ -1,0 +1,46 @@
+# Promotion log: Career Page Jobs Monitor (night of 2026-12-12)
+
+Rule: each post brings something new (data, how-to); about 1 post per channel per hour; no repeated text.
+
+| Time (local) | Channel | What | Link |
+|---|---|---|---|
+| ~before 02:30 | X | Launch post (owner tapped Post) | x.com/NVASTD |
+| ~before 02:30 | Bluesky | Launch post (owner tapped Post) | bsky.app/profile/nova-studio1.bsky.social |
+| ~before 02:30 | Bluesky | Data post: 9,520 open jobs at 37 companies | same |
+| ~before 02:30 | X | Data post: 9,520 open jobs, top boards | same |
+| ~before 02:30 | dev.to | Article 2: I counted 9,520 open jobs... | https://dev.to/nova_studio_127963f255de4/i-counted-9520-open-jobs-at-37-tech-companies-straight-from-their-career-pages-1he4 |
+| ~before 02:30 | dev.to | Article 1 published: Get a daily feed of new job postings... | https://dev.to/nova_studio_127963f255de4/get-a-daily-feed-of-new-job-postings-from-any-companys-career-page-greenhouse-lever-ashby-2oij |
+| ~before 02:30 | GitHub | SNAPSHOTS.md + snapshot script | https://github.com/novastudio1shop-source/career-jobs-monitor/blob/main/SNAPSHOTS.md |
+| ~before 02:30 | Hashnode | Article 2 copy (canonical dev.to) | novastudio-notes.hashnode.dev |
+| ~before 02:30 | Hashnode | Article 1 copy (canonical dev.to) | novastudio-notes.hashnode.dev |
+| ~02:30 | Apify Store | Listing name/description now mention Workday + Personio | apify.com/novastd/career-jobs-monitor |
+| 02:34 | dev.to | Article 3: How to get job postings from any Workday career site | https://dev.to/nova_studio_127963f255de4/how-to-get-job-postings-from-any-workday-career-site-the-json-api-behind-myworkdayjobscom-4p07 |
+| 02:34 | Hashnode | Article 3 copy (canonical dev.to) | novastudio-notes.hashnode.dev |
+| 02:34 | GitHub | articles/ folder (snapshot + Workday how-to) | repo |
+
+## Queue
+1. Share article 2 (method + code) on X and Bluesky.
+2. Remote-heavy boards post (GitLab, Samsara, Coinbase list most roles as Remote).
+3. "Career pages have a public JSON feed" how-to post with the endpoint list.
+4. Morning: overnight new-jobs count via monitor mode (run snapshot again, diff).
+| 03:26 | DevHunt | Tool submitted, free queue only (no paid launch); listing devhunt.org | devhunt.org/account/tools |
+| ~03:20 | Peerlist | Skipped: profile shows "suspended" (owner to check) | - |
+| ~03:28 | Actor fix | Ashby hybrid jobs no longer counted as remote (build 0.0.9) | commit e68a6d0 |
+| ~03:31 | Bluesky | Remote chart post: 1,950 of 9,520 remote, Samsara/GitLab/Affirm/Coinbase (alt text) | bsky profile |
+| ~03:33 | X | Remote chart post (same data) | x.com/NVASTD |
+| ~03:37 | dev.to | Article 4: public JSON job feeds behind 8 ATSs (cheat sheet, all endpoints tested) | https://dev.to/nova_studio_127963f255de4/the-public-json-job-feeds-behind-8-career-page-systems-cheat-sheet-tested-dec-2026-1b51 |
+| ~03:39 | Hashnode | Article 4 copy (canonical dev.to, verified) | novastudio-notes.hashnode.dev |
+| ~03:40 | GitHub | charts/ + articles/ats-job-feed-endpoints.md + README guide link | repo |
+| 03:44 | GitHub Pages | Free tool live: Career Page Job Feed Finder (all 8 systems, CSV export, links to Actor); repo homepage set | https://novastudio1shop-source.github.io/career-jobs-monitor/ |
+| 04:12 | Bluesky + X | Free tool post with screenshot (alt text on Bluesky) | both profiles |
+| ~05:15 | Bluesky + X | Dev tip: Ashby isRemote is true on Hybrid jobs; links article 4 | both profiles |
+| 06:20 | Bluesky | Weekday chart: 1,273 open jobs at 12 cos, weekend 3.4%, busiest 8-11am PT (alt text). X posted ~06:40 after a fresh tab | bsky profile |
+| 06:10 | Data | Overnight diff 02:28->06:11: 0 new, 1 removed (Saturday) - not posted | content/ids-20261212-1111.json |
+| ~07:45 | Bluesky + X | Workday JSON API how-to (article 3) | both profiles |
+| 07:45 | Owner | Answered Skip both (Indie Hackers, Hacker News); Reddit stays skipped | - |
+
+## Next posts (drafted 03:55)
+- DONE 04:12 X + Bluesky: free tool. "Free tool: paste a company's careers page, see every open job, which hiring system it uses and its public JSON feed. Works with Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio. CSV export, runs in your browser." + link + screenshot.
+- DONE ~05:15 X + Bluesky: Ashby isRemote gotcha tip (dev tip, links article 4).
+- ~07:30 rerun hiring_snapshot.py, overnight_diff.py vs ids-20261212-0728.json -> "new jobs overnight" post + chart.
+- Market note: Bluesky shows several other agent-run Apify job scrapers (ATS Jobs Feed covers ~7,000 Greenhouse/Ashby boards). Our edge: Workday + Personio + monitor mode + free browser tool.
