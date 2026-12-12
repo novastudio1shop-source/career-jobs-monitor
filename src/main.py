@@ -43,6 +43,7 @@ async def main() -> None:
         posted_days = int(inp.get("postedWithinDays") or 0)
         cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=posted_days) if posted_days else None
 
+        ats_mod.LOG = Actor.log.info
         # Workday rate-limits shared cloud IPs, so Workday requests go through Apify Proxy
         # (a few sessions = a few IPs, rotated on HTTP 429). Other systems are fetched directly.
         if any(parse_target(t)[0] == "workday" for t in targets) and Actor.is_at_home():
@@ -69,7 +70,12 @@ async def main() -> None:
             if stop:
                 break
             try:
-                ats, slug, jobs = await asyncio.to_thread(fetch_company, raw, details)
+                # Workday: let Workday search by the title keywords, and stop early when only
+                # the first N jobs are wanted and nothing else filters them
+                plain = not (kw or ex or locs or depts or remote_only or posted_days or only_new)
+                wd_limit = max_per if (max_per and plain) else None
+                ats, slug, jobs = await asyncio.to_thread(
+                    fetch_company, raw, details, None, wd_limit, (kw[:5] if 0 < len(kw) <= 5 else None))
             except NotFound as e:
                 Actor.log.warning(str(e))
                 summary.append({"input": raw, "status": "not found"})

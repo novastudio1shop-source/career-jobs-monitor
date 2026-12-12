@@ -26,6 +26,8 @@ class NotFound(Exception):
 # rate-limit shared cloud IPs (Workday) use them; everything else goes direct.
 PROXIES: list[str] = []
 _proxy_pos = [0]
+LOG = lambda msg: None  # main.py points this at Actor.log.info
+STATS = {"retries": 0}
 
 
 def _opener(use_proxy: bool):
@@ -52,6 +54,9 @@ def http_json(url: str, body: dict | None = None, use_proxy: bool = False):
             if e.code in (404, 410):
                 raise NotFound(url) from e
             if e.code in (429, 503) and attempt < tries - 1:
+                STATS["retries"] += 1
+                if STATS["retries"] in (1, 10, 50, 200):
+                    LOG(f"HTTP {e.code} from {urllib.parse.urlparse(url).hostname} (retry #{STATS['retries']}, proxy={'on' if use_proxy and PROXIES else 'off'})")
                 if use_proxy and PROXIES:
                     _proxy_pos[0] += 1  # switch to another proxy IP
                     time.sleep(1 + attempt)
@@ -65,6 +70,8 @@ def http_json(url: str, body: dict | None = None, use_proxy: bool = False):
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == 0:
+                LOG(f"network error on {urllib.parse.urlparse(url).hostname}: {e!r}")
             if use_proxy and PROXIES and attempt < tries - 1:
                 _proxy_pos[0] += 1
                 continue
@@ -335,29 +342,47 @@ def _wd_split(slug: str):
     return m.group(1), m.group(2), m.group(3)
 
 
-def workday(slug: str, details: bool, limit: int | None = None):
+WORKDAY_SECONDS = 240  # time budget per Workday site; newest jobs come first, so a cut-off loses only old ones
+
+
+def workday(slug: str, details: bool, limit: int | None = None, search: list[str] | None = None):
+    """List a Workday site's jobs (newest first). `search` uses Workday's own search
+    (one query per keyword, merged) so big sites don't need all 2,000 postings fetched."""
     import time
     tenant, wd, site = _wd_split(slug)
     host = f"https://{tenant}.{wd}.myworkdayjobs.com"
     api = f"{host}/wday/cxs/{tenant}/{site}"
-    postings, offset, total = [], 0, None
     cap = min(limit or 2000, 2000)
-    while len(postings) < cap:
-        try:
-            data = http_json(api + "/jobs", {"limit": 20, "offset": offset, "searchText": "", "appliedFacets": {}}, use_proxy=True)
-        except urllib.error.HTTPError as e:
-            if offset == 0 and e.code in (400, 401, 403, 422, 500):
-                raise NotFound(slug) from e
-            raise
-        page = data.get("jobPostings") or []
-        if total is None:
-            total = data.get("total") or 0  # Workday only fills 'total' on the first page
-        postings.extend(page)
-        offset += 20
-        time.sleep(0.25)  # be gentle with Workday
-        if not page or offset >= total:
+    deadline = time.monotonic() + WORKDAY_SECONDS
+    seen_paths: dict[str, dict] = {}
+    for q in (search or [""]):
+        offset, total, got = 0, None, 0
+        while got < cap:
+            if time.monotonic() > deadline:
+                LOG(f"workday {slug}: time budget reached after {len(seen_paths)} jobs; the rest (older ones) comes next run")
+                break
+            try:
+                data = http_json(api + "/jobs", {"limit": 20, "offset": offset, "searchText": q, "appliedFacets": {}}, use_proxy=True)
+            except urllib.error.HTTPError as e:
+                if offset == 0 and not seen_paths and e.code in (400, 401, 403, 422, 500):
+                    raise NotFound(slug) from e
+                raise
+            page = data.get("jobPostings") or []
+            if total is None:
+                total = data.get("total") or 0  # Workday only fills 'total' on the first page
+                LOG(f"workday {slug}: {total} postings" + (f" matching '{q}'" if q else ""))
+            for p in page:
+                seen_paths.setdefault(p.get("externalPath") or p.get("title"), p)
+            got += len(page)
+            offset += 20
+            if offset % 400 == 0:
+                LOG(f"workday {slug}: {offset} listed so far")
+            if not page or offset >= total:
+                break
+            time.sleep(0.25)  # be gentle with Workday
+        if time.monotonic() > deadline:
             break
-    postings = postings[:cap]
+    postings = list(seen_paths.values())[:cap if not search else None]
 
     out = []
     for p in postings:
@@ -522,11 +547,14 @@ def parse_target(raw: str):
 DETECT_ORDER = ["greenhouse", "lever", "ashby", "workable", "recruitee", "personio", "smartrecruiters"]
 
 
-def fetch_company(raw: str, details: bool, ats_hint: str | None = None):
+def fetch_company(raw: str, details: bool, ats_hint: str | None = None,
+                  workday_limit: int | None = None, workday_search: list[str] | None = None):
     """Return (ats, slug, jobs). Raises NotFound if no board is found."""
     ats, slug = parse_target(raw)
     if ats_hint and not ats:
         ats = ats_hint
+    if ats == "workday":
+        return ats, slug, workday(slug, details, limit=workday_limit, search=workday_search)
     if ats:
         return ats, slug, FETCHERS[ats](slug, details)
     tried = []
