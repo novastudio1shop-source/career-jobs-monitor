@@ -47,12 +47,16 @@ async def main() -> None:
         # Workday rate-limits shared cloud IPs, so Workday requests go through Apify Proxy
         # (a few sessions = a few IPs, rotated on HTTP 429). Other systems are fetched directly.
         if any(parse_target(t)[0] == "workday" for t in targets) and Actor.is_at_home():
-            try:
-                cfg = await Actor.create_proxy_configuration(groups=None)
-                if cfg:
-                    ats_mod.PROXIES[:] = [await cfg.new_url(session_id=f"wd{i}") for i in range(8)]
-            except Exception as e:
-                Actor.log.warning(f"Apify Proxy not available, fetching Workday directly: {e!r}")
+            # residential IPs first (Workday blocks datacenter ranges), then datacenter
+            for groups in (["RESIDENTIAL"], None):
+                try:
+                    cfg = await Actor.create_proxy_configuration(groups=groups)
+                    if cfg:
+                        ats_mod.PROXIES[:] = [await cfg.new_url(session_id=f"wd{i}") for i in range(8)]
+                        Actor.log.info(f"Workday requests use Apify Proxy ({'residential' if groups else 'datacenter'})")
+                        break
+                except Exception as e:
+                    Actor.log.warning(f"Apify Proxy {groups or 'datacenter'} not available: {e!r}")
 
         seen_store = None
         seen: dict = {}

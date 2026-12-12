@@ -53,7 +53,7 @@ def http_json(url: str, body: dict | None = None, use_proxy: bool = False):
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 raise NotFound(url) from e
-            if e.code in (429, 503) and attempt < tries - 1:
+            if (e.code in (429, 503) or (e.code == 502 and use_proxy and PROXIES)) and attempt < tries - 1:
                 STATS["retries"] += 1
                 if STATS["retries"] in (1, 10, 50, 200):
                     LOG(f"HTTP {e.code} from {urllib.parse.urlparse(url).hostname} (retry #{STATS['retries']}, proxy={'on' if use_proxy and PROXIES else 'off'})")
