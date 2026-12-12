@@ -70,7 +70,7 @@ Each posting has `title`, `externalPath`, `locationsText` and `postedOn`. For th
 
 Doing this for one company is a fun afternoon. Doing it every day for 50 companies, across Workday and the other systems (Greenhouse, Lever, Ashby...), while returning only **new** postings, is a maintenance job.
 
-That's why I built [Career Page Jobs Scraper & New Jobs Monitor](https://apify.com/novastd/career-jobs-monitor) on Apify: paste career page URLs (Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio), get one uniform row per job, and turn on monitor mode so each scheduled run returns only jobs you haven't seen. Workday requests go through residential proxies, which is what got past the rate limits. $2 per 1,000 jobs.
+That's why I built [Career Page Jobs Scraper & New Jobs Monitor](https://apify.com/novastd/career-jobs-monitor) on Apify: paste career page URLs (Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio), get one uniform row per job, and turn on monitor mode so each scheduled run returns only jobs you haven't seen. It reads Workday directly and slowly (no proxies); if Workday refuses with a 429, the run says so and charges nothing for that site. In monitor mode it stops paging once it reaches jobs it listed last time, so daily runs take seconds. $2 per 1,000 jobs.
 
 ---
 
