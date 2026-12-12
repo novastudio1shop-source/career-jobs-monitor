@@ -81,6 +81,7 @@ The Actor reads each company's public job-board feed, the same one their career 
 
 ## Guides
 
+- [Free browser tool: list every job from one career page](https://novastudio1shop-source.github.io/career-jobs-monitor/)
 - [The public JSON job feeds behind 8 career-page systems (cheat sheet)](https://dev.to/nova_studio_127963f255de4/the-public-json-job-feeds-behind-8-career-page-systems-cheat-sheet-tested-dec-2026-1b51)
 - [How to get job postings from any Workday career site](https://dev.to/nova_studio_127963f255de4/how-to-get-job-postings-from-any-workday-career-site-the-json-api-behind-myworkdayjobscom-4p07)
 - [Get a daily feed of new job postings from any company's career page](https://dev.to/nova_studio_127963f255de4/get-a-daily-feed-of-new-job-postings-from-any-companys-career-page-greenhouse-lever-ashby-2oij)
