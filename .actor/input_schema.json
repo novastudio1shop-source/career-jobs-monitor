@@ -1,0 +1,85 @@
+{
+  "title": "Career Page Jobs Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Companies (career page URLs or board names)",
+      "type": "array",
+      "description": "One per line. Paste a career page URL (https://boards.greenhouse.io/airbnb, https://jobs.lever.co/palantir, https://jobs.ashbyhq.com/ramp, https://apply.workable.com/huggingface, https://careers.smartrecruiters.com/BoschGroup, https://bunq.recruitee.com) or write 'ats:name' (greenhouse:airbnb, lever:palantir, ashby:ramp). A bare company name also works: the Actor checks each job-board system for it.",
+      "editor": "stringList",
+      "prefill": ["https://boards.greenhouse.io/airbnb", "lever:palantir", "ashby:ramp"]
+    },
+    "titleKeywords": {
+      "title": "Job title must contain (any of)",
+      "type": "array",
+      "description": "Keep jobs whose title contains any of these words, for example 'engineer', 'sales'. Leave empty for all jobs.",
+      "editor": "stringList"
+    },
+    "excludeKeywords": {
+      "title": "Skip titles containing",
+      "type": "array",
+      "description": "Drop jobs whose title contains any of these words, for example 'intern', 'senior'.",
+      "editor": "stringList"
+    },
+    "locations": {
+      "title": "Location contains (any of)",
+      "type": "array",
+      "description": "Keep jobs whose location or country contains any of these, for example 'new york', 'germany', 'remote'.",
+      "editor": "stringList"
+    },
+    "departments": {
+      "title": "Department or team contains (any of)",
+      "type": "array",
+      "description": "For example 'engineering', 'marketing'.",
+      "editor": "stringList"
+    },
+    "remoteOnly": {
+      "title": "Remote jobs only",
+      "type": "boolean",
+      "description": "Keep only jobs marked remote (or with 'remote' in the location).",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted within the last N days",
+      "type": "integer",
+      "description": "0 = any date. Only boards that publish a posting date can be filtered.",
+      "minimum": 0,
+      "default": 0
+    },
+    "onlyNewJobs": {
+      "title": "Monitor mode: only jobs that are new since the last run",
+      "type": "boolean",
+      "description": "Remembers the jobs it has already returned (per monitor name). Schedule the Actor daily or weekly and you only get, and only pay for, newly posted jobs. The first run returns everything.",
+      "default": false
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "type": "string",
+      "description": "Use a different name for each separate watch list, so their memories don't mix.",
+      "default": "default",
+      "editor": "textfield"
+    },
+    "includeDescription": {
+      "title": "Include full job description text",
+      "type": "boolean",
+      "description": "Adds the plain-text description to each job. Slower for big boards.",
+      "default": false
+    },
+    "maxJobsPerCompany": {
+      "title": "Max jobs per company",
+      "type": "integer",
+      "description": "0 = no limit.",
+      "minimum": 0,
+      "default": 0
+    },
+    "maxJobs": {
+      "title": "Max jobs in total",
+      "type": "integer",
+      "description": "0 = no limit.",
+      "minimum": 0,
+      "default": 0
+    }
+  },
+  "required": ["companies"]
+}

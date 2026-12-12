@@ -1,0 +1,82 @@
+# Career Page Jobs Scraper & New Jobs Monitor
+
+Get every open job from company career pages that run on **Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee**, as clean rows that look the same whichever system the company uses. Turn on **monitor mode** and each run returns only the jobs posted since the last run, so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
+
+## What you can use it for
+
+- **Job alerts and job boards:** feed new openings from a list of companies into your site, newsletter, Slack or Google Sheet.
+- **Sales and recruiting signals:** a company that suddenly opens 10 sales roles is growing. Watch your target accounts and act first.
+- **Market research:** count openings by company, team, location or remote status over time.
+- **Job hunting:** watch the 50 companies you want to work for and get only the new roles.
+
+## Supported career pages
+
+| System | Example input |
+|---|---|
+| Greenhouse | `https://boards.greenhouse.io/airbnb`, `https://job-boards.greenhouse.io/anthropic`, `greenhouse:stripe` |
+| Lever (US and EU) | `https://jobs.lever.co/palantir`, `lever:palantir` |
+| Ashby | `https://jobs.ashbyhq.com/ramp`, `ashby:openai` |
+| Workable | `https://apply.workable.com/huggingface`, `workable:huggingface` |
+| SmartRecruiters | `https://careers.smartrecruiters.com/BoschGroup`, `smartrecruiters:BoschGroup` |
+| Recruitee | `https://bunq.recruitee.com`, `recruitee:bunq` |
+
+Don't know which system a company uses? Just type the company name (for example `notion` or `stripe`) and the Actor checks each system for a matching board.
+
+## Input
+
+- **Companies:** career page URLs, `system:board` names, or plain company names, one per line.
+- **Filters (optional):** title must contain, skip titles containing, location, department or team, remote only, posted within N days.
+- **Monitor mode:** only jobs that are new since the last run. Use a different **monitor name** for each watch list.
+- **Include full description:** adds the plain-text job description.
+- **Limits:** max jobs per company and in total.
+
+## Output
+
+One row per job:
+
+```json
+{
+  "company": "Airbnb",
+  "ats": "greenhouse",
+  "boardSlug": "airbnb",
+  "jobId": "8394382",
+  "title": "Engineering Manager, External Search & AI Optimization",
+  "department": null,
+  "team": null,
+  "location": "Remote - USA",
+  "country": null,
+  "remote": true,
+  "employmentType": null,
+  "postedAt": "2026-11-16T19:52:32-05:00",
+  "updatedAt": "2026-12-09T15:52:56-05:00",
+  "salary": null,
+  "url": "https://careers.airbnb.com/positions/8394382?gh_jid=8394382",
+  "applyUrl": "https://careers.airbnb.com/positions/8394382?gh_jid=8394382",
+  "descriptionText": null,
+  "isNew": true,
+  "firstSeenAt": "2026-12-12T05:27:54Z",
+  "scrapedAt": "2026-12-12T05:27:54Z"
+}
+```
+
+Salary is filled in when the company publishes it (common on Ashby, Lever and Recruitee). A `SUMMARY` record in the run's key-value store lists each company, the system found, jobs on the board and jobs saved.
+
+Export as JSON, CSV, Excel, or connect to Google Sheets, Slack, Zapier, Make or n8n through Apify integrations.
+
+## How monitor mode works
+
+The Actor remembers which jobs it has already returned in a key-value store in your own Apify account, named after the monitor name. On the next run it saves only jobs it hasn't seen before. The first run returns everything currently open. To start over, use a new monitor name.
+
+**Tip:** create a schedule (Daily, 8:00) with monitor mode on and connect the dataset to Slack or email. You get a short list of new openings each morning.
+
+## Pricing
+
+You pay per job saved. Runs that find no new jobs in monitor mode cost almost nothing. Set a maximum cost per run in the run options if you want a hard limit.
+
+## Is this allowed?
+
+The Actor reads each company's public job-board feed, the same one their career page uses to list openings. It does not log in, does not get around any protection, and collects no personal data: it collects job postings only.
+
+## Questions or a missing job-board system?
+
+Open an issue on the Actor's Issues tab. Requests for more systems are welcome.

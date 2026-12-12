@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Jobs",
+      "transformation": { "fields": ["company", "title", "location", "remote", "department", "employmentType", "salary", "postedAt", "isNew", "url", "ats"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company": { "label": "Company" },
+          "title": { "label": "Title" },
+          "location": { "label": "Location" },
+          "remote": { "label": "Remote", "format": "boolean" },
+          "department": { "label": "Department" },
+          "employmentType": { "label": "Type" },
+          "salary": { "label": "Salary" },
+          "postedAt": { "label": "Posted" },
+          "isNew": { "label": "New", "format": "boolean" },
+          "url": { "label": "Job page", "format": "link" },
+          "ats": { "label": "Source" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+"""ATS Jobs Monitor: jobs from Greenhouse, Lever, Ashby, Workable, SmartRecruiters
+and Recruitee career pages, with an optional 'only new jobs since last run' mode."""
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import hashlib
+import re
+
+from apify import Actor
+
+from .ats import NotFound, fetch_company, matches, parse_target
+
+EVENT = "job"
+
+
+def _norm_list(v):
+    if not v:
+        return []
+    if isinstance(v, str):
+        v = re.split(r"[,\n]", v)
+    return [str(x).strip().lower() for x in v if str(x).strip()]
+
+
+async def main() -> None:
+    async with Actor:
+        inp = await Actor.get_input() or {}
+        targets = [str(t).strip() for t in (inp.get("companies") or []) if str(t).strip()]
+        if not targets:
+            await Actor.fail(status_message="Add at least one company: a career page URL (for example https://boards.greenhouse.io/airbnb) or a board name like 'lever:palantir'.")
+            return
+        details = bool(inp.get("includeDescription", False))
+        only_new = bool(inp.get("onlyNewJobs", False))
+        monitor = re.sub(r"[^a-z0-9-]", "-", str(inp.get("monitorName") or "default").lower())[:40] or "default"
+        max_per = int(inp.get("maxJobsPerCompany") or 0)
+        max_total = int(inp.get("maxJobs") or 0)
+        kw = _norm_list(inp.get("titleKeywords"))
+        ex = _norm_list(inp.get("excludeKeywords"))
+        locs = _norm_list(inp.get("locations"))
+        depts = _norm_list(inp.get("departments"))
+        remote_only = bool(inp.get("remoteOnly", False))
+        posted_days = int(inp.get("postedWithinDays") or 0)
+        cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=posted_days) if posted_days else None
+
+        seen_store = None
+        seen: dict = {}
+        if only_new:
+            seen_store = await Actor.open_key_value_store(name=f"ats-jobs-monitor-{monitor}")
+            seen = await seen_store.get_value("SEEN") or {}
+
+        now = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
+        summary = []
+        pushed = 0
+        new_seen = dict(seen) if only_new else {}
+        stop = False
+
+        for raw in dict.fromkeys(targets):
+            if stop:
+                break
+            try:
+                ats, slug, jobs = await asyncio.to_thread(fetch_company, raw, details)
+            except NotFound as e:
+                Actor.log.warning(str(e))
+                summary.append({"input": raw, "status": "not found"})
+                continue
+            except Exception as e:  # network trouble on one board must not stop the run
+                Actor.log.warning(f"{raw}: {e!r}")
+                summary.append({"input": raw, "status": f"error: {type(e).__name__}"})
+                continue
+
+            batch = []
+            for j in jobs:
+                if not matches(j, kw, ex, locs, remote_only, depts):
+                    continue
+                if cutoff and j.get("postedAt"):
+                    try:
+                        pa = dt.datetime.fromisoformat(str(j["postedAt"]).replace("Z", "+00:00"))
+                        if pa.tzinfo is None:
+                            pa = pa.replace(tzinfo=dt.timezone.utc)
+                        if pa < cutoff:
+                            continue
+                    except ValueError:
+                        pass
+                key = hashlib.sha1(f"{ats}|{slug}|{j['jobId']}".encode()).hexdigest()[:16]
+                first = seen.get(key)
+                j["isNew"] = first is None
+                j["firstSeenAt"] = first or now
+                j["scrapedAt"] = now
+                if only_new:
+                    new_seen[key] = first or now
+                    if first:
+                        continue
+                batch.append(j)
+                if max_per and len(batch) >= max_per:
+                    break
+            if max_total:
+                batch = batch[: max(0, max_total - pushed)]
+            if batch:
+                res = await Actor.push_data(batch, charged_event_name=EVENT)
+                pushed += len(batch)
+                if getattr(res, "event_charge_limit_reached", False):
+                    Actor.log.info("Reached the maximum cost you set for this run; stopping.")
+                    stop = True
+            summary.append({"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": len(jobs), "jobsSaved": len(batch)})
+            Actor.log.info(f"{raw} -> {ats}:{slug}: {len(jobs)} on board, {len(batch)} saved")
+            if max_total and pushed >= max_total:
+                break
+
+        if only_new and seen_store is not None:
+            await seen_store.set_value("SEEN", new_seen)
+        await Actor.set_value("SUMMARY", {"jobsSaved": pushed, "companies": summary, "onlyNewJobs": only_new, "monitorName": monitor if only_new else None})
+        found = sum(1 for s in summary if s["status"] == "ok")
+        await Actor.set_status_message(f"Saved {pushed} jobs from {found} of {len(summary)} companies" + (" (new since last run)" if only_new else ""))
