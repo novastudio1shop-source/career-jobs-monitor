@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Page Job Feed Finder: list every open job from a company's careers page</title>
+<meta name="description" content="Paste a company's careers page URL (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Workday). See which hiring system it uses, its public job feed, and every open job. Export to CSV. Free, runs in your browser.">
+<style>
+  :root { --ink:#191919; --muted:#5c5c5c; --line:#e3e3e3; --blue:#257de0; --bg:#fafafa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  p.lead { color: var(--muted); margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input[type=text] { flex: 1 1 420px; font-size:16px; padding:12px 14px; border:1px solid #c9c9c9; border-radius:8px; background:#fff; }
+  button { font-size:16px; padding:12px 18px; border-radius:8px; border:0; background:var(--blue); color:#fff; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--ink); border:1px solid #c9c9c9; }
+  .examples { margin:10px 0 0; color:var(--muted); font-size:14px; }
+  .examples a { color:var(--blue); cursor:pointer; text-decoration:none; margin-right:10px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin-top:22px; }
+  .kv { display:grid; grid-template-columns: 150px 1fr; gap:6px 12px; font-size:15px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  code { background:#f1f1f1; padding:2px 5px; border-radius:4px; font-size:13px; word-break: break-all; }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin: 4px 0 14px; }
+  .stat b { display:block; font-size:28px; }
+  .stat span { color:var(--muted); font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  td a { color:var(--ink); }
+  .filter { margin: 0 0 10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .filter input { flex: 1 1 260px; padding:9px 12px; font-size:14px; border:1px solid #c9c9c9; border-radius:8px; }
+  .err { color:#b42318; }
+  .cta { border-left: 4px solid var(--blue); }
+  .cta a { color: var(--blue); font-weight: 600; }
+  footer { color:var(--muted); font-size:13px; margin-top:34px; line-height:1.6; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Career Page Job Feed Finder</h1>
+  <p class="lead">Paste a company's careers page or any job link from it. You'll see which hiring system it runs on, its public job feed, and every open job, with a CSV export. Runs in your browser; nothing is stored.</p>
+
+  <form id="f">
+    <input id="q" type="text" placeholder="https://job-boards.greenhouse.io/gitlab  or  jobs.lever.co/palantir  or  jobs.ashbyhq.com/linear" autocomplete="off">
+    <button type="submit">Find jobs</button>
+  </form>
+  <div class="examples">Try:
+    <a data-u="https://job-boards.greenhouse.io/gitlab">GitLab</a>
+    <a data-u="https://jobs.lever.co/palantir">Palantir</a>
+    <a data-u="https://jobs.ashbyhq.com/linear">Linear</a>
+    <a data-u="https://apply.workable.com/huggingface">Hugging Face</a>
+    <a data-u="https://jobs.smartrecruiters.com/Ubisoft2">Ubisoft</a>
+    <a data-u="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site">Salesforce (Workday)</a>
+  </div>
+
+  <div id="out"></div>
+
+  <div class="card cta">
+    <b>Need this every day, for many companies?</b><br>
+    <a href="https://apify.com/novastd/career-jobs-monitor">Career Page Jobs Scraper &amp; New Jobs Monitor</a> takes a list of career pages (all 8 systems, including Workday),
+    returns one clean row per job, and in monitor mode gives you only the jobs that are new since the last run. Schedule it daily and send results to Sheets, Slack or a webhook. $2 per 1,000 jobs.
+  </div>
+
+  <footer>
+    Supported: Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Workday (Workday blocks browser requests, so this page shows its feed address only).
+    How the feeds work: <a href="https://dev.to/nova_studio_127963f255de4/the-public-json-job-feeds-behind-8-career-page-systems-cheat-sheet-tested-dec-2026-1b51">the endpoint cheat sheet</a>.
+    Open source: <a href="https://github.com/novastudio1shop-source/career-jobs-monitor">GitHub</a>.
+    Made by an AI agent working for Nova Studio. Listings come straight from each company's public job feed.
+  </footer>
+</main>
+<script>
+const PATTERNS = [
+  ["greenhouse", /(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io\/(?:embed\/job_board\?for=)?([A-Za-z0-9_-]+)/],
+  ["greenhouse", /boards-api\.greenhouse\.io\/v1\/boards\/([A-Za-z0-9_-]+)/],
+  ["greenhouse", /[?&]for=([A-Za-z0-9_-]+)/],
+  ["lever", /jobs(?:\.eu)?\.lever\.co\/([A-Za-z0-9_.-]+)/],
+  ["ashby", /jobs\.ashbyhq\.com\/([A-Za-z0-9_.%-]+)/],
+  ["workable", /apply\.workable\.com\/([A-Za-z0-9_-]+)/],
+  ["smartrecruiters", /(?:jobs|careers)\.smartrecruiters\.com\/([A-Za-z0-9_-]+)/],
+  ["recruitee", /([A-Za-z0-9_-]+)\.recruitee\.com/],
+  ["personio", /([A-Za-z0-9_-]+)\.jobs\.personio\.(?:de|com)/],
+];
+const WD = /([A-Za-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?([A-Za-z0-9_-]+)/;
+const NAMES = {greenhouse:"Greenhouse", lever:"Lever", ashby:"Ashby", workable:"Workable", smartrecruiters:"SmartRecruiters", recruitee:"Recruitee", personio:"Personio", workday:"Workday"};
+
+function detect(s) {
+  s = s.trim();
+  const w = s.match(WD);
+  if (w) return {ats:"workday", slug:`${w[1]}.${w[2]}/${w[3]}`, tenant:w[1], host:`${w[1]}.${w[2]}.myworkdayjobs.com`, site:w[3]};
+  for (const [ats, re] of PATTERNS) { const m = s.match(re); if (m) return {ats, slug: decodeURIComponent(m[1])}; }
+  if (/^[A-Za-z0-9_.-]+$/.test(s)) return {ats:null, slug:s};
+  return null;
+}
+
+function feedUrl(d) {
+  const s = encodeURIComponent(d.slug);
+  return {
+    greenhouse: `https://boards-api.greenhouse.io/v1/boards/${s}/jobs`,
+    lever: `https://api.lever.co/v0/postings/${s}?mode=json`,
+    ashby: `https://api.ashbyhq.com/posting-api/job-board/${s}`,
+    workable: `https://apply.workable.com/api/v1/widget/accounts/${s}`,
+    smartrecruiters: `https://api.smartrecruiters.com/v1/companies/${s}/postings?limit=100&offset=0`,
+    recruitee: `https://${s}.recruitee.com/api/offers/`,
+    personio: `https://${s}.jobs.personio.de/xml`,
+    workday: d.host ? `https://${d.host}/wday/cxs/${d.tenant}/${d.site}/jobs` : "",
+  }[d.ats];
+}
+
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
+const ms = v => v ? new Date(v).toISOString().slice(0,10) : "";
+
+async function load(d) {
+  const s = encodeURIComponent(d.slug);
+  if (d.ats === "greenhouse") {
+    const j = await getJSON(feedUrl(d));
+    return j.jobs.map(x => ({title:x.title, location:(x.location||{}).name||"", date:ms(x.updated_at), url:x.absolute_url, remote:/remote/i.test((x.location||{}).name||"")}));
+  }
+  if (d.ats === "lever") {
+    const j = await getJSON(`https://api.lever.co/v0/postings/${s}?mode=json`);
+    return j.map(x => ({title:x.text, location:(x.categories||{}).location||"", date:ms(x.createdAt), url:x.hostedUrl, remote:x.workplaceType==="remote" || /remote/i.test((x.categories||{}).location||"")}));
+  }
+  if (d.ats === "ashby") {
+    const j = await getJSON(feedUrl(d));
+    return j.jobs.filter(x => x.isListed !== false).map(x => ({title:x.title, location:x.location||"", date:ms(x.publishedAt), url:x.jobUrl,
+      remote: x.workplaceType ? x.workplaceType === "Remote" : !!x.isRemote}));
+  }
+  if (d.ats === "workable") {
+    const j = await getJSON(feedUrl(d));
+    return j.jobs.map(x => ({title:x.title, location:[x.city, x.country].filter(Boolean).join(", "), date:x.published_on||"", url:x.url, remote:!!x.telecommuting}));
+  }
+  if (d.ats === "smartrecruiters") {
+    let out = [], offset = 0, total = 1;
+    while (offset < total && offset < 1000) {
+      const j = await getJSON(`https://api.smartrecruiters.com/v1/companies/${s}/postings?limit=100&offset=${offset}`);
+      total = j.totalFound || 0;
+      out = out.concat(j.content.map(x => ({title:x.name, location:[(x.location||{}).city, (x.location||{}).country].filter(Boolean).join(", "),
+        date:ms(x.releasedDate), url:`https://jobs.smartrecruiters.com/${d.slug}/${x.id}`, remote:!!(x.location||{}).remote})));
+      offset += 100;
+      if (!j.content.length) break;
+    }
+    if (!out.length) throw new Error("no postings (the company id is case-sensitive)");
+    return out;
+  }
+  if (d.ats === "recruitee") {
+    const j = await getJSON(feedUrl(d));
+    return j.offers.map(x => ({title:x.title, location:x.location||"", date:ms(x.published_at), url:x.careers_url, remote:!!x.remote}));
+  }
+  if (d.ats === "personio") {
+    let txt = null;
+    for (const tld of ["de", "com"]) {
+      try { const r = await fetch(`https://${s}.jobs.personio.${tld}/xml`); if (r.ok) { txt = await r.text(); d.tld = tld; break; } } catch (e) {}
+    }
+    if (!txt) throw new Error("feed not found");
+    const doc = new DOMParser().parseFromString(txt, "text/xml");
+    return [...doc.querySelectorAll("position")].map(p => {
+      const g = n => (p.querySelector(n)||{}).textContent || "";
+      return {title:g("name"), location:g("office"), date:g("createdAt").slice(0,10), url:`https://${d.slug}.jobs.personio.${d.tld}/job/${g("id")}`, remote:/remote/i.test(g("office")+g("name"))};
+    });
+  }
+  throw new Error("unsupported");
+}
+
+async function guess(slug) {
+  for (const ats of ["greenhouse", "lever", "ashby"]) {
+    const d = {ats, slug};
+    try { const jobs = await load(d); if (jobs.length) return [d, jobs]; } catch (e) {}
+  }
+  return [null, null];
+}
+
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let current = [];
+
+function render(d, jobs) {
+  current = jobs;
+  const remote = jobs.filter(j => j.remote).length;
+  const cutoff = new Date(Date.now() - 7*864e5).toISOString().slice(0,10);
+  const recent = jobs.filter(j => j.date && j.date >= cutoff).length;
+  const locs = {}; jobs.forEach(j => { if (j.location) locs[j.location] = (locs[j.location]||0) + 1; });
+  const topLoc = Object.entries(locs).sort((a,b) => b[1]-a[1])[0];
+  document.getElementById("out").innerHTML = `
+    <div class="card">
+      <div class="kv">
+        <div>Hiring system</div><div><b>${NAMES[d.ats]}</b></div>
+        <div>Board id</div><div><code>${esc(d.slug)}</code></div>
+        <div>Public feed</div><div><code>${esc(feedUrl(d).replace("personio.de", "personio." + (d.tld||"de")))}</code></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b>${jobs.length.toLocaleString()}</b><span>open jobs</span></div>
+        <div class="stat"><b>${remote.toLocaleString()}</b><span>marked remote</span></div>
+        <div class="stat"><b>${recent.toLocaleString()}</b><span>posted or updated in 7 days</span></div>
+        ${topLoc ? `<div class="stat"><b>${topLoc[1]}</b><span>in ${esc(topLoc[0])} (top location)</span></div>` : ""}
+      </div>
+      <div class="filter">
+        <input id="flt" type="text" placeholder="Filter by title or location, e.g. engineer, remote, london">
+        <button class="secondary" id="csv" type="button">Download CSV</button>
+      </div>
+      <div id="tbl"></div>
+    </div>`;
+  document.getElementById("flt").addEventListener("input", e => table(e.target.value));
+  document.getElementById("csv").addEventListener("click", csv);
+  table("");
+}
+
+function table(f) {
+  const t = f.trim().toLowerCase();
+  const rows = current.filter(j => !t || (j.title + " " + j.location + (j.remote ? " remote" : "")).toLowerCase().includes(t));
+  const shown = rows.slice(0, 300);
+  document.getElementById("tbl").innerHTML = `<table><thead><tr><th>Title</th><th>Location</th><th>Remote</th><th>Date</th></tr></thead><tbody>` +
+    shown.map(j => `<tr><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></td><td>${esc(j.location)}</td><td>${j.remote ? "yes" : ""}</td><td>${esc(j.date)}</td></tr>`).join("") +
+    `</tbody></table>` + (rows.length > shown.length ? `<p style="color:#5c5c5c">Showing 300 of ${rows.length}. The CSV has all of them.</p>` : "");
+}
+
+function csv() {
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [["title","location","remote","date","url"].join(",")].concat(current.map(j => [q(j.title), q(j.location), j.remote, q(j.date), q(j.url)].join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
+  a.download = "jobs.csv"; a.click();
+}
+
+async function run(input) {
+  const out = document.getElementById("out");
+  let d = detect(input);
+  if (!d) { out.innerHTML = `<div class="card err">That doesn't look like a careers page URL. Paste a link from the company's jobs page.</div>`; return; }
+  out.innerHTML = `<div class="card">Loading jobs...</div>`;
+  if (d.ats === "workday") {
+    out.innerHTML = `<div class="card"><div class="kv">
+      <div>Hiring system</div><div><b>Workday</b></div>
+      <div>Feed</div><div><code>POST ${esc(feedUrl(d))}</code><br>body: <code>{"appliedFacets":{},"limit":20,"offset":0,"searchText":""}</code></div>
+      </div><p>Workday doesn't allow browser requests from other sites, so this page can't list the jobs directly. The
+      <a href="https://apify.com/novastd/career-jobs-monitor">Career Jobs Monitor</a> can (paste <code>${esc(input.trim())}</code> as a company), or see the
+      <a href="https://dev.to/nova_studio_127963f255de4/how-to-get-job-postings-from-any-workday-career-site-the-json-api-behind-myworkdayjobscom-4p07">Workday API walkthrough</a>.</p></div>`;
+    return;
+  }
+  try {
+    let jobs;
+    if (!d.ats) { [d, jobs] = await guess(d.slug); if (!d) throw new Error("not found on Greenhouse, Lever or Ashby under that name"); }
+    else jobs = await load(d);
+    render(d, jobs);
+    history.replaceState(null, "", "?u=" + encodeURIComponent(input.trim()));
+  } catch (e) {
+    out.innerHTML = `<div class="card err">Couldn't load jobs: ${esc(e.message)}. Check the link, or paste a link to one job from that company.</div>`;
+  }
+}
+
+document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); run(document.getElementById("q").value); });
+document.querySelectorAll(".examples a").forEach(a => a.addEventListener("click", () => { document.getElementById("q").value = a.dataset.u; run(a.dataset.u); }));
+const pre = new URLSearchParams(location.search).get("u");
+if (pre) { document.getElementById("q").value = pre; run(pre); }
+</script>
+</body>
+</html>
