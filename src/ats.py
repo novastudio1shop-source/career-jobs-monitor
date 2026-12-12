@@ -230,7 +230,9 @@ def ashby(slug: str, details: bool):
             slug, "ashby", slug, j.get("id"), j.get("title"),
             department=j.get("department"), team=j.get("team"), location=j.get("location"),
             country=addr.get("addressCountry"),
-            remote=bool(j.get("isRemote")) or j.get("workplaceType") == "Remote",
+            # Ashby sets isRemote=true on Hybrid jobs too, so trust workplaceType when present.
+            remote=(j.get("workplaceType") == "Remote") if j.get("workplaceType")
+            else (bool(j.get("isRemote")) or _remote_guess(j.get("location"))),
             employmentType=j.get("employmentType"), postedAt=j.get("publishedAt"),
             salary=sal, url=j.get("jobUrl"), applyUrl=j.get("applyUrl"),
             description=(j.get("descriptionPlain") or strip_html(j.get("descriptionHtml"))) if details else None,
