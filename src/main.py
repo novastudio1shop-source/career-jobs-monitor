@@ -44,19 +44,8 @@ async def main() -> None:
         cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=posted_days) if posted_days else None
 
         ats_mod.LOG = Actor.log.info
-        # Workday rate-limits shared cloud IPs, so Workday requests go through Apify Proxy
-        # (a few sessions = a few IPs, rotated on HTTP 429). Other systems are fetched directly.
-        if any(parse_target(t)[0] == "workday" for t in targets) and Actor.is_at_home():
-            # residential IPs first (Workday blocks datacenter ranges), then datacenter
-            for groups in (["RESIDENTIAL"], None):
-                try:
-                    cfg = await Actor.create_proxy_configuration(groups=groups)
-                    if cfg:
-                        ats_mod.PROXIES[:] = [await cfg.new_url(session_id=f"wd{i}") for i in range(8)]
-                        Actor.log.info(f"Workday requests use Apify Proxy ({'residential' if groups else 'datacenter'})")
-                        break
-                except Exception as e:
-                    Actor.log.warning(f"Apify Proxy {groups or 'datacenter'} not available: {e!r}")
+        # All systems, Workday included, are read directly. No proxy is used to get around
+        # Workday's limits: if Workday refuses (HTTP 429), the run says so and keeps what it got.
 
         seen_store = None
         seen: dict = {}
@@ -89,6 +78,10 @@ async def main() -> None:
             except NotFound as e:
                 Actor.log.warning(str(e))
                 summary.append({"input": raw, "status": "not found"})
+                continue
+            except ats_mod.WorkdayRefused as e:
+                Actor.log.warning(str(e))
+                summary.append({"input": raw, "status": "refused by Workday (HTTP 429), try later"})
                 continue
             except Exception as e:  # network trouble on one board must not stop the run
                 Actor.log.warning(f"{raw}: {e!r}")

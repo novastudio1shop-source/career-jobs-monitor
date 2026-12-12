@@ -77,7 +77,9 @@ You pay per job saved. Runs that find no new jobs in monitor mode cost almost no
 
 ## Is this allowed?
 
-The Actor reads each company's public job-board feed, the same one their career page uses to list openings. It does not log in, does not get around any protection, and collects no personal data: it collects job postings only.
+The Actor reads each company's public job-board feed, the same one their career page uses to list openings. It does not log in and collects no personal data, only job postings.
+
+**Workday:** Workday limits traffic from cloud servers, and Apify's servers are cloud servers. The Actor reads Workday sites directly and slowly, and does not use proxies or any other trick to get around that limit. If Workday refuses, the Actor waits and retries a few times, keeps the jobs it already listed, and otherwise marks the site "refused by Workday" in the run summary (no jobs saved, nothing charged for it). Try again later.
 
 ## Guides
 

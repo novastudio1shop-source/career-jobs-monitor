@@ -347,6 +347,10 @@ def _wd_split(slug: str):
 WORKDAY_SECONDS = 240  # time budget per Workday site; newest jobs come first, so a cut-off loses only old ones
 
 
+class WorkdayRefused(Exception):
+    """Workday answered 429/403 to our very first request (it limits traffic from cloud servers)."""
+
+
 def workday(slug: str, details: bool, limit: int | None = None, search: list[str] | None = None,
             known: set | None = None):
     """List a Workday site's jobs (newest first). `search` uses Workday's own search
@@ -367,10 +371,17 @@ def workday(slug: str, details: bool, limit: int | None = None, search: list[str
                 LOG(f"workday {slug}: time budget reached after {len(seen_paths)} jobs; the rest (older ones) comes next run")
                 break
             try:
-                data = http_json(api + "/jobs", {"limit": 20, "offset": offset, "searchText": q, "appliedFacets": {}}, use_proxy=True)
+                data = http_json(api + "/jobs", {"limit": 20, "offset": offset, "searchText": q, "appliedFacets": {}})
             except urllib.error.HTTPError as e:
                 if offset == 0 and not seen_paths and e.code in (400, 401, 403, 422, 500):
                     raise NotFound(slug) from e
+                if e.code in (429, 403):
+                    if not seen_paths:
+                        raise WorkdayRefused(f"workday {slug}: Workday refused requests from this server (HTTP {e.code}). "
+                                             "Nothing was charged for this site; try again later.") from e
+                    LOG(f"workday {slug}: Workday refused more requests (HTTP {e.code}) after {len(seen_paths)} jobs; "
+                        "keeping those, the rest comes next run")
+                    break
                 raise
             page = data.get("jobPostings") or []
             if total is None:
@@ -390,7 +401,7 @@ def workday(slug: str, details: bool, limit: int | None = None, search: list[str
                 LOG(f"workday {slug}: {offset} listed so far")
             if not page or offset >= total:
                 break
-            time.sleep(0.25)  # be gentle with Workday
+            time.sleep(0.5)  # be gentle with Workday
         if time.monotonic() > deadline:
             break
     postings = list(seen_paths.values())[:cap if not search else None]
@@ -427,7 +438,7 @@ def workday_enrich(jobs: list[dict]) -> int:
         if not url.startswith(prefix + "/job/"):
             return False
         try:
-            d = http_json(f"{host}/wday/cxs/{tenant}/{site}{url[len(prefix):]}", use_proxy=True).get("jobPostingInfo") or {}
+            d = http_json(f"{host}/wday/cxs/{tenant}/{site}{url[len(prefix):]}").get("jobPostingInfo") or {}
         except Exception:
             return False
         if not d:
