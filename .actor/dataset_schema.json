@@ -11,12 +11,12 @@
           "company": { "label": "Company" },
           "title": { "label": "Title" },
           "location": { "label": "Location" },
-          "remote": { "label": "Remote", "format": "boolean" },
+          "remote": { "label": "Remote" },
           "department": { "label": "Department" },
           "employmentType": { "label": "Type" },
           "salary": { "label": "Salary" },
           "postedAt": { "label": "Posted" },
-          "isNew": { "label": "New", "format": "boolean" },
+          "isNew": { "label": "New" },
           "url": { "label": "Job page", "format": "link" },
           "ats": { "label": "Source" }
         }
