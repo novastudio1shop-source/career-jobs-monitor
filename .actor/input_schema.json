@@ -6,7 +6,7 @@
     "companies": {
       "title": "Companies (career page URLs or board names)",
       "type": "array",
-      "description": "One per line. Paste a career page URL (https://boards.greenhouse.io/airbnb, https://jobs.lever.co/palantir, https://jobs.ashbyhq.com/ramp, https://apply.workable.com/huggingface, https://careers.smartrecruiters.com/BoschGroup, https://bunq.recruitee.com) or write 'ats:name' (greenhouse:airbnb, lever:palantir, ashby:ramp). A bare company name also works: the Actor checks each job-board system for it.",
+      "description": "One per line. Paste a career page URL (https://boards.greenhouse.io/airbnb, https://jobs.lever.co/palantir, https://jobs.ashbyhq.com/ramp, https://apply.workable.com/huggingface, https://careers.smartrecruiters.com/BoschGroup, https://bunq.recruitee.com, https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite, https://westwing.jobs.personio.de) or write 'ats:name' (greenhouse:airbnb, lever:palantir, ashby:ramp). A bare company name also works: the Actor checks each job-board system for it.",
       "editor": "stringList",
       "prefill": ["https://boards.greenhouse.io/airbnb", "lever:palantir", "ashby:ramp"]
     },

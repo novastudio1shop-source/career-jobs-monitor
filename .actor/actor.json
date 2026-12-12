@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "ats-jobs-monitor",
-  "title": "Career Page Jobs Scraper & New Jobs Monitor (Greenhouse, Lever, Ashby, Workable)",
-  "description": "Get every open job from company career pages on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee as clean, uniform rows. Filter by title, location, remote and date, or turn on monitor mode to get only jobs added since your last run.",
+  "title": "Career Page Jobs Scraper & New Jobs Monitor (Workday, Greenhouse, Lever)",
+  "description": "Get every open job from company career pages on Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio as clean, uniform rows. Filter by title, location, remote and date, or turn on monitor mode to get only jobs added since your last run.",
   "version": "1.0",
   "buildTag": "latest",
   "input": "./input_schema.json",

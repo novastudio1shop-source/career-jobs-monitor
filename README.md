@@ -1,6 +1,6 @@
 # Career Page Jobs Scraper & New Jobs Monitor
 
-Get every open job from company career pages that run on **Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee**, as clean rows that look the same whichever system the company uses. Turn on **monitor mode** and each run returns only the jobs posted since the last run, so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
+Get every open job from company career pages that run on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**, as clean rows that look the same whichever system the company uses. Turn on **monitor mode** and each run returns only the jobs posted since the last run, so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
 
 ## What you can use it for
 
@@ -13,14 +13,16 @@ Get every open job from company career pages that run on **Greenhouse, Lever, As
 
 | System | Example input |
 |---|---|
+| Workday | `https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite` (paste the career site URL), `workday:nvidia.wd5/NVIDIAExternalCareerSite` |
 | Greenhouse | `https://boards.greenhouse.io/airbnb`, `https://job-boards.greenhouse.io/anthropic`, `greenhouse:stripe` |
 | Lever (US and EU) | `https://jobs.lever.co/palantir`, `lever:palantir` |
 | Ashby | `https://jobs.ashbyhq.com/ramp`, `ashby:openai` |
 | Workable | `https://apply.workable.com/huggingface`, `workable:huggingface` |
 | SmartRecruiters | `https://careers.smartrecruiters.com/BoschGroup`, `smartrecruiters:BoschGroup` |
 | Recruitee | `https://bunq.recruitee.com`, `recruitee:bunq` |
+| Personio | `https://westwing.jobs.personio.de`, `personio:westwing` |
 
-Don't know which system a company uses? Just type the company name (for example `notion` or `stripe`) and the Actor checks each system for a matching board.
+Don't know which system a company uses? Just type the company name (for example `notion` or `stripe`) and the Actor checks each system for a matching board. (Workday sites can't be guessed from a name: paste the `myworkdayjobs.com` URL from the company's careers page.)
 
 ## Input
 
@@ -59,7 +61,7 @@ One row per job:
 }
 ```
 
-Salary is filled in when the company publishes it (common on Ashby, Lever and Recruitee). A `SUMMARY` record in the run's key-value store lists each company, the system found, jobs on the board and jobs saved.
+Salary is filled in when the company publishes it (common on Ashby, Lever and Recruitee). Workday sites return up to the 2,000 newest postings each; with the full description on, Workday adds the exact posting date and country (without it, the date comes from Workday's "Posted 3 Days Ago" label). A `SUMMARY` record in the run's key-value store lists each company, the system found, jobs on the board and jobs saved.
 
 Export as JSON, CSV, Excel, or connect to Google Sheets, Slack, Zapier, Make or n8n through Apify integrations.
 

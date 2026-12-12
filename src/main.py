@@ -1,5 +1,5 @@
-"""ATS Jobs Monitor: jobs from Greenhouse, Lever, Ashby, Workable, SmartRecruiters
-and Recruitee career pages, with an optional 'only new jobs since last run' mode."""
+"""ATS Jobs Monitor: jobs from Greenhouse, Lever, Ashby, Workable, SmartRecruiters,
+Recruitee, Workday and Personio career pages, with an optional 'only new jobs since last run' mode."""
 from __future__ import annotations
 
 import asyncio
@@ -9,7 +9,7 @@ import re
 
 from apify import Actor
 
-from .ats import NotFound, fetch_company, matches, parse_target
+from .ats import NotFound, fetch_company, matches, parse_target, workday_enrich
 
 EVENT = "job"
 
@@ -94,6 +94,9 @@ async def main() -> None:
             if max_total:
                 batch = batch[: max(0, max_total - pushed)]
             saved = 0
+            if batch and details and ats == "workday":
+                got = await asyncio.to_thread(workday_enrich, [j for _, j in batch])
+                Actor.log.info(f"{raw}: added descriptions to {got} of {len(batch)} Workday jobs")
             if batch:
                 res = await Actor.push_data([j for _, j in batch], charged_event_name=EVENT)
                 saved = len(batch)

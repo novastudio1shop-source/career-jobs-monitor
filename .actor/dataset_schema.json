@@ -13,7 +13,7 @@
       "ats": {
         "type": "string",
         "title": "Job-board system",
-        "description": "greenhouse, lever, ashby, workable, smartrecruiters or recruitee.",
+        "description": "workday, greenhouse, lever, ashby, workable, smartrecruiters, recruitee or personio.",
         "example": "greenhouse"
       },
       "boardSlug": {

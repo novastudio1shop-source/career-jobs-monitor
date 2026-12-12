@@ -22,15 +22,30 @@ class NotFound(Exception):
     pass
 
 
-def http_json(url: str):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return json.loads(r.read().decode("utf-8", "replace"))
-    except urllib.error.HTTPError as e:
-        if e.code in (404, 410):
-            raise NotFound(url) from e
-        raise
+def http_json(url: str, body: dict | None = None):
+    headers = {"User-Agent": UA, "Accept": "application/json"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
+    import time
+    for attempt in range(5):
+        req = urllib.request.Request(url, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                raise NotFound(url) from e
+            if e.code in (429, 503) and attempt < 4:
+                # be polite to rate limits: honor Retry-After, else back off 2, 4, 8, 16 s
+                try:
+                    wait = float(e.headers.get("Retry-After") or 0)
+                except (TypeError, ValueError):
+                    wait = 0
+                time.sleep(min(max(wait, 2 ** (attempt + 1)), 30))
+                continue
+            raise
 
 
 _TAG = re.compile(r"<[^>]+>")
@@ -266,6 +281,159 @@ def recruitee(slug: str, details: bool):
     return out
 
 
+# ------------------------------------------------------------------- Workday
+_WD_REL = re.compile(r"(\d+)\+?\s*days?\s*ago", re.I)
+
+
+def _wd_posted(text):
+    """'Posted Today' / 'Posted Yesterday' / 'Posted 3 Days Ago' / 'Posted 30+ Days Ago' -> ISO date."""
+    import datetime as dt
+    if not text:
+        return None
+    t = text.lower()
+    today = dt.datetime.now(dt.timezone.utc).date()
+    if "today" in t:
+        d = today
+    elif "yesterday" in t:
+        d = today - dt.timedelta(days=1)
+    else:
+        m = _WD_REL.search(t)
+        if not m:
+            return None
+        d = today - dt.timedelta(days=int(m.group(1)))
+    return d.isoformat() + "T00:00:00Z"
+
+
+def _wd_split(slug: str):
+    """'nvidia.wd5/NVIDIAExternalCareerSite' -> ('nvidia', 'wd5', 'NVIDIAExternalCareerSite')."""
+    m = re.match(r"^([A-Za-z0-9-]+)\.(wd\d+)/([A-Za-z0-9_-]+)$", slug.strip())
+    if not m:
+        raise NotFound(f"workday board must look like tenant.wd5/SiteName, got '{slug}'")
+    return m.group(1), m.group(2), m.group(3)
+
+
+def workday(slug: str, details: bool, limit: int | None = None):
+    tenant, wd, site = _wd_split(slug)
+    host = f"https://{tenant}.{wd}.myworkdayjobs.com"
+    api = f"{host}/wday/cxs/{tenant}/{site}"
+    postings, offset, total = [], 0, None
+    cap = min(limit or 2000, 2000)
+    while len(postings) < cap:
+        try:
+            data = http_json(api + "/jobs", {"limit": 20, "offset": offset, "searchText": "", "appliedFacets": {}})
+        except urllib.error.HTTPError as e:
+            if offset == 0 and e.code in (400, 401, 403, 422, 500):
+                raise NotFound(slug) from e
+            raise
+        page = data.get("jobPostings") or []
+        if total is None:
+            total = data.get("total") or 0  # Workday only fills 'total' on the first page
+        postings.extend(page)
+        offset += 20
+        if not page or offset >= total:
+            break
+    postings = postings[:cap]
+
+    out = []
+    for p in postings:
+        path = p.get("externalPath") or ""
+        # the last path segment (e.g. 'Senior-Engineer_JR2024421') is unique per posting;
+        # bulletFields is not always the requisition id on every Workday site
+        jid = path.rsplit("/", 1)[-1] or ((p.get("bulletFields") or [None])[0]) or p.get("title")
+        loc = p.get("locationsText")
+        out.append(_job(
+            tenant, "workday", slug, jid, p.get("title"),
+            location=loc, remote=_remote_guess(loc, p.get("title")),
+            postedAt=_wd_posted(p.get("postedOn")),
+            url=f"{host}/{site}{path}" if path else host,
+        ))
+    return out
+
+
+def workday_enrich(jobs: list[dict]) -> int:
+    """Add description, exact posting date, country and time type to Workday jobs.
+
+    Workday rate-limits detail requests, so this runs only for the jobs that are
+    actually being saved (after filters and 'only new' mode). Returns how many got details.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(j):
+        tenant, wd, site = _wd_split(j["boardSlug"])
+        host = f"https://{tenant}.{wd}.myworkdayjobs.com"
+        prefix = f"{host}/{site}"
+        url = j.get("url") or ""
+        if not url.startswith(prefix + "/job/"):
+            return False
+        try:
+            d = http_json(f"{host}/wday/cxs/{tenant}/{site}{url[len(prefix):]}").get("jobPostingInfo") or {}
+        except Exception:
+            return False
+        if not d:
+            return False
+        j["descriptionText"] = strip_html(d.get("jobDescription")) or None
+        if d.get("startDate"):
+            j["postedAt"] = d["startDate"] + "T00:00:00Z"
+        j["country"] = ((d.get("jobRequisitionLocation") or {}).get("country") or {}).get("alpha2Code") or j.get("country")
+        j["employmentType"] = d.get("timeType") or j.get("employmentType")
+        if d.get("remoteType") and "remote" in str(d["remoteType"]).lower():
+            j["remote"] = True
+        return True
+
+    with ThreadPoolExecutor(2) as ex:
+        return sum(ex.map(one, jobs))
+
+
+# ------------------------------------------------------------------- Personio
+def personio(slug: str, details: bool):
+    import xml.etree.ElementTree as ET
+    raw = None
+    for tld in ("de", "com"):
+        url = f"https://{urllib.parse.quote(slug)}.jobs.personio.{tld}/xml"
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/xml"})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                raw = r.read()
+                base = f"https://{slug}.jobs.personio.{tld}"
+                break
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                continue
+            raise
+    if raw is None:
+        raise NotFound(slug)
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        raise NotFound(slug) from e
+    if root.tag != "workzag-jobs":
+        raise NotFound(slug)
+    out = []
+    for p in root.findall("position"):
+        g = lambda k: (p.findtext(k) or "").strip() or None
+        offices = [g("office")] + [(o.text or "").strip() for o in p.findall("additionalOffices/office")]
+        loc = ", ".join(o for o in offices if o) or None
+        desc = None
+        if details:
+            parts = []
+            for jd in p.findall("jobDescriptions/jobDescription"):
+                name, val = (jd.findtext("name") or "").strip(), strip_html(jd.findtext("value"))
+                if val:
+                    parts.append((name + "\n" if name else "") + val)
+            desc = "\n\n".join(parts) or None
+        jid = g("id")
+        out.append(_job(
+            g("subcompany") or slug, "personio", slug, jid, g("name"),
+            department=g("department"), team=g("recruitingCategory"), location=loc,
+            remote=_remote_guess(loc, g("name")),
+            employmentType=", ".join(x for x in [g("employmentType"), g("schedule")] if x) or None,
+            postedAt=g("createdAt"),
+            url=f"{base}/job/{jid}", applyUrl=g("applyUrl") or f"{base}/job/{jid}",
+            description=desc,
+        ))
+    return out
+
+
 FETCHERS: dict[str, Callable] = {
     "greenhouse": greenhouse,
     "lever": lever,
@@ -273,6 +441,8 @@ FETCHERS: dict[str, Callable] = {
     "workable": workable,
     "smartrecruiters": smartrecruiters,
     "recruitee": recruitee,
+    "workday": workday,
+    "personio": personio,
 }
 
 # URL patterns -> (ats, slug group)
@@ -286,7 +456,13 @@ URL_PATTERNS = [
     ("workable", re.compile(r"([A-Za-z0-9_-]+)\.workable\.com")),
     ("smartrecruiters", re.compile(r"(?:jobs|careers)\.smartrecruiters\.com/([A-Za-z0-9_-]+)")),
     ("recruitee", re.compile(r"([A-Za-z0-9_-]+)\.recruitee\.com")),
+    ("personio", re.compile(r"([A-Za-z0-9_-]+)\.jobs\.personio\.(?:de|com)")),
 ]
+
+# Workday needs tenant + data center + site name, e.g.
+# https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite
+_WD_URL = re.compile(r"([A-Za-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)")
+_WD_SITE_URL = re.compile(r"(wd\d+)\.myworkdaysite\.com/(?:[a-z]{2}-[A-Z]{2}/)?recruiting/([A-Za-z0-9-]+)/([A-Za-z0-9_-]+)")
 
 
 def parse_target(raw: str):
@@ -294,9 +470,18 @@ def parse_target(raw: str):
     s = raw.strip()
     if not s:
         return None, ""
-    m = re.match(r"^(greenhouse|lever|ashby|workable|smartrecruiters|recruitee)\s*[:/]\s*(.+)$", s, re.I)
+    m = re.match(r"^(greenhouse|lever|ashby|workable|smartrecruiters|recruitee|workday|personio)\s*[:/]\s*(.+)$", s, re.I)
     if m:
         return m.group(1).lower(), m.group(2).strip().strip("/")
+    mw = re.search(r"([A-Za-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/wday/cxs/[A-Za-z0-9-]+/([A-Za-z0-9_-]+)", s)
+    if mw:
+        return "workday", f"{mw.group(1).lower()}.{mw.group(2)}/{mw.group(3)}"
+    mw = _WD_URL.search(s)
+    if mw and mw.group(3).lower() not in ("wday",):
+        return "workday", f"{mw.group(1).lower()}.{mw.group(2)}/{mw.group(3)}"
+    mw = _WD_SITE_URL.search(s)
+    if mw:
+        return "workday", f"{mw.group(2).lower()}.{mw.group(1)}/{mw.group(3)}"
     for ats, pat in URL_PATTERNS:
         mm = pat.search(s)
         if mm and mm.group(1).lower() not in ("www", "apply", "jobs", "careers", "api"):
@@ -309,7 +494,7 @@ def parse_target(raw: str):
     return None, s
 
 
-DETECT_ORDER = ["greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters"]
+DETECT_ORDER = ["greenhouse", "lever", "ashby", "workable", "recruitee", "personio", "smartrecruiters"]
 
 
 def fetch_company(raw: str, details: bool, ats_hint: str | None = None):
