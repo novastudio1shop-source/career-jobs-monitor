@@ -47,7 +47,16 @@ for c, a, jobs in res:
 rows.sort(key=lambda r: -r["open"])
 out = {"date": now.date().isoformat(), "companies": len(rows), "totalOpen": total, "remote": all_remote, "new7d": new7,
        "rows": rows, "roleWords": words.most_common()}
-json.dump(out, open(f"content/snapshot-{now.date().isoformat()}.json","w"), indent=1)
+snap = f"content/snapshot-{now.date().isoformat()}.json"
+if os.path.exists(snap):  # never overwrite a published snapshot; keep re-runs side by side
+    snap = f"content/snapshot-{now.date().isoformat()}-rerun-{now.strftime('%H%M')}.json"
+json.dump(out, open(snap, "w"), indent=1)
+print("snapshot saved:", snap)
+# job ids per company, so a later run can count exactly which jobs are new
+ids = {jobs[0]["company"]: sorted(j["jobId"] for j in jobs) for c, a, jobs in res if jobs}
+stamp = now.strftime("%Y%m%d-%H%M")
+json.dump(ids, open(f"content/ids-{stamp}.json", "w"))
+print("ids saved:", f"content/ids-{stamp}.json")
 print(json.dumps({k: out[k] for k in ["date","companies","totalOpen","remote","new7d"]}))
 for r in rows[:15]: print(r)
 print(out["roleWords"])

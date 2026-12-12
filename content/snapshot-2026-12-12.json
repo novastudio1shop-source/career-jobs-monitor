@@ -2,14 +2,14 @@
  "date": "2026-12-12",
  "companies": 37,
  "totalOpen": 9520,
- "remote": 2904,
+ "remote": 1950,
  "new7d": 840,
  "rows": [
   {
    "company": "Openai",
    "system": "ashby",
    "open": 905,
-   "remote": 660,
+   "remote": 30,
    "new7d": 80
   },
   {
@@ -128,7 +128,7 @@
    "company": "Ramp",
    "system": "ashby",
    "open": 185,
-   "remote": 169,
+   "remote": 31,
    "new7d": 12
   },
   {
@@ -149,7 +149,7 @@
    "company": "Notion",
    "system": "ashby",
    "open": 172,
-   "remote": 105,
+   "remote": 1,
    "new7d": 8
   },
   {
@@ -177,7 +177,7 @@
    "company": "Perplexity",
    "system": "ashby",
    "open": 146,
-   "remote": 72,
+   "remote": 1,
    "new7d": 10
   },
   {
@@ -219,7 +219,7 @@
    "company": "Supabase",
    "system": "ashby",
    "open": 80,
-   "remote": 56,
+   "remote": 79,
    "new7d": 2
   },
   {
@@ -240,14 +240,14 @@
    "company": "Replit",
    "system": "ashby",
    "open": 36,
-   "remote": 35,
+   "remote": 3,
    "new7d": 2
   },
   {
    "company": "Linear",
    "system": "ashby",
    "open": 30,
-   "remote": 30,
+   "remote": 28,
    "new7d": 1
   },
   {
@@ -322,5 +322,6 @@
    "data scientist",
    75
   ]
- ]
+ ],
+ "note": "remote = workplaceType Remote (Ashby), or 'remote' in location; Ashby Hybrid jobs no longer counted (fix 2026-12-12, commit e68a6d0). Open-job counts identical to the first published run."
 }
