@@ -347,9 +347,12 @@ def _wd_split(slug: str):
 WORKDAY_SECONDS = 240  # time budget per Workday site; newest jobs come first, so a cut-off loses only old ones
 
 
-def workday(slug: str, details: bool, limit: int | None = None, search: list[str] | None = None):
+def workday(slug: str, details: bool, limit: int | None = None, search: list[str] | None = None,
+            known: set | None = None):
     """List a Workday site's jobs (newest first). `search` uses Workday's own search
-    (one query per keyword, merged) so big sites don't need all 2,000 postings fetched."""
+    (one query per keyword, merged) so big sites don't need all 2,000 postings fetched.
+    `known`: job ids listed on an earlier monitor run. Workday lists newest first, so after
+    3 pages in a row with nothing new we stop paging (saves proxy traffic and run time)."""
     import time
     tenant, wd, site = _wd_split(slug)
     host = f"https://{tenant}.{wd}.myworkdayjobs.com"
@@ -358,7 +361,7 @@ def workday(slug: str, details: bool, limit: int | None = None, search: list[str
     deadline = time.monotonic() + WORKDAY_SECONDS
     seen_paths: dict[str, dict] = {}
     for q in (search or [""]):
-        offset, total, got = 0, None, 0
+        offset, total, got, old_pages = 0, None, 0, 0
         while got < cap:
             if time.monotonic() > deadline:
                 LOG(f"workday {slug}: time budget reached after {len(seen_paths)} jobs; the rest (older ones) comes next run")
@@ -375,6 +378,12 @@ def workday(slug: str, details: bool, limit: int | None = None, search: list[str
                 LOG(f"workday {slug}: {total} postings" + (f" matching '{q}'" if q else ""))
             for p in page:
                 seen_paths.setdefault(p.get("externalPath") or p.get("title"), p)
+            if known:
+                ids = [(p.get("externalPath") or "").rsplit("/", 1)[-1] for p in page]
+                old_pages = old_pages + 1 if ids and all(i in known for i in ids) else 0
+                if old_pages >= 3:
+                    LOG(f"workday {slug}: reached jobs listed on the last run after {offset + 20} postings; stopping early")
+                    break
             got += len(page)
             offset += 20
             if offset % 400 == 0:
@@ -550,13 +559,14 @@ DETECT_ORDER = ["greenhouse", "lever", "ashby", "workable", "recruitee", "person
 
 
 def fetch_company(raw: str, details: bool, ats_hint: str | None = None,
-                  workday_limit: int | None = None, workday_search: list[str] | None = None):
+                  workday_limit: int | None = None, workday_search: list[str] | None = None,
+                  workday_known: set | None = None):
     """Return (ats, slug, jobs). Raises NotFound if no board is found."""
     ats, slug = parse_target(raw)
     if ats_hint and not ats:
         ats = ats_hint
     if ats == "workday":
-        return ats, slug, workday(slug, details, limit=workday_limit, search=workday_search)
+        return ats, slug, workday(slug, details, limit=workday_limit, search=workday_search, known=workday_known)
     if ats:
         return ats, slug, FETCHERS[ats](slug, details)
     tried = []

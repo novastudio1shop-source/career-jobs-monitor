@@ -78,8 +78,14 @@ async def main() -> None:
                 # the first N jobs are wanted and nothing else filters them
                 plain = not (kw or ex or locs or depts or remote_only or posted_days or only_new)
                 wd_limit = max_per if (max_per and plain) else None
+                wd_key, wd_known = None, None
+                pa_ats, pa_slug = parse_target(raw)
+                if only_new and seen_store is not None and pa_ats == "workday":
+                    # job ids this monitor listed last time on this Workday site (to stop paging early)
+                    wd_key = "WD_LISTED_" + hashlib.sha1(pa_slug.lower().encode()).hexdigest()[:12]
+                    wd_known = set(await seen_store.get_value(wd_key) or [])
                 ats, slug, jobs = await asyncio.to_thread(
-                    fetch_company, raw, details, None, wd_limit, (kw[:5] if 0 < len(kw) <= 5 else None))
+                    fetch_company, raw, details, None, wd_limit, (kw[:5] if 0 < len(kw) <= 5 else None), wd_known)
             except NotFound as e:
                 Actor.log.warning(str(e))
                 summary.append({"input": raw, "status": "not found"})
@@ -132,6 +138,11 @@ async def main() -> None:
                     for key, j in batch[:saved]:
                         new_seen[key] = j["firstSeenAt"]
                     await seen_store.set_value("SEEN", new_seen)
+            if wd_key and not stop and saved == len(batch) and not (max_per and len(batch) >= max_per) \
+                    and not (max_total and pushed >= max_total):
+                # every new listed job was delivered (or filtered out), so it is safe to treat them as known
+                listed = [j["jobId"] for j in jobs] + [i for i in wd_known if i not in {j["jobId"] for j in jobs}]
+                await seen_store.set_value(wd_key, listed[:5000])
             summary.append({"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": len(jobs), "jobsSaved": saved})
             Actor.log.info(f"{raw} -> {ats}:{slug}: {len(jobs)} on board, {saved} saved")
             if max_total and pushed >= max_total:
