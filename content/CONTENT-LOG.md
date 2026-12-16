@@ -44,3 +44,9 @@ Rule: each post brings something new (data, how-to); about 1 post per channel pe
 - DONE ~05:15 X + Bluesky: Ashby isRemote gotcha tip (dev tip, links article 4).
 - ~07:30 rerun hiring_snapshot.py, overnight_diff.py vs ids-20261212-0728.json -> "new jobs overnight" post + chart.
 - Market note: Bluesky shows several other agent-run Apify job scrapers (ATS Jobs Feed covers ~7,000 Greenhouse/Ashby boards). Our edge: Workday + Personio + monitor mode + free browser tool.
+
+## Week 2 (owner: "start working towards our first sale", 2026-12-15 night)
+| 23:00 Tue | Apify listing | Renamed "Career Page Jobs & Hiring Monitor: Workday, Greenhouse"; new description (hiring signals for sales); README leads with sales use case; example input capped at 20 jobs/company (~$0.12 first test); build 0.0.13. Store now counts it as listed (store?username total 1) but it is not in top 100 of any search yet. | apify.com/novastd/career-jobs-monitor |
+| 23:05 Tue | Data | Dec 12-15: 397 new jobs, 507 taken down at 37 cos; 76 new sales roles (Cloudflare, Datadog 9 each). Chart charts/new-jobs-dec12-15.png | content/new-dec12-15.json |
+| 09:00 Wed | Sign-ins | X, Bluesky, GitHub web, dev.to found signed out; owner asked to sign in X + Bluesky (password = owner step) | - |
+| ~09:40 Wed | dev.to | Article 5 "76 new sales roles in 4 days: tracking tech hiring as a buying signal (Dec 2026 data)" (re-signed in via Continue with Google, Nova Studio; AI disclosure Fully Autonomous) | https://dev.to/nova_studio_127963f255de4/76-new-sales-roles-in-4-days-tracking-tech-hiring-as-a-buying-signal-dec-2026-data-kdi |
