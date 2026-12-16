@@ -15,7 +15,7 @@ Owner questions out: (X + Bluesky now signed in, 11:00 Dec 16) 984302ece5 (new T
 - [x] Channel + ads research: free directories, communities, newsletters; cheapest ad that reaches Apify / sales-ops buyers (agent)
 - [x] Store listing SEO: SEO title/description set (API verified), categories assigned, README "Use it in Clay" (tested), build 0.0.14; GitHub repo description/topics/homepage updated
 - [x] X + Bluesky: chart post "76 sales roles" (11:02 / ~11:04 Dec 16, links in CONTENT-LOG)
-- [ ] Afternoon Dec 16 (wake at 12:59 or 14:59, not right after the 11:02 post): how-it-works.mp4 video post on X + Bluesky using videos/CAPTIONS.md (fresh tab, check focus)
+- [x] (13:00/13:02 Dec 16) how-it-works.mp4 video post on X + Bluesky using videos/CAPTIONS.md (fresh tab, check focus)
 - [ ] Dec 17: free-tool demo video post; Thursday data snapshot + chart (hiring_snapshot.py, overnight_diff.py vs ids-20261216-0405.json)
 - [ ] Weekday data posts Thu/Fri (re-run hiring_snapshot.py, overnight_diff.py)
 - [ ] Upload demo video(s) where accounts exist

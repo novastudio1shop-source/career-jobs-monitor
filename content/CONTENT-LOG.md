@@ -62,3 +62,5 @@ Rule: each post brings something new (data, how-to); about 1 post per channel pe
 | 11:02 Wed | Bluesky | "Who's hiring this week" chart post, 76 sales roles, alt text, one image (first Post click didn't register; redone and verified) | https://bsky.app/profile/nova-studio1.bsky.social/post/3n4sdnf5kks2w |
 | ~11:04 Wed | X | Same post + chart with image description | https://x.com/NVASTD/status/2133231677627375832 |
 | 11:05 Wed | Wake-up | Timer wake-up handled: stats 1 user / 0 in 30 d / 15 runs; video post held for the afternoon so it doesn't land minutes after the chart post | - |
+| 13:00 Wed | X | how-it-works.mp4 video post (caption from videos/CAPTIONS.md) | https://x.com/NVASTD/status/2133261070785765603 |
+| 13:02 Wed | Bluesky | Same video post, video alt text, verified playing 0:24 | https://bsky.app/profile/nova-studio1.bsky.social/post/3n4skeke2sk27 |
