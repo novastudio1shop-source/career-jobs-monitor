@@ -117,7 +117,7 @@ async function load(d) {
   const s = encodeURIComponent(d.slug);
   if (d.ats === "greenhouse") {
     const j = await getJSON(feedUrl(d));
-    return j.jobs.map(x => ({title:x.title, location:(x.location||{}).name||"", date:ms(x.updated_at), url:x.absolute_url, remote:/remote/i.test((x.location||{}).name||"")}));
+    return j.jobs.map(x => ({title:x.title, location:(x.location||{}).name||"", date:ms(x.first_published||x.updated_at), url:x.absolute_url, remote:/remote/i.test((x.location||{}).name||"")}));
   }
   if (d.ats === "lever") {
     const j = await getJSON(`https://api.lever.co/v0/postings/${s}?mode=json`);
@@ -194,7 +194,7 @@ function render(d, jobs) {
       <div class="stats">
         <div class="stat"><b>${jobs.length.toLocaleString()}</b><span>open jobs</span></div>
         <div class="stat"><b>${remote.toLocaleString()}</b><span>marked remote</span></div>
-        <div class="stat"><b>${recent.toLocaleString()}</b><span>posted or updated in 7 days</span></div>
+        <div class="stat"><b>${recent.toLocaleString()}</b><span>posted in 7 days</span></div>
         ${topLoc ? `<div class="stat"><b>${topLoc[1]}</b><span>in ${esc(topLoc[0])} (top location)</span></div>` : ""}
       </div>
       <div class="filter">
