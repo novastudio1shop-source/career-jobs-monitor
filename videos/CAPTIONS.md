@@ -4,7 +4,7 @@ Links:
 - Actor: https://apify.com/novastd/career-jobs-monitor
 - Free tool: https://novastudio1shop-source.github.io/career-jobs-monitor/
 
-All numbers come from SNAPSHOTS.md and content/new-dec12-15.json (37 companies, Dec 12 07:28 to Dec 16 04:05 UTC). The Airbnb count (174 open jobs) is what the free tool showed on Dec 16, 2026.
+All numbers come from SNAPSHOTS.md and content/new-dec12-15.json (37 companies, Dec 12 07:28 to Dec 16 04:05 UTC). The Airbnb count (173 open jobs, 21 posted in the last 7 days) is what the free tool showed at 10:58 on Dec 16, 2026, after the first_published date fix.
 
 ---
 
