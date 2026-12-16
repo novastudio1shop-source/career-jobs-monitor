@@ -27,6 +27,7 @@ class NotFound(Exception):
 PROXIES: list[str] = []
 _proxy_pos = [0]
 LOG = lambda msg: None  # main.py points this at Actor.log.info
+WORKDAY_TOTALS: dict[str, int] = {}  # site -> postings Workday reports (for the run summary)
 STATS = {"retries": 0}
 
 
@@ -386,6 +387,8 @@ def workday(slug: str, details: bool, limit: int | None = None, search: list[str
             page = data.get("jobPostings") or []
             if total is None:
                 total = data.get("total") or 0  # Workday only fills 'total' on the first page
+                if not q:
+                    WORKDAY_TOTALS[slug] = total
                 LOG(f"workday {slug}: {total} postings" + (f" matching '{q}'" if q else ""))
             for p in page:
                 seen_paths.setdefault(p.get("externalPath") or p.get("title"), p)

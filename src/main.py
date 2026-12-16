@@ -76,8 +76,10 @@ async def main() -> None:
                 ats, slug, jobs = await asyncio.to_thread(
                     fetch_company, raw, details, None, wd_limit, (kw[:5] if 0 < len(kw) <= 5 else None), wd_known)
             except NotFound as e:
-                Actor.log.warning(str(e))
-                summary.append({"input": raw, "status": "not found"})
+                hint = ("Open the company's careers page and paste the job-board link it uses "
+                        "(for example a jobs.ashbyhq.com, boards.greenhouse.io or myworkdayjobs.com URL).")
+                Actor.log.warning(f"{raw}: no job board found ({e}). {hint}")
+                summary.append({"input": raw, "status": "not found", "hint": hint})
                 continue
             except ats_mod.WorkdayRefused as e:
                 Actor.log.warning(str(e))
@@ -136,8 +138,14 @@ async def main() -> None:
                 # every new listed job was delivered (or filtered out), so it is safe to treat them as known
                 listed = [j["jobId"] for j in jobs] + [i for i in wd_known if i not in {j["jobId"] for j in jobs}]
                 await seen_store.set_value(wd_key, listed[:5000])
-            summary.append({"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": len(jobs), "jobsSaved": saved})
-            Actor.log.info(f"{raw} -> {ats}:{slug}: {len(jobs)} on board, {saved} saved")
+            on_board = len(jobs)
+            if ats == "workday":
+                # Workday is read newest first and paging stops once enough jobs are listed,
+                # so report the site's own total rather than how many were listed
+                on_board = max(ats_mod.WORKDAY_TOTALS.get(slug, 0), len(jobs))
+            summary.append({"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": on_board, "jobsSaved": saved})
+            Actor.log.info(f"{raw} -> {ats}:{slug}: {on_board} on board, {saved} saved"
+                           + (f" ({len(jobs)} newest listed)" if on_board != len(jobs) else ""))
             if max_total and pushed >= max_total:
                 break
 
