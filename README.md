@@ -1,11 +1,14 @@
-# Career Page Jobs Scraper & New Jobs Monitor
+# Career Page Jobs & Hiring Monitor
 
-Get every open job from company career pages that run on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**, as clean rows that look the same whichever system the company uses. Turn on **monitor mode** and each run returns only the jobs posted since the last run, so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
+**See which companies are hiring, and what they just posted.** Give it a list of companies; get every open job from their own career pages, and on later runs only the new ones.
+
+Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**. Every job comes out as the same clean row, whichever system the company uses. Turn on **monitor mode** and each run returns only the jobs posted since the last run, so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
 
 ## What you can use it for
 
+- **Sales and lead generation (hiring signals):** watch your target accounts. A company that opens 10 sales roles or its first data team is growing and buying. Schedule a daily run in monitor mode and send new jobs to Slack, a Google Sheet or your CRM.
 - **Job alerts and job boards:** feed new openings from a list of companies into your site, newsletter, Slack or Google Sheet.
-- **Sales and recruiting signals:** a company that suddenly opens 10 sales roles is growing. Watch your target accounts and act first.
+- **Recruiting:** see what roles competitors are hiring for, and where.
 - **Market research:** count openings by company, team, location or remote status over time.
 - **Job hunting:** watch the 50 companies you want to work for and get only the new roles.
 
