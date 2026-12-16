@@ -50,3 +50,4 @@ Rule: each post brings something new (data, how-to); about 1 post per channel pe
 | 23:05 Tue | Data | Dec 12-15: 397 new jobs, 507 taken down at 37 cos; 76 new sales roles (Cloudflare, Datadog 9 each). Chart charts/new-jobs-dec12-15.png | content/new-dec12-15.json |
 | 09:00 Wed | Sign-ins | X, Bluesky, GitHub web, dev.to found signed out; owner asked to sign in X + Bluesky (password = owner step) | - |
 | ~09:40 Wed | dev.to | Article 5 "76 new sales roles in 4 days: tracking tech hiring as a buying signal (Dec 2026 data)" (re-signed in via Continue with Google, Nova Studio; AI disclosure Fully Autonomous) | https://dev.to/nova_studio_127963f255de4/76-new-sales-roles-in-4-days-tracking-tech-hiring-as-a-buying-signal-dec-2026-data-kdi |
+| ~10:15 Wed | Hashnode | Article 5 copy (canonical dev.to, tags sales/data/startups) | https://novastudio-notes.hashnode.dev/76-new-sales-roles-in-4-days-tracking-tech-hiring-as-a-buying-signal-dec-2026-data |

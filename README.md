@@ -6,7 +6,7 @@ Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartR
 
 ## What you can use it for
 
-- **Sales and lead generation (hiring signals):** watch your target accounts. A company that opens 10 sales roles or its first data team is growing and buying. Schedule a daily run in monitor mode and send new jobs to Slack, a Google Sheet or your CRM.
+- **Sales and lead generation (hiring signals):** watch your target accounts. A company that opens 10 sales roles or its first data team is growing and buying. Schedule a daily run in monitor mode and send new jobs to Slack, a Google Sheet, Clay or your CRM.
 - **Job alerts and job boards:** feed new openings from a list of companies into your site, newsletter, Slack or Google Sheet.
 - **Recruiting:** see what roles competitors are hiring for, and where.
 - **Market research:** count openings by company, team, location or remote status over time.
@@ -73,6 +73,25 @@ Export as JSON, CSV, Excel, or connect to Google Sheets, Slack, Zapier, Make or 
 The Actor remembers which jobs it has already returned in a key-value store in your own Apify account, named after the monitor name. On the next run it saves only jobs it hasn't seen before. The first run returns everything currently open. To start over, use a new monitor name.
 
 **Tip:** create a schedule (Daily, 8:00) with monitor mode on and connect the dataset to Slack or email. You get a short list of new openings each morning.
+
+## Use it in Clay
+
+Clay can run Apify Actors from a table ([Clay's guide](https://docs.clay.com/en/articles/9672260-run-apify-actor-with-apify)).
+
+- **Hiring signals per account:** in a table with a careers-page URL (or company name) column, choose **Add enrichment → Apify → Run Apify Actor**, pick `novastd/career-jobs-monitor`, and put that column into the `companies` list of the input JSON. For example, to see recent sales hiring:
+
+  ```json
+  {
+    "companies": ["https://boards.greenhouse.io/airbnb"],
+    "titleKeywords": ["account executive", "sales", "business development"],
+    "postedWithinDays": 14,
+    "maxJobsPerCompany": 50
+  }
+  ```
+
+- **A daily feed of new jobs:** schedule the Actor in Apify with monitor mode on, then bring the results into Clay with the Apify source ([Pull data from Apify actor](https://docs.clay.com/en/articles/9672319-pull-data-from-apify-actor-with-apify)).
+
+Runs started from Clay use your own Apify account and the same price per job.
 
 ## Pricing
 
