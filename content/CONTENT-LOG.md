@@ -60,4 +60,5 @@ Rule: each post brings something new (data, how-to); about 1 post per channel pe
 (Times for Dec 16 corrected at 10:56 from git commit times; earlier rows had guessed clock times.)
 | 10:59 Wed | Fixes (Checker) | Free tool: Greenhouse dates now first_published (Airbnb: 21 posted in 7 days, was "174 posted or updated"); demo-free-tool.mp4 + cover re-recorded and frame-checked (173 open). Wake timer installed for this session (Windows task "Nova Wake - budget project (jobs)", every 2 h until Dec 20 23:00, switch apify-jobs/WAKE-ON.txt); CronCreate jobs deleted (they don't fire here) | docs/, videos/ |
 | 11:02 Wed | Bluesky | "Who's hiring this week" chart post, 76 sales roles, alt text, one image (first Post click didn't register; redone and verified) | https://bsky.app/profile/nova-studio1.bsky.social/post/3n4sdnf5kks2w |
-| ~11:12 Wed | X | Same post + chart with image description | https://x.com/NVASTD/status/2133231677627375832 |
+| ~11:04 Wed | X | Same post + chart with image description | https://x.com/NVASTD/status/2133231677627375832 |
+| 11:05 Wed | Wake-up | Timer wake-up handled: stats 1 user / 0 in 30 d / 15 runs; video post held for the afternoon so it doesn't land minutes after the chart post | - |
