@@ -1,0 +1,326 @@
+{
+ "date": "2026-12-16",
+ "companies": 37,
+ "totalOpen": 9410,
+ "remote": 1915,
+ "new7d": 836,
+ "rows": [
+  {
+   "company": "Openai",
+   "system": "ashby",
+   "open": 902,
+   "remote": 30,
+   "new7d": 84
+  },
+  {
+   "company": "Databricks",
+   "system": "greenhouse",
+   "open": 785,
+   "remote": 76,
+   "new7d": 50
+  },
+  {
+   "company": "Stripe",
+   "system": "greenhouse",
+   "open": 736,
+   "remote": 114,
+   "new7d": 51
+  },
+  {
+   "company": "Anthropic",
+   "system": "greenhouse",
+   "open": 721,
+   "remote": 62,
+   "new7d": 72
+  },
+  {
+   "company": "Cloudflare",
+   "system": "greenhouse",
+   "open": 554,
+   "remote": 2,
+   "new7d": 41
+  },
+  {
+   "company": "MongoDB",
+   "system": "greenhouse",
+   "open": 451,
+   "remote": 0,
+   "new7d": 52
+  },
+  {
+   "company": "Datadog",
+   "system": "greenhouse",
+   "open": 403,
+   "remote": 74,
+   "new7d": 36
+  },
+  {
+   "company": "Okta",
+   "system": "greenhouse",
+   "open": 341,
+   "remote": 20,
+   "new7d": 32
+  },
+  {
+   "company": "Palantir",
+   "system": "lever",
+   "open": 311,
+   "remote": 0,
+   "new7d": 5
+  },
+  {
+   "company": "Samsara",
+   "system": "greenhouse",
+   "open": 304,
+   "remote": 266,
+   "new7d": 12
+  },
+  {
+   "company": "Elastic",
+   "system": "greenhouse",
+   "open": 302,
+   "remote": 0,
+   "new7d": 27
+  },
+  {
+   "company": "Brex",
+   "system": "greenhouse",
+   "open": 273,
+   "remote": 0,
+   "new7d": 32
+  },
+  {
+   "company": "Roblox",
+   "system": "greenhouse",
+   "open": 258,
+   "remote": 4,
+   "new7d": 22
+  },
+  {
+   "company": "GitLab",
+   "system": "greenhouse",
+   "open": 236,
+   "remote": 226,
+   "new7d": 29
+  },
+  {
+   "company": "Coinbase",
+   "system": "greenhouse",
+   "open": 225,
+   "remote": 195,
+   "new7d": 16
+  },
+  {
+   "company": "Affirm",
+   "system": "greenhouse",
+   "open": 220,
+   "remote": 208,
+   "new7d": 14
+  },
+  {
+   "company": "Robinhood",
+   "system": "greenhouse",
+   "open": 186,
+   "remote": 0,
+   "new7d": 28
+  },
+  {
+   "company": "Ramp",
+   "system": "ashby",
+   "open": 185,
+   "remote": 30,
+   "new7d": 10
+  },
+  {
+   "company": "Reddit",
+   "system": "greenhouse",
+   "open": 183,
+   "remote": 113,
+   "new7d": 26
+  },
+  {
+   "company": "Airbnb",
+   "system": "greenhouse",
+   "open": 172,
+   "remote": 13,
+   "new7d": 20
+  },
+  {
+   "company": "Notion",
+   "system": "ashby",
+   "open": 169,
+   "remote": 1,
+   "new7d": 5
+  },
+  {
+   "company": "Scale AI",
+   "system": "greenhouse",
+   "open": 165,
+   "remote": 0,
+   "new7d": 6
+  },
+  {
+   "company": "Figma",
+   "system": "greenhouse",
+   "open": 153,
+   "remote": 0,
+   "new7d": 15
+  },
+  {
+   "company": "Lyft",
+   "system": "greenhouse",
+   "open": 147,
+   "remote": 0,
+   "new7d": 18
+  },
+  {
+   "company": "Perplexity",
+   "system": "ashby",
+   "open": 146,
+   "remote": 1,
+   "new7d": 10
+  },
+  {
+   "company": "Pinterest",
+   "system": "greenhouse",
+   "open": 138,
+   "remote": 67,
+   "new7d": 20
+  },
+  {
+   "company": "Asana",
+   "system": "greenhouse",
+   "open": 120,
+   "remote": 3,
+   "new7d": 24
+  },
+  {
+   "company": "Instacart",
+   "system": "greenhouse",
+   "open": 107,
+   "remote": 105,
+   "new7d": 21
+  },
+  {
+   "company": "Twilio",
+   "system": "greenhouse",
+   "open": 102,
+   "remote": 100,
+   "new7d": 21
+  },
+  {
+   "company": "Supabase",
+   "system": "ashby",
+   "open": 82,
+   "remote": 81,
+   "new7d": 5
+  },
+  {
+   "company": "Dropbox",
+   "system": "greenhouse",
+   "open": 81,
+   "remote": 81,
+   "new7d": 19
+  },
+  {
+   "company": "Vercel",
+   "system": "greenhouse",
+   "open": 77,
+   "remote": 5,
+   "new7d": 1
+  },
+  {
+   "company": "Duolingo",
+   "system": "greenhouse",
+   "open": 60,
+   "remote": 1,
+   "new7d": 3
+  },
+  {
+   "company": "Replit",
+   "system": "ashby",
+   "open": 33,
+   "remote": 2,
+   "new7d": 2
+  },
+  {
+   "company": "Linear",
+   "system": "ashby",
+   "open": 32,
+   "remote": 30,
+   "new7d": 2
+  },
+  {
+   "company": "Discord",
+   "system": "greenhouse",
+   "open": 26,
+   "remote": 5,
+   "new7d": 2
+  },
+  {
+   "company": "Squarespace",
+   "system": "greenhouse",
+   "open": 24,
+   "remote": 0,
+   "new7d": 3
+  }
+ ],
+ "roleWords": [
+  [
+   "engineer",
+   3448
+  ],
+  [
+   "manager",
+   2145
+  ],
+  [
+   "account executive",
+   895
+  ],
+  [
+   "sales",
+   574
+  ],
+  [
+   "solutions",
+   540
+  ],
+  [
+   "security",
+   353
+  ],
+  [
+   "product manager",
+   321
+  ],
+  [
+   "intern",
+   312
+  ],
+  [
+   "marketing",
+   256
+  ],
+  [
+   "research",
+   203
+  ],
+  [
+   "machine learning",
+   153
+  ],
+  [
+   "designer",
+   139
+  ],
+  [
+   "recruiter",
+   98
+  ],
+  [
+   "data scientist",
+   72
+  ]
+ ]
+}
