@@ -4,6 +4,8 @@
 
 Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**. Every job comes out as the same clean row, whichever system the company uses. Turn on **monitor mode** and each run returns only the jobs posted since the last run, so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
 
+![How it works: your list of companies in, one clean row per job out, daily monitor mode, new jobs sent to Slack, Sheets or webhooks](https://raw.githubusercontent.com/novastudio1shop-source/career-jobs-monitor/main/assets/how-it-works.gif)
+
 ## What you can use it for
 
 - **Sales and lead generation (hiring signals):** watch your target accounts. A company that opens 10 sales roles or its first data team is growing and buying. Schedule a daily run in monitor mode and send new jobs to Slack, a Google Sheet, Clay or your CRM.
