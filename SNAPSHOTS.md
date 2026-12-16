@@ -47,3 +47,53 @@ Listings, not headcount; "new" = posted in the last 7 days according to each sys
 | Squarespace | greenhouse | 22 | 2 |
 
 Want this as a daily feed of only the new postings? Use the hosted version with monitor mode: https://apify.com/novastd/career-jobs-monitor
+
+## Week of Dec 12 to Dec 15, 2026: what changed
+
+Same 37 companies, compared job by job (by posting id) between Dec 12 07:28 UTC and Dec 16 04:05 UTC.
+
+- **397 new postings**, **507 taken down** (filled, paused or expired: the feed doesn't say which).
+- New postings by type (a title can match more than one): Engineering 142, Sales / account exec 76, AI / ML / research 45, Customer success / support 38, Marketing 16, Product / design 15.
+- Most new sales roles: Cloudflare 9, Datadog 9, Brex 7, Stripe 6, Elastic 6.
+
+| Company | New | Taken down | Open now |
+|---|---|---|---|
+| OpenAI | 29 | 32 | 902 |
+| Databricks | 27 | 44 | 785 |
+| Stripe | 27 | 25 | 736 |
+| Anthropic | 26 | 23 | 721 |
+| Okta | 23 | 27 | 341 |
+| Cloudflare | 21 | 20 | 554 |
+| MongoDB | 19 | 18 | 451 |
+| Robinhood | 18 | 20 | 186 |
+| GitLab | 15 | 8 | 236 |
+| Pinterest | 15 | 8 | 138 |
+| Datadog | 14 | 16 | 403 |
+| Instacart | 14 | 16 | 107 |
+| Samsara | 14 | 24 | 304 |
+| Airbnb | 12 | 19 | 172 |
+| Roblox | 12 | 13 | 258 |
+| Twilio | 12 | 19 | 102 |
+| Reddit | 11 | 11 | 183 |
+| Elastic | 10 | 55 | 302 |
+| Figma | 10 | 4 | 153 |
+| Asana | 8 | 4 | 120 |
+| Brex | 8 | 20 | 273 |
+| Coinbase | 7 | 25 | 225 |
+| Scale AI | 6 | 3 | 165 |
+| Affirm | 5 | 7 | 220 |
+| Dropbox | 5 | 15 | 81 |
+| Lyft | 5 | 5 | 147 |
+| Palantir | 5 | 3 | 311 |
+| Ramp | 5 | 5 | 185 |
+| Perplexity | 3 | 3 | 146 |
+| Supabase | 3 | 1 | 82 |
+| Linear | 2 | 0 | 32 |
+| Squarespace | 2 | 0 | 24 |
+| Discord | 1 | 3 | 26 |
+| Notion | 1 | 4 | 169 |
+| Replit | 1 | 4 | 33 |
+| Vercel | 1 | 1 | 77 |
+| Duolingo | 0 | 2 | 60 |
+
+Want only the new postings for your own list of companies, every morning? Run the hosted version in monitor mode: https://apify.com/novastd/career-jobs-monitor
