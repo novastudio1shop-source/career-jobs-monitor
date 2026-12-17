@@ -37,6 +37,7 @@ Owner questions out: (X + Bluesky now signed in, 11:00 Dec 16) 984302ece5 (new T
 - GitHub issues: no open questions where the tool is a real answer.
 
 ## Drafts ready
+- Thu Dec 17 data post (prepared 05:00-05:15, post after 8am; X + Bluesky): "New sales jobs in the last 30 hours, from 37 tech companies' career pages: 35 sales roles among 211 new postings (216 came down). Stripe posted 6, Datadog and Samsara 4 each. Hiring is a buying signal. Track your own accounts: https://apify.com/novastd/career-jobs-monitor" + charts/new-sales-dec16-17.png. ALT: "Bar chart: new sales job postings, Dec 16 04:05 to Dec 17 10:00 UTC, on 37 tech companies' career pages. Stripe 6, Datadog 4, Samsara 4, Ramp 3, Cloudflare 3, Elastic 3, GitLab 2, Okta 2. In total 211 new jobs, 216 taken down, 35 sales roles." Data: content/new-20261216-0405_20261217-1000.json (content/daily_new.py).
 - X/Bluesky: "Who's hiring this week? I tracked the career pages of 37 tech companies from Dec 12 to Dec 15. 397 new jobs posted, 507 taken down. 76 of the new ones are sales roles: Cloudflare and Datadog posted 9 each. Hiring = a buying signal. Track your accounts: https://apify.com/novastd/career-jobs-monitor" + charts/new-jobs-dec12-15.png
 - LinkedIn (if account): same data, longer: why hiring is a buying signal, how to track your account list in Clay or a daily Apify schedule; link the dev.to article; tag Apify.
 

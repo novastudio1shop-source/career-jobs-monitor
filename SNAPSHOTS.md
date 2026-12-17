@@ -97,3 +97,12 @@ Same 37 companies, compared job by job (by posting id) between Dec 12 07:28 UTC 
 | Duolingo | 0 | 2 | 60 |
 
 Want only the new postings for your own list of companies, every morning? Run the hosted version in monitor mode: https://apify.com/novastd/career-jobs-monitor
+
+## New postings, Dec 16 04:05 to Dec 17 10:00 UTC (about 30 hours)
+
+Same 37 companies, posting ids compared (content/daily_new.py; data in content/new-20261216-0405_20261217-1000.json).
+
+- 211 new postings, 216 taken down.
+- New sales roles (account executive, SDR/BDR, business development, account manager): 35. Most: Stripe 6, Datadog 4, Samsara 4, Ramp 3, Cloudflare 3, Elastic 3, GitLab 2, Okta 2.
+- Most new postings overall: Robinhood 31, OpenAI 18, Elastic 18, Stripe 17, Anthropic 16, Cloudflare 11, Databricks 10, MongoDB 9.
+- By type (a title can count twice): engineering 73, sales 35, customer success and support 24, AI/ML/research 14, product and design 13, marketing 7.
