@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "ats-jobs-monitor",
-  "title": "Career Page Jobs & Hiring Signals Monitor: Workday, Greenhouse",
+  "title": "Career Page Jobs & Hiring Signals Monitor: Workday, Personio",
   "description": "Track which companies are hiring. Every open job from Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio career pages, in one format. Monitor mode returns only new jobs since your last run: hiring signals for sales, recruiting and job alerts.",
   "version": "1.0",
   "buildTag": "latest",
