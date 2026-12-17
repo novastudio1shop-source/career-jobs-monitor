@@ -1,5 +1,5 @@
 ---
-title: A daily feed of new sales jobs at your target accounts (set up in 10 minutes)
+title: A daily feed of new sales jobs at your target accounts
 published: false
 tags: sales, automation, nocode, productivity
 ---
@@ -33,9 +33,9 @@ Open [Career Page Jobs & Hiring Signals Monitor](https://apify.com/novastd/caree
 
 ## Step 2: the first run (tested)
 
-The first run has nothing to compare against, so it returns every matching open job. On Dec 16, 2026 these three companies gave **570 jobs for about $1.14** (the price is $2 per 1,000 jobs). That's your baseline: export it once if you want the current picture.
+The first run has nothing to compare against, so it returns every matching open job. On Dec 16, 2026 these three companies had **570 matching open jobs, about $1.14** at $2 per 1,000 jobs. (Honest detail: my own test collected them over three runs, 60, 60 and then 450, because the form's default limit of 20 per company was still on for the first two. That's why step 1 sets it to 0.) That's your baseline: export it once if you want the current picture.
 
-I ran it again a few minutes later: **0 jobs**, which is the point. From now on a run returns only what was posted since the last one.
+The next run a few minutes later returned **0 jobs**, which is the point. From now on a run returns only jobs that weren't on the boards last time: new postings, plus the occasional older job a company re-lists.
 
 ## Step 3: run it every morning (Apify feature)
 
@@ -49,7 +49,7 @@ On the task, open **Integrations**. Apify connects a finished run's results to G
 
 - **Google Sheets:** append each run's new jobs to one sheet, one row per job (company, title, location, posted date, link).
 - **Slack:** post the new jobs into a #hiring-signals channel.
-- **Clay:** Clay can run an Apify Actor directly. The README has a [tested Clay example](https://apify.com/novastd/career-jobs-monitor) (Airbnb, sales titles, last 14 days: 4 account executive jobs).
+- **Clay:** Clay can run an Apify Actor directly. The README has an [example input for Clay](https://apify.com/novastd/career-jobs-monitor) (Airbnb, sales titles, last 14 days). I tested that input as a direct Actor run (4 account executive jobs on Dec 16), not from inside Clay.
 
 One caution if you build your own link instead: Apify's dataset API needs your API token, so don't paste a token-carrying URL into a sheet other people can open.
 

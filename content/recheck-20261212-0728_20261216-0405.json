@@ -1,0 +1,1976 @@
+{
+ "window": [
+  "2026-12-12 07:28:00+00:00",
+  "2026-12-16 04:05:00+00:00"
+ ],
+ "inWindow": [
+  [
+   "Scale AI",
+   "Strategic Finance Manager, Corporate",
+   "2026-12-14T21:35:31-05:00"
+  ],
+  [
+   "Scale AI",
+   "Senior Full-Stack Software Engineer (Defense), GPS",
+   "2026-12-15T14:37:08-05:00"
+  ],
+  [
+   "Scale AI",
+   "Senior Cost Accountant",
+   "2026-12-14T21:26:06-05:00"
+  ],
+  [
+   "Scale AI",
+   "Senior Engineering Manager, Security Foundations",
+   "2026-12-14T14:47:02-05:00"
+  ],
+  [
+   "Robinhood",
+   "Staff Web Engineer, Advisory Products",
+   "2026-12-14T13:38:53-05:00"
+  ],
+  [
+   "Robinhood",
+   "iOS Engineer II, Government Products",
+   "2026-12-14T18:39:10-05:00"
+  ],
+  [
+   "Robinhood",
+   "Software Engineer II, Backend",
+   "2026-12-14T22:03:52-05:00"
+  ],
+  [
+   "Robinhood",
+   "Android Engineer, Crypto Core Trading",
+   "2026-12-14T18:40:22-05:00"
+  ],
+  [
+   "Robinhood",
+   "Android Engineer II, Social",
+   "2026-12-14T18:41:55-05:00"
+  ],
+  [
+   "Robinhood",
+   "Android Engineer II, Government Products",
+   "2026-12-14T18:41:52-05:00"
+  ],
+  [
+   "Robinhood",
+   "Applications Engineer, Corporate Systems",
+   "2026-12-15T15:04:42-05:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Customer Experience Representative, Social",
+   "2026-12-14T16:47:30-05:00"
+  ],
+  [
+   "Robinhood",
+   "Brokerage Risk, Senior Program Manager",
+   "2026-12-14T17:49:25-05:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Android Engineer, Crypto Expansion",
+   "2026-12-14T18:43:07-05:00"
+  ],
+  [
+   "Robinhood",
+   "Fraud Investigator",
+   "2026-12-14T10:22:42-05:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Android Engineer, Event Contracts",
+   "2026-12-14T18:43:08-05:00"
+  ],
+  [
+   "Robinhood",
+   "Compliance Testing & Monitoring Senior Specialist",
+   "2026-12-15T14:44:07-05:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Android Engineer, Government Products",
+   "2026-12-14T18:43:10-05:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Software Engineer, Backend",
+   "2026-12-14T20:01:34-05:00"
+  ],
+  [
+   "Robinhood",
+   "Android Engineer II, Money Experience",
+   "2026-12-14T18:41:54-05:00"
+  ],
+  [
+   "Replit",
+   "Senior/Product Marketing Manager",
+   "2026-12-14T21:56:52.747+00:00"
+  ],
+  [
+   "GitLab",
+   "Senior Solutions Architect (Japan)",
+   "2026-12-15T01:46:06-05:00"
+  ],
+  [
+   "GitLab",
+   "Senior Manager of Public Sector, Professional Services",
+   "2026-12-14T15:37:02-05:00"
+  ],
+  [
+   "GitLab",
+   "Strategic Account Executive - Spain",
+   "2026-12-15T12:09:26-05:00"
+  ],
+  [
+   "GitLab",
+   "Staff Product Manager, AI Custom Models",
+   "2026-12-15T13:39:44-05:00"
+  ],
+  [
+   "GitLab",
+   "Senior Solutions Architect, LATAM Public Sector",
+   "2026-12-15T14:05:04-05:00"
+  ],
+  [
+   "GitLab",
+   "Staff Product Manager, Authentication",
+   "2026-12-15T17:44:48-05:00"
+  ],
+  [
+   "GitLab",
+   "Counsel, Senior Compliance Specialist",
+   "2026-12-15T12:01:11-05:00"
+  ],
+  [
+   "GitLab",
+   "Strategic Account Executive, Financial Services - US Central",
+   "2026-12-14T23:34:02-05:00"
+  ],
+  [
+   "GitLab",
+   "Staff Solutions Architect AI Subject Matter Expert - Public Sector",
+   "2026-12-15T17:39:37-05:00"
+  ],
+  [
+   "GitLab",
+   "Major Account Executive, Financial Services - Southeast",
+   "2026-12-14T12:27:13-05:00"
+  ],
+  [
+   "GitLab",
+   "Senior Renewals Manager - Germany",
+   "2026-12-15T04:04:34-05:00"
+  ],
+  [
+   "GitLab",
+   "Recruiter, Sales (EMEA) - German Speaking",
+   "2026-12-15T19:53:00-05:00"
+  ],
+  [
+   "GitLab",
+   "Senior Solutions Architect (Australia)",
+   "2026-12-13T19:37:22-05:00"
+  ],
+  [
+   "GitLab",
+   "Senior Renewals Manager - France",
+   "2026-12-15T04:00:39-05:00"
+  ],
+  [
+   "Samsara",
+   "Inside Sales Manager, Account Development",
+   "2026-12-14T08:36:05-05:00"
+  ],
+  [
+   "Samsara",
+   "Sr. Manager, Enterprise Customer Success - Select",
+   "2026-12-15T11:53:48-05:00"
+  ],
+  [
+   "Samsara",
+   "Core Account Executive",
+   "2026-12-15T12:18:41-05:00"
+  ],
+  [
+   "Samsara",
+   "Staff Applied Scientist, Safety AI",
+   "2026-12-14T16:58:31-05:00"
+  ],
+  [
+   "Samsara",
+   "Staff Applied Scientist, Safety AI",
+   "2026-12-14T16:58:30-05:00"
+  ],
+  [
+   "Samsara",
+   "Applied Scientist, Safety AI",
+   "2026-12-14T16:58:07-05:00"
+  ],
+  [
+   "Samsara",
+   "Applied Scientist, Safety AI",
+   "2026-12-14T16:58:09-05:00"
+  ],
+  [
+   "Airbnb",
+   "Market Manager",
+   "2026-12-15T16:31:52-05:00"
+  ],
+  [
+   "Airbnb",
+   "Account Executive",
+   "2026-12-14T10:42:07-05:00"
+  ],
+  [
+   "Airbnb",
+   "Account Executive",
+   "2026-12-14T10:54:05-05:00"
+  ],
+  [
+   "Airbnb",
+   "Senior Lead Program Manager, In House",
+   "2026-12-14T23:14:10-05:00"
+  ],
+  [
+   "Airbnb",
+   "Account Executive",
+   "2026-12-14T10:20:24-05:00"
+  ],
+  [
+   "Airbnb",
+   "Market Manager, Indonesia",
+   "2026-12-15T02:40:38-05:00"
+  ],
+  [
+   "Airbnb",
+   "Staff Data Scientist, Marketplace Intelligence and Forecasting",
+   "2026-12-14T16:30:39-05:00"
+  ],
+  [
+   "Airbnb",
+   "Market Manager",
+   "2026-12-14T10:48:34-05:00"
+  ],
+  [
+   "Airbnb",
+   "Account Executive",
+   "2026-12-14T11:05:38-05:00"
+  ],
+  [
+   "Airbnb",
+   "Market Manager",
+   "2026-12-14T11:00:16-05:00"
+  ],
+  [
+   "Airbnb",
+   "Market Manager",
+   "2026-12-14T10:35:35-05:00"
+  ],
+  [
+   "Databricks",
+   "Senior Technical Program Manager, Forward Deployed Engineering",
+   "2026-12-15T11:27:38-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (Financial Services)",
+   "2026-12-15T19:09:04-05:00"
+  ],
+  [
+   "Databricks",
+   "Forward Deployed Engineer",
+   "2026-12-15T20:37:45-05:00"
+  ],
+  [
+   "Databricks",
+   "Product Marketing Manager, Machine Learning",
+   "2026-12-14T16:03:53-05:00"
+  ],
+  [
+   "Databricks",
+   "Director, Field Engineering – CustomerLake (AMER)",
+   "2026-12-13T20:39:54-05:00"
+  ],
+  [
+   "Databricks",
+   "Manager, Field Engineering - Retail",
+   "2026-12-14T17:15:44-05:00"
+  ],
+  [
+   "Databricks",
+   "Forward Deployed Engineer",
+   "2026-12-14T10:58:57-05:00"
+  ],
+  [
+   "Databricks",
+   "Senior Director, CustomerLake Ecosystem GTM",
+   "2026-12-14T19:51:47-05:00"
+  ],
+  [
+   "Databricks",
+   "Deployment Strategist",
+   "2026-12-15T04:21:44-05:00"
+  ],
+  [
+   "Databricks",
+   "Manager/Senior Manager, Forward Deployed Engineering",
+   "2026-12-14T06:01:16-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (Financial Services)",
+   "2026-12-15T19:09:19-05:00"
+  ],
+  [
+   "Databricks",
+   "Solutions Architect UAE",
+   "2026-12-14T11:00:33-05:00"
+  ],
+  [
+   "Databricks",
+   "Forward Deployed Engineer- Toronto, CA",
+   "2026-12-14T17:21:56-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (Financial Services)",
+   "2026-12-15T19:09:22-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (Financial Services)",
+   "2026-12-15T19:09:07-05:00"
+  ],
+  [
+   "Databricks",
+   "AI Engineer – Forward Deployed Engineering (AI FDE)",
+   "2026-12-14T16:42:19-05:00"
+  ],
+  [
+   "Databricks",
+   "Forward Deployed Engineer- Montreal, CA",
+   "2026-12-14T17:28:51-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (Financial Services)",
+   "2026-12-15T19:09:36-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Partner Marketing Communications Manager",
+   "2026-12-15T17:39:27-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (Financial Services)",
+   "2026-12-15T19:09:32-05:00"
+  ],
+  [
+   "Dropbox",
+   "Product Support Representative - DBX Agent Cloud",
+   "2026-12-14T13:41:26-05:00"
+  ],
+  [
+   "Dropbox",
+   "Business Development Representative, DBX Agent Cloud",
+   "2026-12-15T14:01:26-05:00"
+  ],
+  [
+   "Dropbox",
+   "Partner Sales Manager - LATAM",
+   "2026-12-14T09:37:50-05:00"
+  ],
+  [
+   "Dropbox",
+   "Business Development Representative, DBX Agent Cloud",
+   "2026-12-15T14:01:28-05:00"
+  ],
+  [
+   "Dropbox",
+   "Backend Product Software Engineer, Product Trust",
+   "2026-12-15T09:52:16-05:00"
+  ],
+  [
+   "Datadog",
+   "Commercial Sales Engineer",
+   "2026-12-15T04:56:59-05:00"
+  ],
+  [
+   "Datadog",
+   "Enterprise Sales Engineer - Italy",
+   "2026-12-14T12:26:23-05:00"
+  ],
+  [
+   "Datadog",
+   "Commercial Sales Engineer",
+   "2026-12-15T15:05:26-05:00"
+  ],
+  [
+   "Datadog",
+   "Enterprise Sales Engineer - Israel",
+   "2026-12-15T06:33:27-05:00"
+  ],
+  [
+   "Datadog",
+   "Director, Commercial Sales - LATAM (Portuguese-Speaking)",
+   "2026-12-15T14:50:53-05:00"
+  ],
+  [
+   "Datadog",
+   "Senior Security Engineer, Security Incident Response Team (SIRT)",
+   "2026-12-14T13:57:32-05:00"
+  ],
+  [
+   "Datadog",
+   "Partner Marketing Manager - Technology Partnerships",
+   "2026-12-15T06:42:47-05:00"
+  ],
+  [
+   "Datadog",
+   "Enterprise Sales Engineer",
+   "2026-12-15T11:55:36-05:00"
+  ],
+  [
+   "Datadog",
+   "Technical Account Manager III",
+   "2026-12-14T20:46:05-05:00"
+  ],
+  [
+   "Datadog",
+   "Enterprise Sales Engineer - NYC",
+   "2026-12-15T05:20:04-05:00"
+  ],
+  [
+   "Brex",
+   "Account Executive, Mid Market",
+   "2026-12-15T12:51:48-05:00"
+  ],
+  [
+   "Brex",
+   "Head of Small Business & Startup Sales",
+   "2026-12-13T01:29:59-05:00"
+  ],
+  [
+   "Brex",
+   "Account Executive, Mid Market",
+   "2026-12-15T12:50:45-05:00"
+  ],
+  [
+   "Brex",
+   "Head of Small Business & Startup Sales",
+   "2026-12-13T01:29:30-05:00"
+  ],
+  [
+   "Brex",
+   "Account Executive, Mid Market",
+   "2026-12-15T12:52:49-05:00"
+  ],
+  [
+   "Brex",
+   "Head of Small Business & Startup Sales",
+   "2026-12-13T01:29:28-05:00"
+  ],
+  [
+   "Brex",
+   "Account Executive, Mid Market",
+   "2026-12-15T12:51:22-05:00"
+  ],
+  [
+   "Openai",
+   "Deployment Lead, Cyber",
+   "2026-12-14T19:22:01.426+00:00"
+  ],
+  [
+   "Openai",
+   "Applied AI Architect, Large Enterprise",
+   "2026-12-14T13:02:18.659+00:00"
+  ],
+  [
+   "Openai",
+   "Forward Deployed Engineer (FDE), Physical Engineering - NYC",
+   "2026-12-14T16:41:49.336+00:00"
+  ],
+  [
+   "Openai",
+   "Data Scientist, Forward Deployed Engineering",
+   "2026-12-15T23:15:39.588+00:00"
+  ],
+  [
+   "Openai",
+   "Founding Engineer, Verticals",
+   "2026-12-14T19:22:59.016+00:00"
+  ],
+  [
+   "Openai",
+   "Support Systems Architect",
+   "2026-12-14T16:01:40.221+00:00"
+  ],
+  [
+   "Openai",
+   "Forward Deployed Engineer (FDE), Physical Engineering - SF",
+   "2026-12-14T16:42:04.222+00:00"
+  ],
+  [
+   "Openai",
+   "GTM Strategy & Operations, Technical Success",
+   "2026-12-14T22:04:53.198+00:00"
+  ],
+  [
+   "Openai",
+   "Applied AI Delivery Lead, Tokyo",
+   "2026-12-15T04:16:22.259+00:00"
+  ],
+  [
+   "Openai",
+   "Applied AI Architect, Cyber Healthcare",
+   "2026-12-14T14:06:42.855+00:00"
+  ],
+  [
+   "Openai",
+   "Software Engineer, API SDK",
+   "2026-12-15T01:44:29.316+00:00"
+  ],
+  [
+   "Openai",
+   "Applied AI Architect, Cyber | Korea",
+   "2026-12-14T03:22:56.115+00:00"
+  ],
+  [
+   "Openai",
+   "Technical Sourcer, Research",
+   "2026-12-15T21:09:16.285+00:00"
+  ],
+  [
+   "Openai",
+   "Data Engineer, People Innovation Labs",
+   "2026-12-14T16:37:11.386+00:00"
+  ],
+  [
+   "Openai",
+   "Account Director, SMB",
+   "2026-12-14T20:38:36.918+00:00"
+  ],
+  [
+   "Openai",
+   "Data Engineer, Capacity Analysis & Tooling",
+   "2026-12-15T02:09:26.891+00:00"
+  ],
+  [
+   "Openai",
+   "Applied AI Architect, Large Enterprise",
+   "2026-12-14T13:02:59.887+00:00"
+  ],
+  [
+   "Openai",
+   "Compensation Design & Analytics Lead",
+   "2026-12-15T01:24:25.665+00:00"
+  ],
+  [
+   "Openai",
+   "Infrastructure Partnership Delivery Lead",
+   "2026-12-15T04:05:29.305+00:00"
+  ],
+  [
+   "Openai",
+   "GTM Strategy & Operations, Technical Success (AAA)",
+   "2026-12-15T16:38:27.342+00:00"
+  ],
+  [
+   "Openai",
+   "Research Program Manager, Research Security",
+   "2026-12-15T22:29:06.413+00:00"
+  ],
+  [
+   "Openai",
+   "GTM Pricing Lead",
+   "2026-12-15T20:13:25.979+00:00"
+  ],
+  [
+   "Openai",
+   "Technical Sales Enablement Lead, Applied AI Architecture EMEA",
+   "2026-12-15T17:45:48.507+00:00"
+  ],
+  [
+   "Openai",
+   "Deployment Lead, Physical Engineering",
+   "2026-12-14T19:23:41.194+00:00"
+  ],
+  [
+   "Openai",
+   "Manager, Applied AI Architects",
+   "2026-12-15T07:10:37.730+00:00"
+  ],
+  [
+   "Openai",
+   "Manager, Cyber - Applied AI Architect",
+   "2026-12-14T02:51:49.960+00:00"
+  ],
+  [
+   "Openai",
+   "Manager, Cyber - Applied AI Architect EMEA",
+   "2026-12-15T21:38:21.612+00:00"
+  ],
+  [
+   "Openai",
+   "Head of HR Business Partners, Go-to-Market",
+   "2026-12-15T01:42:16.864+00:00"
+  ],
+  [
+   "Openai",
+   "Technical Enablement Lead, AI Deployment, EMEA",
+   "2026-12-15T10:06:33.555+00:00"
+  ],
+  [
+   "Instacart",
+   "Senior Product Manager - Persistent Agents, Platform",
+   "2026-12-15T15:58:54-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Product Manager - Persistent Agents, Platform",
+   "2026-12-15T15:58:56-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Software Engineer II - Enterprise AI",
+   "2026-12-14T10:38:49-05:00"
+  ],
+  [
+   "Instacart",
+   "Machine Learning PhD Intern, Economics",
+   "2026-12-15T16:28:15-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Software Engineer II - Core Experience, Page Builder",
+   "2026-12-14T10:53:28-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Engineering Manager, ML Infrastructure & Generative AI Platform",
+   "2026-12-15T16:49:19-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Engineering Manager, CV Platform",
+   "2026-12-15T16:00:01-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Software Engineer II - Enterprise AI",
+   "2026-12-14T11:06:15-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Product Manager - Retailer Growth Platform",
+   "2026-12-14T14:53:32-05:00"
+  ],
+  [
+   "Instacart",
+   "Machine Learning Engineer, PhD Intern",
+   "2026-12-15T16:28:46-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Product Manager - Retailer Growth Platform",
+   "2026-12-14T14:53:34-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Forward Deploy Engineer",
+   "2026-12-14T14:54:13-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Engineering Manager, ML Infrastructure & Generative AI Platform",
+   "2026-12-15T16:49:21-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Software Engineer, Backend",
+   "2026-12-14T05:16:57-05:00"
+  ],
+  [
+   "Okta",
+   "Category Manager, Marketing",
+   "2026-12-15T13:11:40-05:00"
+  ],
+  [
+   "Okta",
+   "Systems Documentation Associate",
+   "2026-12-14T10:49:49-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Software Engineer, Windows",
+   "2026-12-14T05:15:30-05:00"
+  ],
+  [
+   "Okta",
+   "Internal Audit Manager",
+   "2026-12-14T12:35:56-05:00"
+  ],
+  [
+   "Okta",
+   "Corporate Account Executive",
+   "2026-12-14T11:59:24-05:00"
+  ],
+  [
+   "Okta",
+   "Sr. Site Reliability Engineer, Kubernetes",
+   "2026-12-15T16:54:58-05:00"
+  ],
+  [
+   "Okta",
+   "Regional Alliance Manager, Enterprise West",
+   "2026-12-14T19:53:09-05:00"
+  ],
+  [
+   "Okta",
+   "Senior Product Marketing Specialist, Technical Marketing",
+   "2026-12-14T20:59:54-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Software Engineer, Apple",
+   "2026-12-14T05:12:50-05:00"
+  ],
+  [
+   "Okta",
+   "Senior Product Designer, AI",
+   "2026-12-15T09:23:34-05:00"
+  ],
+  [
+   "Okta",
+   "Senior Site Reliability Engineer",
+   "2026-12-15T15:51:56-05:00"
+  ],
+  [
+   "Okta",
+   "Category Manager, Marketing",
+   "2026-12-15T13:12:07-05:00"
+  ],
+  [
+   "Okta",
+   "Senior Site Reliability Engineer (Auth0)",
+   "2026-12-15T13:16:02-05:00"
+  ],
+  [
+   "Okta",
+   "Deal Strategy Manager EMEA",
+   "2026-12-15T04:56:41-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Software Engineer - Windows",
+   "2026-12-15T22:49:41-05:00"
+  ],
+  [
+   "Okta",
+   "AI Operations Manager",
+   "2026-12-14T20:59:08-05:00"
+  ],
+  [
+   "Okta",
+   "Principal Blueprint Activation Engineer",
+   "2026-12-14T20:35:43-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Software Engineer",
+   "2026-12-15T16:23:46-05:00"
+  ],
+  [
+   "Twilio",
+   "New Business Account Executive",
+   "2026-12-14T23:18:20-05:00"
+  ],
+  [
+   "Twilio",
+   "Senior Strategic Account Executive, ISV",
+   "2026-12-15T13:34:09-05:00"
+  ],
+  [
+   "Twilio",
+   "Machine Learning Engineer L3",
+   "2026-12-12T10:38:35-05:00"
+  ],
+  [
+   "Twilio",
+   "Presales Architect",
+   "2026-12-14T17:22:57-05:00"
+  ],
+  [
+   "Twilio",
+   "Software Engineer (L2)",
+   "2026-12-12T10:43:56-05:00"
+  ],
+  [
+   "Twilio",
+   "Technical Support Engineer 2",
+   "2026-12-14T09:39:19-05:00"
+  ],
+  [
+   "Twilio",
+   "Technical Support Engineer 2",
+   "2026-12-15T10:14:53-05:00"
+  ],
+  [
+   "Twilio",
+   "AV & Event Engineer",
+   "2026-12-15T10:31:45-05:00"
+  ],
+  [
+   "Twilio",
+   "Staff, Applied Data Scientist",
+   "2026-12-14T11:44:39-05:00"
+  ],
+  [
+   "Twilio",
+   "Machine Learning Engineer L2",
+   "2026-12-12T10:27:33-05:00"
+  ],
+  [
+   "Reddit",
+   "Senior Marketing Science Partner - DACH",
+   "2026-12-15T06:36:09-05:00"
+  ],
+  [
+   "Reddit",
+   "Global Head of Partner Enablement",
+   "2026-12-15T12:26:46-05:00"
+  ],
+  [
+   "Reddit",
+   "Staff Engineer, Ads Recommendations and Forecasting",
+   "2026-12-15T13:25:18-05:00"
+  ],
+  [
+   "Reddit",
+   "Senior Machine Learning Platform Engineer",
+   "2026-12-15T02:29:35-05:00"
+  ],
+  [
+   "Reddit",
+   "Senior Marketing Science Partner, App Dev - EMEA",
+   "2026-12-15T11:33:20-05:00"
+  ],
+  [
+   "Reddit",
+   "Marketing Science Manager",
+   "2026-12-15T12:28:40-05:00"
+  ],
+  [
+   "Reddit",
+   "Senior Marketing Science Partner - EMEA",
+   "2026-12-15T06:20:44-05:00"
+  ],
+  [
+   "Reddit",
+   "Global Head of Partner Enablement",
+   "2026-12-15T12:26:48-05:00"
+  ],
+  [
+   "Reddit",
+   "Backend Engineer III, User Safety",
+   "2026-12-15T20:43:18-05:00"
+  ],
+  [
+   "Reddit",
+   "Machine Learning Platform Engineer",
+   "2026-12-15T02:29:32-05:00"
+  ],
+  [
+   "Reddit",
+   "Staff Machine Learning Engineer, Ads",
+   "2026-12-15T15:50:20-05:00"
+  ],
+  [
+   "Supabase",
+   "SecOps Engineer (New Zealand/Australia/Japan)",
+   "2026-12-14T14:21:54.118+00:00"
+  ],
+  [
+   "Supabase",
+   "API Engineer",
+   "2026-12-15T10:38:26.955+00:00"
+  ],
+  [
+   "Supabase",
+   "Product Lead - Analytics & OLAP",
+   "2026-12-15T12:24:12.922+00:00"
+  ],
+  [
+   "Vercel",
+   "Solutions Architect Lead, Japan",
+   "2026-12-15T22:06:25-05:00"
+  ],
+  [
+   "Linear",
+   "Communications",
+   "2026-12-14T15:57:10.408+00:00"
+  ],
+  [
+   "Linear",
+   "Solutions Engineer",
+   "2026-12-15T22:12:25.737+00:00"
+  ],
+  [
+   "Cloudflare",
+   "Enterprise Account Executive, Indonesia (Telco)",
+   "2026-12-13T22:45:10-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Partner Marketing Manager",
+   "2026-12-14T12:00:17-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Forward Deployed Engineer, Professional Services - App Services & Dev - Hebrew speaking",
+   "2026-12-14T13:50:26-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Majors Account Executive - Austin",
+   "2026-12-14T15:33:12-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Named Account Executive, Indonesia (Telco)",
+   "2026-12-13T22:45:12-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Account Executive, Strategic Accounts",
+   "2026-12-14T05:59:14-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Account Executive, Commercial",
+   "2026-12-15T11:14:49-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Account Executive, Startups (Bay Area)",
+   "2026-12-15T15:14:47-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Forward Deployed Engineer, Professional Services - Zero Trust/CF1",
+   "2026-12-14T13:50:44-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Customer Engineer, iGaming",
+   "2026-12-13T08:46:15-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Manager, Customer Engineering - Central",
+   "2026-12-14T11:13:54-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Forward Deployed Engineer",
+   "2026-12-15T06:51:34-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Solutions Architect, Cloudflare Developer Platform",
+   "2026-12-14T12:13:31-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Certificate Authority Process Engineer",
+   "2026-12-15T16:34:05-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Forward Deployed Engineer, Professional Services - App Services & Dev",
+   "2026-12-14T13:50:10-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Account Executive, Startups (Seattle)",
+   "2026-12-14T12:09:28-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Technical Program Manager, Data Center Spares and RMA",
+   "2026-12-12T15:22:02-05:00"
+  ],
+  [
+   "Stripe",
+   "Monetization and Contract Success (MACS) Specialist",
+   "2026-12-15T19:21:36-05:00"
+  ],
+  [
+   "Stripe",
+   "Strategy & Operations Business Partner, International Renewals",
+   "2026-12-15T11:49:47-05:00"
+  ],
+  [
+   "Stripe",
+   "Product Support Manager",
+   "2026-12-14T04:36:22-05:00"
+  ],
+  [
+   "Stripe",
+   "Payments Fraud Investigator",
+   "2026-12-15T08:00:05-05:00"
+  ],
+  [
+   "Stripe",
+   "Finance & Strategy Analyst, Crypto",
+   "2026-12-14T15:09:16-05:00"
+  ],
+  [
+   "Stripe",
+   "Specialist Solutions Architect, Money Management",
+   "2026-12-15T10:18:45-05:00"
+  ],
+  [
+   "Stripe",
+   "Head of Sales, Payments APAC",
+   "2026-12-15T07:55:29-05:00"
+  ],
+  [
+   "Stripe",
+   "Solutions Architect, Canada",
+   "2026-12-15T14:13:17-05:00"
+  ],
+  [
+   "Stripe",
+   "OpenRouter Startup Partnerships Lead",
+   "2026-12-14T18:07:38-05:00"
+  ],
+  [
+   "Stripe",
+   "Technical Account Manager",
+   "2026-12-15T21:52:38-05:00"
+  ],
+  [
+   "Stripe",
+   "Account Executive - LATAM (Hunter)",
+   "2026-12-15T13:15:16-05:00"
+  ],
+  [
+   "Stripe",
+   "Deal Pricing Manager",
+   "2026-12-14T08:58:11-05:00"
+  ],
+  [
+   "Stripe",
+   "Program Manager, Solutions Architecture (Product Interlock)",
+   "2026-12-14T18:16:32-05:00"
+  ],
+  [
+   "Stripe",
+   "OpenRouter Enterprise Product Marketing Manager",
+   "2026-12-14T09:35:26-05:00"
+  ],
+  [
+   "Stripe",
+   "Head of Startup & Investor Partnership, EMEA",
+   "2026-12-14T12:06:02-05:00"
+  ],
+  [
+   "Stripe",
+   "Sales Strategy & Operations, Sales Strategy & Operations Analyst",
+   "2026-12-14T17:41:46-05:00"
+  ],
+  [
+   "Stripe",
+   "Security GRC, Staff Program Manager",
+   "2026-12-15T07:41:55-05:00"
+  ],
+  [
+   "Stripe",
+   "Employee Relations Partner",
+   "2026-12-15T13:59:16-05:00"
+  ],
+  [
+   "Stripe",
+   "OpenRouter Developer Product Marketing Manager",
+   "2026-12-14T09:30:37-05:00"
+  ],
+  [
+   "Stripe",
+   "Commercial Counsel",
+   "2026-12-15T03:27:32-05:00"
+  ],
+  [
+   "Stripe",
+   "Global Head of Specialist Solutions Architecture, Money Management",
+   "2026-12-14T21:46:22-05:00"
+  ],
+  [
+   "Discord",
+   "QA Automation Engineer, Oracle ERP",
+   "2026-12-15T15:10:42-05:00"
+  ],
+  [
+   "Roblox",
+   "[2027] Software Engineer, Rendering - Early Career",
+   "2026-12-15T18:19:46-05:00"
+  ],
+  [
+   "Roblox",
+   "Senior Compensation Business Partner, Engineering",
+   "2026-12-15T20:26:12-05:00"
+  ],
+  [
+   "Roblox",
+   "Lead, Payment Risk Operations",
+   "2026-12-15T10:43:32-05:00"
+  ],
+  [
+   "Roblox",
+   "Engineering Manager - Programming Model",
+   "2026-12-15T14:46:42-05:00"
+  ],
+  [
+   "Roblox",
+   "[2027] Engine Software Engineer, Early Career",
+   "2026-12-15T18:19:40-05:00"
+  ],
+  [
+   "Roblox",
+   "[2027] Machine Learning Engineer, Early Career",
+   "2026-12-15T18:18:48-05:00"
+  ],
+  [
+   "Roblox",
+   "Senior Software Engineer, Matchmaking",
+   "2026-12-15T18:14:42-05:00"
+  ],
+  [
+   "Roblox",
+   "Senior Network Engineer, Backbone/ Edge Network",
+   "2026-12-15T11:56:08-05:00"
+  ],
+  [
+   "Roblox",
+   "Principal Product Advocate",
+   "2026-12-15T16:51:24-05:00"
+  ],
+  [
+   "Roblox",
+   "[2027] Security Software Engineer, Early Career",
+   "2026-12-15T18:18:49-05:00"
+  ],
+  [
+   "Roblox",
+   "Senior Software Engineer, Core Services",
+   "2026-12-14T22:04:52-05:00"
+  ],
+  [
+   "Roblox",
+   "[2027] Frontend Software Engineer, Early Career",
+   "2026-12-15T18:19:17-05:00"
+  ],
+  [
+   "Coinbase",
+   "Senior Compliance Asssociate",
+   "2026-12-15T11:11:44-05:00"
+  ],
+  [
+   "Coinbase",
+   "Compliance Senior Associate",
+   "2026-12-15T10:55:02-05:00"
+  ],
+  [
+   "Coinbase",
+   "Senior Software Engineer, Consumer - Onboarding",
+   "2026-12-15T10:29:38-05:00"
+  ],
+  [
+   "Coinbase",
+   "Senior Technical Program Manager, Onboarding, Growth & Yield",
+   "2026-12-12T13:22:10-05:00"
+  ],
+  [
+   "Coinbase",
+   "Senior Technical Program Manager, CDP & Coinbase for Agents",
+   "2026-12-12T13:22:08-05:00"
+  ],
+  [
+   "Coinbase",
+   "Software Engineer (Prime Spot)",
+   "2026-12-15T20:00:40-05:00"
+  ],
+  [
+   "Notion",
+   "Customer Security Assurance Analyst",
+   "2026-12-15T21:26:51.058+00:00"
+  ],
+  [
+   "Asana",
+   "Part Time Workplace Coordinator - Vancouver",
+   "2026-12-15T11:55:08-05:00"
+  ],
+  [
+   "Asana",
+   "Enterprise Account Executive",
+   "2026-12-13T20:24:15-05:00"
+  ],
+  [
+   "Asana",
+   "Pricing Strategy Director",
+   "2026-12-14T23:32:36-05:00"
+  ],
+  [
+   "Asana",
+   "Customer Success Manager (Korean speaking)",
+   "2026-12-13T20:24:40-05:00"
+  ],
+  [
+   "Asana",
+   "Senior Software Engineer, AI Teammates Platform",
+   "2026-12-14T16:21:17-05:00"
+  ],
+  [
+   "Asana",
+   "Senior Data Scientist",
+   "2026-12-14T12:23:17-05:00"
+  ],
+  [
+   "Asana",
+   "Designated Support Engineer NAMER",
+   "2026-12-15T11:22:42-05:00"
+  ],
+  [
+   "Asana",
+   "Internal Audit Manager",
+   "2026-12-15T11:28:31-05:00"
+  ],
+  [
+   "Lyft",
+   "Senior Product Manager, Rider Products & Experience",
+   "2026-12-14T16:23:00-05:00"
+  ],
+  [
+   "Lyft",
+   "Senior Product Manager, Rider Products & Experience",
+   "2026-12-14T16:22:58-05:00"
+  ],
+  [
+   "Lyft",
+   "Director, Indirect Tax",
+   "2026-12-14T13:45:17-05:00"
+  ],
+  [
+   "Lyft",
+   "Product Manager, Core Maps",
+   "2026-12-14T16:17:11-05:00"
+  ],
+  [
+   "Lyft",
+   "Software Engineer, Risk - Accident Reporting",
+   "2026-12-14T03:45:47-05:00"
+  ],
+  [
+   "Anthropic",
+   "Cybersecurity Sales Specialist",
+   "2026-12-13T23:58:04-05:00"
+  ],
+  [
+   "Anthropic",
+   "Program Manager, Equity Programs",
+   "2026-12-15T15:07:13-05:00"
+  ],
+  [
+   "Anthropic",
+   "Finance Systems Analyst, Tax",
+   "2026-12-15T11:55:33-05:00"
+  ],
+  [
+   "Anthropic",
+   "Manager, Strategic Account Executive, Tech",
+   "2026-12-14T17:50:39-05:00"
+  ],
+  [
+   "Anthropic",
+   "Strategic Business Development Lead, Cyber",
+   "2026-12-14T19:03:59-05:00"
+  ],
+  [
+   "Anthropic",
+   "Transaction Specialist",
+   "2026-12-15T10:30:02-05:00"
+  ],
+  [
+   "Anthropic",
+   "Applied AI Architect",
+   "2026-12-14T05:40:26-05:00"
+  ],
+  [
+   "Anthropic",
+   "Policy Development, Safety Practices & Standards",
+   "2026-12-15T14:50:43-05:00"
+  ],
+  [
+   "Anthropic",
+   "Workday Business Systems Analyst, PATT",
+   "2026-12-14T22:51:40-05:00"
+  ],
+  [
+   "Anthropic",
+   "Staff+ Software Engineer, Developer Experience",
+   "2026-12-15T00:39:44-05:00"
+  ],
+  [
+   "Anthropic",
+   "GTM Strategy & Ops, Frontier - Market Intelligence",
+   "2026-12-14T13:15:05-05:00"
+  ],
+  [
+   "Anthropic",
+   "Legal Operations Engineer",
+   "2026-12-15T18:16:24-05:00"
+  ],
+  [
+   "Anthropic",
+   "Staff+ Research Engineer, RL Data",
+   "2026-12-14T09:59:08-05:00"
+  ],
+  [
+   "Anthropic",
+   "Enterprise Account Executive, Tech",
+   "2026-12-15T13:53:08-05:00"
+  ],
+  [
+   "Anthropic",
+   "Scaled Adoption Manager",
+   "2026-12-15T10:30:26-05:00"
+  ],
+  [
+   "Anthropic",
+   "Director, State & Local Tax",
+   "2026-12-15T18:22:23-05:00"
+  ],
+  [
+   "Anthropic",
+   "International Infrastructure Accounting",
+   "2026-12-13T21:53:05-05:00"
+  ],
+  [
+   "Anthropic",
+   "SOX and Internal Audit Lead, IT",
+   "2026-12-15T18:27:54-05:00"
+  ],
+  [
+   "Anthropic",
+   "Manager, Applied AI, Beneficial Deployments (Global Education & Economic Mobility)",
+   "2026-12-14T19:09:46-05:00"
+  ],
+  [
+   "Anthropic",
+   "Strategic Operations Manager",
+   "2026-12-14T19:35:43-05:00"
+  ],
+  [
+   "Anthropic",
+   "Head of Partnerships - Southern Europe, Middle East & Africa",
+   "2026-12-14T06:56:38-05:00"
+  ],
+  [
+   "Anthropic",
+   "Scaled Enablement Program Manager",
+   "2026-12-15T15:55:21-05:00"
+  ],
+  [
+   "Anthropic",
+   "Customer Program Manager, Campaigns",
+   "2026-12-15T13:50:49-05:00"
+  ],
+  [
+   "Anthropic",
+   "Cybersecurity Sales Specialist",
+   "2026-12-13T23:32:37-05:00"
+  ],
+  [
+   "Ramp",
+   "Software Engineer, Tech Lead Manager, Card Platform",
+   "2026-12-14T19:48:52.214+00:00"
+  ],
+  [
+   "Ramp",
+   "Senior Revenue Accountant",
+   "2026-12-14T13:58:41.221+00:00"
+  ],
+  [
+   "Ramp",
+   "Business Development Representative | Inbound - Canada",
+   "2026-12-15T18:09:16.257+00:00"
+  ],
+  [
+   "Ramp",
+   "Software Engineer, Backend, Billing",
+   "2026-12-14T19:33:56.307+00:00"
+  ],
+  [
+   "Ramp",
+   "Senior Strategic Events Manager",
+   "2026-12-16T00:51:15.603+00:00"
+  ],
+  [
+   "Perplexity",
+   "Program Manager, Onboarding & Learning",
+   "2026-12-14T20:24:36.237+00:00"
+  ],
+  [
+   "Perplexity",
+   "Program Manager, Workplace Internal Events & Experiences",
+   "2026-12-15T20:51:28.610+00:00"
+  ],
+  [
+   "Perplexity",
+   "Member of Technical Staff (Application Security Engineer)",
+   "2026-12-13T19:43:19.572+00:00"
+  ],
+  [
+   "Elastic",
+   "Enterprise Account Executive - SLED - Virginia, D.C.",
+   "2026-12-14T14:26:26-05:00"
+  ],
+  [
+   "Elastic",
+   "Total Rewards Program Manager",
+   "2026-12-14T13:52:22-05:00"
+  ],
+  [
+   "Elastic",
+   "Observability Specialist Solutions Architect (pre-sales)",
+   "2026-12-14T11:30:08-05:00"
+  ],
+  [
+   "Elastic",
+   "Manager, Finance Technology",
+   "2026-12-15T11:41:48-05:00"
+  ],
+  [
+   "Elastic",
+   "Principal Software Engineer - Search Infra - Elasticsearch",
+   "2026-12-15T08:49:06-05:00"
+  ],
+  [
+   "Elastic",
+   "Senior SDR ANZ Public Sector",
+   "2026-12-15T07:29:24-05:00"
+  ],
+  [
+   "Palantir",
+   "Sales Finance Strategist",
+   "2026-12-14T18:26:52.171000Z"
+  ],
+  [
+   "Palantir",
+   "Administrative Business Partner - UK Government",
+   "2026-12-15T16:04:18.158000Z"
+  ],
+  [
+   "Palantir",
+   "Full Stack Software Engineer - Sovereign AI Platform",
+   "2026-12-14T23:59:45.134000Z"
+  ],
+  [
+   "Palantir",
+   "Full Stack Software Engineer - Sovereign AI Platform",
+   "2026-12-15T00:03:40.948000Z"
+  ],
+  [
+   "Pinterest",
+   "Manager, Protective Services & Crisis Management",
+   "2026-12-15T07:50:28-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sr. People Tech Specialist",
+   "2026-12-14T17:53:14-05:00"
+  ],
+  [
+   "Pinterest",
+   "Manager II, Engineering",
+   "2026-12-14T10:26:02-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sr. Client Account Manager, Financial Services",
+   "2026-12-14T19:16:23-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sr. People Tech Specialist, Knowledge & Employee Self-Service",
+   "2026-12-14T17:52:59-05:00"
+  ],
+  [
+   "Pinterest",
+   "Staff Machine Learning Engineer, Content Understanding",
+   "2026-12-15T14:05:09-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sr. Lead Project & Program Manager",
+   "2026-12-14T16:24:54-05:00"
+  ],
+  [
+   "Pinterest",
+   "Marketing Operations Manager (tvScientific)",
+   "2026-12-14T19:08:11-05:00"
+  ],
+  [
+   "Pinterest",
+   "Manager II, Engineering – Conversion Ingestion",
+   "2026-12-14T21:19:38-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sr. Client Partner, Restaurant",
+   "2026-12-14T09:43:16-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sales Strategy & Operations Lead (tvScientific)",
+   "2026-12-14T11:45:22-05:00"
+  ],
+  [
+   "Pinterest",
+   "CAO Transformation Program Manager",
+   "2026-12-14T16:03:23-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sr. Payroll Analyst",
+   "2026-12-15T17:56:30-05:00"
+  ],
+  [
+   "Squarespace",
+   "Staff Product Manager, Email & Partner Products",
+   "2026-12-14T12:38:33-05:00"
+  ],
+  [
+   "Squarespace",
+   "Senior Product Manager, Email & Partner Products",
+   "2026-12-14T12:38:19-05:00"
+  ],
+  [
+   "Affirm",
+   "Senior Manager, Programs - Global Expansion and New Initiatives",
+   "2026-12-15T13:18:57-05:00"
+  ],
+  [
+   "Affirm",
+   "Manager, Software Engineering (Purchase Protection)",
+   "2026-12-15T17:57:31-05:00"
+  ],
+  [
+   "Affirm",
+   "Staff Software Engineer, Backend (AI Enablement)",
+   "2026-12-15T18:08:38-05:00"
+  ],
+  [
+   "Affirm",
+   "Resolutions Associate II",
+   "2026-12-14T13:55:22-05:00"
+  ],
+  [
+   "Affirm",
+   "Small Business Account Executive II",
+   "2026-12-15T15:40:55-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Business Operations & Strategy Analyst",
+   "2026-12-15T14:07:03-05:00"
+  ],
+  [
+   "MongoDB",
+   "Manager, Solutions Architecture",
+   "2026-12-14T09:21:20-05:00"
+  ],
+  [
+   "MongoDB",
+   "Solutions Architect",
+   "2026-12-14T00:34:05-05:00"
+  ],
+  [
+   "MongoDB",
+   "Solutions Architect - Dutch Speaking",
+   "2026-12-15T11:55:24-05:00"
+  ],
+  [
+   "MongoDB",
+   "Commercial Account Manager",
+   "2026-12-15T12:00:43-05:00"
+  ],
+  [
+   "MongoDB",
+   "Manager, Financial Reporting & Technical Accounting",
+   "2026-12-15T03:45:45-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Solutions Architect (Thai Speaking)",
+   "2026-12-14T22:41:43-05:00"
+  ],
+  [
+   "MongoDB",
+   "Manager, Product Management, Atlas Clusters",
+   "2026-12-15T09:33:38-05:00"
+  ],
+  [
+   "MongoDB",
+   "Software Engineer 2, Atlas Growth Partner Integrations",
+   "2026-12-15T15:38:55-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Solutions Architect",
+   "2026-12-14T05:05:51-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Solutions Architect",
+   "2026-12-14T12:45:42-05:00"
+  ],
+  [
+   "MongoDB",
+   "Renewals Specialist (Italian Speaker)",
+   "2026-12-15T08:34:47-05:00"
+  ],
+  [
+   "MongoDB",
+   "Solutions Architect",
+   "2026-12-14T00:34:08-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Solutions Architect",
+   "2026-12-14T05:05:49-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Solutions Architect (Search & AI)",
+   "2026-12-14T07:52:17-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Enterprise Account Executive, Acquisition",
+   "2026-12-14T03:08:49-05:00"
+  ],
+  [
+   "Figma",
+   "Senior Account Executive - Figma Weave (Tokyo, Japan)",
+   "2026-12-14T00:55:30-05:00"
+  ],
+  [
+   "Figma",
+   "HRIS Program Manager, Integrations",
+   "2026-12-15T10:18:36-05:00"
+  ],
+  [
+   "Figma",
+   "Senior Manager, Technical Revenue Accounting (Dublin, Ireland)",
+   "2026-12-14T11:34:54-05:00"
+  ],
+  [
+   "Figma",
+   "Communications Manager (São Paulo, Brazil)",
+   "2026-12-15T07:28:09-05:00"
+  ],
+  [
+   "Figma",
+   "Senior Account Executive, Expansion - Figma Weave (New York, United States)",
+   "2026-12-14T11:04:02-05:00"
+  ],
+  [
+   "Figma",
+   "Senior Account Executive - Figma Weave (Singapore)",
+   "2026-12-14T21:52:38-05:00"
+  ],
+  [
+   "Figma",
+   "AI Engineer",
+   "2026-12-14T11:00:08-05:00"
+  ],
+  [
+   "Figma",
+   "Senior Customer Success Manager (Seoul, South Korea)",
+   "2026-12-14T20:05:17-05:00"
+  ],
+  [
+   "Figma",
+   "Events Manager, Partnerships",
+   "2026-12-15T08:55:39-05:00"
+  ]
+ ],
+ "olderDate": [
+  [
+   "Scale AI",
+   "Head of Solutions Engineering, EMEA",
+   "2026-08-27T12:15:14-04:00"
+  ],
+  [
+   "Scale AI",
+   "Staff FullStack Software Engineer, (Forward Deployed), GPS",
+   "2026-03-24T16:37:59-04:00"
+  ],
+  [
+   "Robinhood",
+   "Software Engineering Intern, Android (Summer 2027)",
+   "2026-09-14T08:00:09-04:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Counsel, Product",
+   "2026-12-10T20:12:50-05:00"
+  ],
+  [
+   "GitLab",
+   "Associate Backend Engineer",
+   "2026-12-08T19:03:42-05:00"
+  ],
+  [
+   "Samsara",
+   "Business Technology Support Specialist",
+   "2026-11-02T06:02:11-05:00"
+  ],
+  [
+   "Samsara",
+   "Account Development Representative II - Toronto",
+   "2026-10-28T20:11:09-04:00"
+  ],
+  [
+   "Samsara",
+   "Solutions Integration Engineer II",
+   "2026-11-25T16:14:03-05:00"
+  ],
+  [
+   "Samsara",
+   "Account Development Representative - Canada",
+   "2026-10-28T20:13:59-04:00"
+  ],
+  [
+   "Samsara",
+   "Senior Sales Engineer, DACH",
+   "2026-11-16T06:49:17-05:00"
+  ],
+  [
+   "Samsara",
+   "Account Development Representative - DACH",
+   "2026-11-20T09:22:42-05:00"
+  ],
+  [
+   "Samsara",
+   "Senior Sales Engineer, France",
+   "2026-11-16T04:50:24-05:00"
+  ],
+  [
+   "Airbnb",
+   "Market Manager, Spain (Hotels)",
+   "2026-10-13T06:08:00-04:00"
+  ],
+  [
+   "Databricks",
+   "Senior Software Engineer, AI Native Web Platform",
+   "2026-07-15T16:33:01-04:00"
+  ],
+  [
+   "Databricks",
+   "GTM Recruiter (Contract)",
+   "2026-08-19T08:42:50-04:00"
+  ],
+  [
+   "Databricks",
+   "Program Manager, Scaled Customer Education",
+   "2026-09-15T08:40:24-04:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Director of Corporate Communications",
+   "2026-12-10T19:34:43-05:00"
+  ],
+  [
+   "Databricks",
+   "Manager, Technical Solutions Spark",
+   "2026-09-01T23:37:03-04:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer - Public Sector",
+   "2026-08-14T16:47:20-04:00"
+  ],
+  [
+   "Databricks",
+   "Global RFx & Questionnaires Program Manager",
+   "2025-10-24T18:21:38-04:00"
+  ],
+  [
+   "Datadog",
+   "Product Marketing Manager",
+   "2026-04-06T22:01:36-04:00"
+  ],
+  [
+   "Datadog",
+   "Enterprise Sales Executive",
+   "2026-11-11T13:37:37-05:00"
+  ],
+  [
+   "Datadog",
+   "Manager II, Developer Advocacy",
+   "2026-10-14T14:32:29-04:00"
+  ],
+  [
+   "Datadog",
+   "Customer Success Associate - Boston",
+   "2025-08-18T16:51:24-04:00"
+  ],
+  [
+   "Brex",
+   "Manager, Enterprise Implementation",
+   "2026-12-11T14:47:13-05:00"
+  ],
+  [
+   "Instacart",
+   "Retention Sales Development Representative II",
+   "2026-03-12T13:27:23-04:00"
+  ],
+  [
+   "Okta",
+   "Staff Product Manager, Product Platform",
+   "2026-08-28T08:15:08-04:00"
+  ],
+  [
+   "Okta",
+   "Area Sales Director, Enterprise (Auth0)",
+   "2026-09-28T16:01:37-04:00"
+  ],
+  [
+   "Okta",
+   "Program Manager, ISV Ecosystem",
+   "2026-08-24T18:39:22-04:00"
+  ],
+  [
+   "Okta",
+   "Senior Solutions Engineer, Okta",
+   "2025-06-03T19:16:51-04:00"
+  ],
+  [
+   "Twilio",
+   "Principal Product Manager",
+   "2026-12-04T16:39:33-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Deal Desk Manager, EMEA",
+   "2026-01-28T07:30:43-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Services Sales Manager - Professional Services",
+   "2026-10-19T06:03:37-04:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Territory Account Executive - Beijing",
+   "2026-06-18T12:16:24-04:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Distributed Systems Engineer - Cache",
+   "2026-09-09T12:08:41-04:00"
+  ],
+  [
+   "Stripe",
+   "Risk Operations Associate",
+   "2023-10-20T09:51:04-04:00"
+  ],
+  [
+   "Stripe",
+   "Head of Southern Europe, SMB & Commercial",
+   "2026-11-06T11:59:32-05:00"
+  ],
+  [
+   "Stripe",
+   "Sales Manager, CEE",
+   "2026-09-25T12:46:47-04:00"
+  ],
+  [
+   "Stripe",
+   "IT Support Engineer",
+   "2026-10-14T13:41:08-04:00"
+  ],
+  [
+   "Stripe",
+   "Account Executive, Italy Enterprise Grower",
+   "2026-11-30T07:15:45-05:00"
+  ],
+  [
+   "Stripe",
+   "People Operations Systems Administrator",
+   "2026-09-24T15:48:47-04:00"
+  ],
+  [
+   "Anthropic",
+   "Staff+ Software Engineer, Capacity Engineering",
+   "2026-07-14T15:16:22-04:00"
+  ],
+  [
+   "Elastic",
+   "Inside Account Executive (Hunter)",
+   "2026-10-13T15:42:12-04:00"
+  ],
+  [
+   "Elastic",
+   "Inside Account Executive (Hunter)",
+   "2026-11-16T20:13:01-05:00"
+  ],
+  [
+   "Elastic",
+   "Regional Vice President - AI Natives",
+   "2026-08-07T11:21:22-04:00"
+  ],
+  [
+   "Elastic",
+   "Inside Account Executive (Hunter AE)",
+   "2026-11-16T13:30:23-05:00"
+  ],
+  [
+   "Palantir",
+   "Senior Government Contracts Strategist",
+   "2024-06-27T08:46:30.779000Z"
+  ],
+  [
+   "Pinterest",
+   "Director, Engineering",
+   "2026-09-17T11:56:17-04:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Software Engineer, Identity & Access Management (FedRAMP)",
+   "2026-08-21T10:53:50-04:00"
+  ],
+  [
+   "MongoDB",
+   "Commercial Account Manager",
+   "2026-12-11T10:29:13-05:00"
+  ],
+  [
+   "MongoDB",
+   "Strategic Customer Success Manager (Expression Of Interest)",
+   "2026-09-08T05:18:55-04:00"
+  ],
+  [
+   "Figma",
+   "Manager, Strategic Sales",
+   "2025-08-15T14:40:21-04:00"
+  ]
+ ],
+ "closedUnknown": 4
+}

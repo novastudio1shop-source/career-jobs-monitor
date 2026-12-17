@@ -52,57 +52,31 @@ Want this as a daily feed of only the new postings? Use the hosted version with 
 
 Same 37 companies, compared job by job (by posting id) between Dec 12 07:28 UTC and Dec 16 04:05 UTC.
 
-- **397 new postings**, **507 taken down** (filled, paused or expired: the feed doesn't say which).
-- New postings by type (a title can match more than one): Engineering 142, Sales / account exec 76, AI / ML / research 45, Customer success / support 38, Marketing 16, Product / design 15.
-- Most new sales roles: Cloudflare 9, Datadog 9, Brex 7, Stripe 6, Elastic 6.
+**Corrected Dec 17, 2026.** The first version counted every new posting id as a new job (397 new, 76 sales). Some new ids are older jobs that were re-listed, so the count now also requires the job's own posting date to fall inside the window. Re-checked on Dec 17 against the live feeds (content/recheck_window.py, data in content/recheck-20261212-0728_20261216-0405.json): of 397 new ids, 393 were still open; 341 were first posted in the window, 52 carry an older posting date, and 4 had closed (date unknown, not counted).
 
-| Company | New | Taken down | Open now |
-|---|---|---|---|
-| OpenAI | 29 | 32 | 902 |
-| Databricks | 27 | 44 | 785 |
-| Stripe | 27 | 25 | 736 |
-| Anthropic | 26 | 23 | 721 |
-| Okta | 23 | 27 | 341 |
-| Cloudflare | 21 | 20 | 554 |
-| MongoDB | 19 | 18 | 451 |
-| Robinhood | 18 | 20 | 186 |
-| GitLab | 15 | 8 | 236 |
-| Pinterest | 15 | 8 | 138 |
-| Datadog | 14 | 16 | 403 |
-| Instacart | 14 | 16 | 107 |
-| Samsara | 14 | 24 | 304 |
-| Airbnb | 12 | 19 | 172 |
-| Roblox | 12 | 13 | 258 |
-| Twilio | 12 | 19 | 102 |
-| Reddit | 11 | 11 | 183 |
-| Elastic | 10 | 55 | 302 |
-| Figma | 10 | 4 | 153 |
-| Asana | 8 | 4 | 120 |
-| Brex | 8 | 20 | 273 |
-| Coinbase | 7 | 25 | 225 |
-| Scale AI | 6 | 3 | 165 |
-| Affirm | 5 | 7 | 220 |
-| Dropbox | 5 | 15 | 81 |
-| Lyft | 5 | 5 | 147 |
-| Palantir | 5 | 3 | 311 |
-| Ramp | 5 | 5 | 185 |
-| Perplexity | 3 | 3 | 146 |
-| Supabase | 3 | 1 | 82 |
-| Linear | 2 | 0 | 32 |
-| Squarespace | 2 | 0 | 24 |
-| Discord | 1 | 3 | 26 |
-| Notion | 1 | 4 | 169 |
-| Replit | 1 | 4 | 33 |
-| Vercel | 1 | 1 | 77 |
-| Duolingo | 0 | 2 | 60 |
+- **341 new postings** (first posted in the window), **507 posting ids taken down** (filled, paused, expired or re-listed: the feed doesn't say which).
+- New postings by type (a title can match more than one): Engineering 127, Sales / account exec 62, AI / ML / research 44, Customer success / support 31, Marketing 15, Product / design 13.
+- Most new sales roles: Datadog 8, Brex 7, Cloudflare 7, Anthropic 5, Airbnb 4, GitLab 4, Stripe 4.
 
-Want only the new postings for your own list of companies, every morning? Run the hosted version in monitor mode: https://apify.com/novastd/career-jobs-monitor
+| Company | New (posted in window) |
+|---|---|
+| OpenAI | 29 |
+| Anthropic | 24 |
+| Stripe | 21 |
+| Databricks | 20 |
+| Okta | 19 |
+| Cloudflare | 17 |
+| MongoDB | 16 |
+| Robinhood | 16 |
+| GitLab | 14 |
+| Instacart | 13 |
+| Pinterest | 13 |
 
-## New postings, Dec 16 04:05 to Dec 17 10:00 UTC (about 30 hours)
+## New postings, Dec 16 04:05 to Dec 17 13:31 UTC
 
-Same 37 companies, posting ids compared (content/daily_new.py; data in content/new-20261216-0405_20261217-1000.json).
+Same 37 companies (content/daily_new.py; data in content/new-20261216-0405_20261217-1331.json). A job counts as new only if its id is new and its own posting date is inside the window.
 
-- 211 new postings, 216 taken down.
-- New sales roles (account executive, SDR/BDR, business development, account manager): 35. Most: Stripe 6, Datadog 4, Samsara 4, Ramp 3, Cloudflare 3, Elastic 3, GitLab 2, Okta 2.
-- Most new postings overall: Robinhood 31, OpenAI 18, Elastic 18, Stripe 17, Anthropic 16, Cloudflare 11, Databricks 10, MongoDB 9.
-- By type (a title can count twice): engineering 73, sales 35, customer success and support 24, AI/ML/research 14, product and design 13, marketing 7.
+- 165 new postings; 63 more new ids were re-listed older jobs and are left out. 225 posting ids taken down.
+- New sales roles (account executive, SDR/BDR, business development, account manager): 27. Most: Stripe 6, Cloudflare 3, Datadog 3, Elastic 2, GitLab 2, Okta 2, Ramp 2.
+- Most new postings overall: OpenAI 18, Anthropic 15, Elastic 15, Stripe 14, Databricks 13, Cloudflare 12, Airbnb 8, Datadog 8.
+- By type (a title can count twice): engineering 52, sales 27, customer success and support 18, AI/ML/research 13, product and design 9, marketing 6.

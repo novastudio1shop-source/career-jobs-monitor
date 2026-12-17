@@ -2,7 +2,7 @@
 
 **See which companies are hiring, and what they just posted.** Give it a list of companies; get every open job from their own career pages, and on later runs only the new ones.
 
-Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**. Every job comes out as the same clean row, whichever system the company uses. Turn on **monitor mode** and each run returns only the jobs posted since the last run, so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
+Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**. Every job comes out as the same clean row, whichever system the company uses. Turn on **monitor mode** and each run returns only jobs it hasn't returned before (new postings, plus any older job a company re-lists), so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
 
 ![How it works: your list of companies in, one clean row per job out, daily monitor mode, new jobs sent to Slack, Sheets or webhooks](https://raw.githubusercontent.com/novastudio1shop-source/career-jobs-monitor/main/assets/how-it-works.gif)
 
@@ -22,7 +22,7 @@ Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartR
 }
 ```
 
-Tested on Dec 16, 2026: the first run returned every matching open job at these three companies (570 jobs, about $1.14), and a second run a few minutes later returned 0. From then on each daily run returns only jobs posted since the day before.
+Tested on Dec 16, 2026: these three companies had 570 matching open jobs. Our test monitor collected them over three runs (60 and 60 while the form still had a limit of 20 per company, then 450 with the limit at 0), about $1.14 in total; the next run a few minutes later returned 0. With the limit at 0 from the start, the first run returns them all at once, and later runs return only jobs that weren't there before.
 
 ## What you can use it for
 
@@ -53,7 +53,7 @@ Don't know which system a company uses? Just type the company name (for example 
 - **Filters (optional):** title must contain, skip titles containing, location, department or team, remote only, posted within N days.
 - **Monitor mode:** only jobs that are new since the last run. Use a different **monitor name** for each watch list.
 - **Include full description:** adds the plain-text job description.
-- **Limits:** max jobs per company and in total (the newest postings are kept first).
+- **Limits:** max jobs per company (each company's newest postings are kept first) and max jobs in total (filled company by company, in input order).
 
 ## Output
 
