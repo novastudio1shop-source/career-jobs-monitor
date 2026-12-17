@@ -6,12 +6,12 @@ tags: sales, automation, nocode, productivity
 
 If a company on your target list suddenly opens three account executive roles, that's a good week to reach out: they're growing, they have budget, and the new team will need tools. The hard part is noticing it on the day it happens, across 50 or 500 accounts, without opening 500 careers pages.
 
-This is a how-to for a feed that does it for you: **every morning, only the jobs your accounts posted since yesterday**, filtered to the roles you care about. I built the tool it uses (a pay-per-result Apify Actor), so I've marked every step as either *tested* (I ran it and give the numbers) or *Apify feature* (standard platform feature, linked to Apify's docs, not something I re-tested here).
+This is a how-to for a feed that does it for you: **every morning, only the jobs that are new at your accounts since yesterday's run**, filtered to the roles you care about. I built the tool it uses (a pay-per-result Apify Actor), so I've marked every step as either *tested* (I ran it and give the numbers) or *Apify feature* (standard platform feature, linked to Apify's docs, not something I re-tested here).
 
 ## What you need
 
 - A free Apify account.
-- Your target account list: careers page links, or just company names (`datadog`, `airbnb`). The Actor finds the hiring system behind the page: Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee or Personio.
+- Your target account list: careers page links, or just company names (`datadog`, `airbnb`). The Actor finds the hiring system behind the page: Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee or Personio. Names don't always work: in my Dec 17 test, 6 of 12 well-known names (Deel, Cursor, Spotify, Grammarly, Mistral, Rippling) had no board the Actor could find by name, so for those paste the job-board link from the careers page, or they may use a system it doesn't support.
 
 ## Step 1: the input (tested)
 
@@ -29,6 +29,7 @@ Open [Career Page Jobs & Hiring Signals Monitor](https://apify.com/novastd/caree
 
 - `titleKeywords`: a job is kept if its title contains any of these.
 - `onlyNewJobs` + `monitorName`: monitor mode. The Actor remembers every job it has returned for this monitor name, and later runs return only jobs it hasn't seen before. Use one monitor name per account list.
+- Optional: `"postedWithinDays": 7` skips jobs a company re-lists under a new id with an old posting date (about 1 in 4 new ids at 37 tech companies on Dec 16-17). Tested Dec 17 on Samsara: 2 jobs posted Dec 14-15 came back, the re-listed ones dated Dec 1 and Jan 7 did not.
 - `maxJobsPerCompany: 0` matters. With a limit, monitor mode keeps handing you the older openings it hasn't returned yet, a few per run, instead of only the new ones. (The Console form fills in 20 by default, so set it to 0 yourself.)
 
 ## Step 2: the first run (tested)
