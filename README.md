@@ -94,6 +94,8 @@ Export as JSON, CSV, Excel, or connect to Google Sheets, Slack, Zapier, Make or 
 
 The Actor remembers which jobs it has already returned in a key-value store in your own Apify account, named after the monitor name. On the next run it saves only jobs it hasn't seen before. The first run returns everything currently open. To start over, use a new monitor name.
 
+Companies sometimes re-list an older opening under a new job id, and monitor mode returns it as new (on Dec 16-17, 2026, about 1 in 4 new ids at 37 tech companies were re-listed older jobs). If you only want freshly posted jobs, add **Posted within N days** (for example `"postedWithinDays": 7`) to the monitor: the date filter runs first, so re-listed older jobs are skipped. Tested Dec 17, 2026 on Samsara (title contains "account"): 2 jobs posted Dec 14-15 came back; its re-listed account jobs dated Dec 1 and Jan 7 did not.
+
 **Tip:** create a schedule (Daily, 8:00) with monitor mode on and connect the dataset to Slack or email. You get a short list of new openings each morning.
 
 ## Use it in Clay
