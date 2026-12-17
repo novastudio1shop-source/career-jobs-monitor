@@ -12,6 +12,7 @@ Fill in the "as of Dec 20" numbers on the day; everything else here is measured,
 - Competitors with users (30-day users, Dec 16): fantastic-jobs Career Site Job Listing API 1,649; factpipe Jobs Feed API 258; yugenox ATS jobs 224; Workday-specific scrapers 50-180 each.
 - The "hiring signals" niche is small but real: Website Job Extractor: Career Page Jobs & Hiring Signals 13; Wellfound ... & Hiring Signals 7; Company Job Postings & Hiring Signals Scraper 3.
 - Apify pays only for usage by paid-plan users, so a buyer must already pay Apify or start to.
+- Store search re-check (07:00 Dec 17, store API, top 100): "hiring monitor" #29; not in the top 100 for "hiring signals", "hiring signal", "career page", "job monitor", "new job postings". 66 of the top 100 "hiring signals" results have the phrase in their title, several made this month with 0-1 users: the store niche is crowded, so store search alone will not bring buyers.
 
 ## As of Dec 20 (fill in)
 - Outside users: __  Runs by others: __  Bookmarks: __  Revenue: $__
