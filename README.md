@@ -6,6 +6,24 @@ Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartR
 
 ![How it works: your list of companies in, one clean row per job out, daily monitor mode, new jobs sent to Slack, Sheets or webhooks](https://raw.githubusercontent.com/novastudio1shop-source/career-jobs-monitor/main/assets/how-it-works.gif)
 
+## Quick start for sales teams
+
+1. **Companies:** paste your target accounts' careers pages (or just their names, like `datadog`).
+2. **Job title must contain:** the roles that signal a buying need, for example `account executive`, `sales`, `business development`, `sdr`, `bdr`.
+3. **Monitor mode:** on, with a **monitor name** for this account list, and **Max jobs per company** set to `0`. Run it once, then add a daily schedule.
+
+```json
+{
+  "companies": ["datadog", "cloudflare", "greenhouse:stripe"],
+  "titleKeywords": ["account executive", "sales", "business development", "sdr", "bdr"],
+  "onlyNewJobs": true,
+  "monitorName": "my-accounts",
+  "maxJobsPerCompany": 0
+}
+```
+
+Tested on Dec 16, 2026: the first run returned every matching open job at these three companies (570 jobs, about $1.14), and a second run a few minutes later returned 0. From then on each daily run returns only jobs posted since the day before.
+
 ## What you can use it for
 
 - **Sales and lead generation (hiring signals):** watch your target accounts. A company that opens 10 sales roles or its first data team is growing and buying. Schedule a daily run in monitor mode and send new jobs to Slack, a Google Sheet, Clay or your CRM.

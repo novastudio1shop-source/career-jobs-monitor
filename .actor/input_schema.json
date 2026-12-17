@@ -54,7 +54,7 @@
     "onlyNewJobs": {
       "title": "Monitor mode: only jobs that are new since the last run",
       "type": "boolean",
-      "description": "Remembers the jobs it has already returned (per monitor name). Schedule the Actor daily or weekly and you only get, and only pay for, newly posted jobs. The first run returns everything.",
+      "description": "Remembers the jobs it has already returned (per monitor name). Schedule the Actor daily or weekly and you only get, and only pay for, newly posted jobs. The first run returns everything that matches, so set Max jobs per company to 0 (no limit).",
       "default": false
     },
     "monitorName": {
@@ -73,7 +73,7 @@
     "maxJobsPerCompany": {
       "title": "Max jobs per company",
       "type": "integer",
-      "description": "0 = no limit.",
+      "description": "0 = no limit. In monitor mode set this to 0: with a limit, each run only takes that many of the jobs it hasn't returned yet, so older openings keep coming in later runs instead of only new ones.",
       "minimum": 0,
       "default": 0,
       "prefill": 20
