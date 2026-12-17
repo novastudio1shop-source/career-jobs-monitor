@@ -53,7 +53,7 @@ Don't know which system a company uses? Just type the company name (for example 
 - **Filters (optional):** title must contain, skip titles containing, location, department or team, remote only, posted within N days.
 - **Monitor mode:** only jobs that are new since the last run. Use a different **monitor name** for each watch list.
 - **Include full description:** adds the plain-text job description.
-- **Limits:** max jobs per company and in total.
+- **Limits:** max jobs per company and in total (the newest postings are kept first).
 
 ## Output
 
@@ -87,6 +87,8 @@ One row per job:
 Salary is filled in when the company publishes it (common on Ashby, Lever and Recruitee). Workday sites return up to the 2,000 newest postings each and take about 1 to 3 minutes for a big site (add title keywords to make it faster: they use Workday's own search); with the full description on, Workday adds the exact posting date and country (without it, the date comes from Workday's "Posted 3 Days Ago" label). A `SUMMARY` record in the run's key-value store lists each company, the system found, jobs on the board and jobs saved.
 
 Export as JSON, CSV, Excel, or connect to Google Sheets, Slack, Zapier, Make or n8n through Apify integrations.
+
+**See a real output before you run it:** [sample-output.csv](https://github.com/novastudio1shop-source/career-jobs-monitor/blob/main/samples/sample-output.csv) or [sample-output.json](https://github.com/novastudio1shop-source/career-jobs-monitor/blob/main/samples/sample-output.json): 15 sales jobs from Airbnb, Datadog and Salesforce (Workday), saved on Dec 17, 2026 with title keywords `account executive`, `sales` and 5 jobs per company.
 
 ## How monitor mode works
 

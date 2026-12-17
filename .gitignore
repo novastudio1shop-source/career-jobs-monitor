@@ -5,3 +5,4 @@ __pycache__/
 test_out*
 videos/_build/
 videos/_spot/
+_sample_storage/

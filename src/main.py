@@ -90,6 +90,15 @@ async def main() -> None:
                 summary.append({"input": raw, "status": f"error: {type(e).__name__}"})
                 continue
 
+            # Newest first, so a per-company cap keeps the newest openings
+            # (board order can put 2019 postings first). Undated jobs go last.
+            def _ts(j):
+                try:
+                    pa = dt.datetime.fromisoformat(str(j.get("postedAt")).replace("Z", "+00:00"))
+                    return (pa if pa.tzinfo else pa.replace(tzinfo=dt.timezone.utc)).timestamp()
+                except (ValueError, TypeError):
+                    return float("-inf")
+            jobs = sorted(jobs, key=_ts, reverse=True)
             batch = []
             for j in jobs:
                 if not matches(j, kw, ex, locs, remote_only, depts):
