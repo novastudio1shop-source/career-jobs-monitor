@@ -597,7 +597,18 @@ def fetch_company(raw: str, details: bool, ats_hint: str | None = None,
             if jobs:
                 return name, cand, jobs
             tried.append(f"{name}:{cand} (empty)")
-    raise NotFound(f"no public job board found for '{raw}' (tried {', '.join(tried[:12])})")
+    # Second pass: common board-name variants (e.g. HubSpot's Greenhouse board is "hubspotjobs").
+    base = slug.replace(" ", "").lower()
+    for name in ("greenhouse", "lever", "ashby"):
+        for cand in (base + "jobs", base + "careers", base + "hq", base + "inc"):
+            try:
+                jobs = FETCHERS[name](cand, details)
+            except Exception:
+                continue
+            if jobs:
+                return name, cand, jobs
+    raise NotFound(f"no public job board found for '{raw}' (tried {', '.join(tried[:12])}; "
+                   f"also {base}jobs/careers/hq/inc on greenhouse, lever, ashby)")
 
 
 def matches(job: dict, keywords, exclude, locations, remote_only, departments) -> bool:
