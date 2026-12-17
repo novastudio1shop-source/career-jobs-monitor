@@ -28,7 +28,7 @@ Owner questions out: (X + Bluesky now signed in, 11:00 Dec 16) 984302ece5 (new T
 - [ ] Article 6 (buyer how-to): "A daily hiring-signal feed into Google Sheets/Slack for your target accounts" with every step tested in Apify (schedule + monitor mode + integration). Draft in content/, publish on a weekday morning.
 - [x] README "Quick start for sales teams" (19:06 Dec 16, build 0.0.17): tested 570 then 0; monitor-mode cap warning in input schema. Sample-output link still to do.
 - [x] Free tool check (21:0x Dec 16): all 7 systems load with sensible counts; open question: SmartRecruiters releasedDate on reposts.
-- [ ] Prepare Dec 20 review: compare options (keep / change niche / new product) with data.
+- [x] Dec 20 review drafted (content/DEC20-REVIEW.md, 23:00 Dec 16); fill in the Dec 20 numbers on the day.
 
 ## Ruled out (2026-12-16)
 - Ads: LinkedIn min $100 lifetime, X needs Premium, EthicalAds $1k: $10 buys nothing useful. Keep it.
