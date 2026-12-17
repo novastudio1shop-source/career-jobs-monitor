@@ -27,7 +27,7 @@ Owner questions out: (X + Bluesky now signed in, 11:00 Dec 16) 984302ece5 (new T
 - [x] Product check (18:42-18:46 Dec 16): 13 inputs, all 8 systems + 2 plain names OK; fixed unclear not-found warning and Workday "on board" count (build 0.0.16, verified live). Next time: more plain names and a filtered run (titleKeywords + locations).
 - [ ] Article 6 (buyer how-to): "A daily hiring-signal feed into Google Sheets/Slack for your target accounts" with every step tested in Apify (schedule + monitor mode + integration). Draft in content/, publish on a weekday morning.
 - [x] README "Quick start for sales teams" (19:06 Dec 16, build 0.0.17): tested 570 then 0; monitor-mode cap warning in input schema. Sample-output link still to do.
-- [ ] Free tool: check each of the 7 browser systems still loads (one board each) and dates are first-posted dates.
+- [x] Free tool check (21:0x Dec 16): all 7 systems load with sensible counts; open question: SmartRecruiters releasedDate on reposts.
 - [ ] Prepare Dec 20 review: compare options (keep / change niche / new product) with data.
 
 ## Ruled out (2026-12-16)
