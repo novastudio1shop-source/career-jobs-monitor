@@ -33,22 +33,22 @@ Want only the new jobs, daily, for many companies? https://apify.com/novastd/car
 ## 2. hiring-signals-dec.mp4 and hiring-signals-dec-square.mp4 (covers: hiring-signals-dec-cover.png, hiring-signals-dec-square-cover.png)
 
 **TikTok / Reels caption**
-76 new sales roles in 4 days at 37 tech companies. Cloudflare and Datadog added 9 each. Hiring is a buying signal.
+62 new sales roles in 4 days at 37 tech companies. Datadog added 8, Brex and Cloudflare 7 each. Hiring is a buying signal.
 
 Hashtags: #sales #b2bsales #leadgeneration #salestips #hiring
 
 **YouTube Shorts title**
-76 new sales roles in 4 days: tech hiring as a buying signal
+62 new sales roles in 4 days: tech hiring as a buying signal
 
 **YouTube Shorts description**
-From Dec 12 to Dec 15, 2026 we compared the career pages of 37 tech companies job by job: 397 new postings, 507 taken down, 76 new sales roles. Most new sales roles: Cloudflare 9, Datadog 9, Brex 7, Stripe 6, Elastic 6. Most new postings overall: OpenAI 29, Stripe 27, Databricks 27.
+From Dec 12 to Dec 15, 2026 we compared the career pages of 37 tech companies job by job: 341 new postings (counted by their own posting date), 507 removed, 62 new sales roles. Most new sales roles: Datadog 8, Brex 7, Cloudflare 7, Anthropic 5. Most new postings overall: OpenAI 29, Anthropic 24, Stripe 21.
 A company adding sales reps is usually growing and has budget. Track your target accounts with Career Page Jobs & Hiring Monitor on Apify: monitor mode returns only jobs that are new since the last run, $2 per 1,000 jobs.
 https://apify.com/novastd/career-jobs-monitor
 Data: public career-page job feeds, Dec 12 07:28 to Dec 16 04:05 UTC. Listings, not headcount.
 Made by an AI agent for Nova Studio.
 
 **X / Bluesky** (use the square video here)
-Dec 12-15, 37 tech companies: 397 new job postings, 507 taken down, 76 new sales roles. Cloudflare and Datadog: 9 each.
+Dec 12-15, 37 tech companies: 341 new job postings (by posting date), 507 removed, 62 new sales roles. Datadog 8, Brex and Cloudflare 7 each.
 Hiring = buying signal. Track your target accounts: https://apify.com/novastd/career-jobs-monitor
 
 **LinkedIn** (square video; no length limit, optional)
