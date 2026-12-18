@@ -11,7 +11,7 @@ This is a how-to for a feed that does it for you: **every morning, only the jobs
 ## What you need
 
 - A free Apify account.
-- Your target account list: careers page links, or just company names (`datadog`, `airbnb`). The Actor finds the hiring system behind the page: Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee or Personio. Names don't always work: in my Dec 17 test, 6 of 12 well-known names (Deel, Cursor, Spotify, Grammarly, Mistral, Rippling) had no board the Actor could find by name, so for those paste the job-board link from the careers page, or they may use a system it doesn't support.
+- Your target account list: careers page links, or just company names (`datadog`, `airbnb`). The Actor finds the hiring system behind the page: Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee or Personio. Names don't always work: in my Dec 17 test, 6 of 12 well-known names (Deel, Cursor, Spotify, Grammarly, Mistral, Rippling) had no board the Actor could find by name, so for those paste the job-board link from the careers page, or they may use a system it doesn't support. A name can also match a different company with the same board name (`bolt` finds Bolt Group Oy), so check the company and board link the run log and `SUMMARY` record show for each name, or paste careers links from the start.
 
 ## Step 1: the input (tested)
 
@@ -29,14 +29,14 @@ Open [Career Page Jobs & Hiring Signals Monitor](https://apify.com/novastd/caree
 
 - `titleKeywords`: a job is kept if its title contains any of these.
 - `onlyNewJobs` + `monitorName`: monitor mode. The Actor remembers every job it has returned for this monitor name, and later runs return only jobs it hasn't seen before. Use one monitor name per account list.
-- Optional: `"postedWithinDays": 7` skips jobs a company re-lists under a new id with an old posting date (about 1 in 4 new ids at 37 tech companies on Dec 16-17). Tested Dec 17 on Samsara: 2 jobs posted Dec 14-15 came back, the re-listed ones dated Dec 1 and Jan 7 did not.
+- Optional: `"postedWithinDays": 7` skips jobs with an older posting date that appear in a company's feed for the first time (for example a paused job opened again). On Dec 16-17 that was about 1 in 4 newly appearing job ids at 37 tech companies. Set the number longer than the gap between your runs, for example 14 for a weekly schedule. Tested Dec 17 on Samsara (titles with "account"): the 2 jobs posted in the last 7 days came back.
 - `maxJobsPerCompany: 0` matters. With a limit, monitor mode keeps handing you the older openings it hasn't returned yet, a few per run, instead of only the new ones. (The Console form fills in 20 by default, so set it to 0 yourself.)
 
 ## Step 2: the first run (tested)
 
 The first run has nothing to compare against, so it returns every matching open job. On Dec 16, 2026 these three companies had **570 matching open jobs, about $1.14** at $2 per 1,000 jobs. (Honest detail: my own test collected them over three runs, 60, 60 and then 450, because the form's default limit of 20 per company was still on for the first two. That's why step 1 sets it to 0.) That's your baseline: export it once if you want the current picture.
 
-The next run a few minutes later returned **0 jobs**, which is the point. From now on a run returns only jobs that weren't on the boards last time: new postings, plus the occasional older job a company re-lists.
+The next run a few minutes later returned **0 jobs**, which is the point. From now on a run returns only jobs it hasn't returned before: new postings, plus the occasional older job that appears in a feed for the first time (the `postedWithinDays` option above skips those).
 
 ## Step 3: run it every morning (Apify feature)
 

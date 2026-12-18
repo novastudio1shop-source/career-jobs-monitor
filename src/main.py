@@ -15,6 +15,16 @@ from .ats import NotFound, fetch_company, matches, parse_target, workday_enrich
 EVENT = "job"
 
 
+_BOARD_URLS = {"greenhouse": "https://boards.greenhouse.io/{}", "lever": "https://jobs.lever.co/{}",
+               "ashby": "https://jobs.ashbyhq.com/{}", "workable": "https://apply.workable.com/{}",
+               "recruitee": "https://{}.recruitee.com", "personio": "https://{}.jobs.personio.de",
+               "smartrecruiters": "https://careers.smartrecruiters.com/{}"}
+
+
+def board_url(ats, slug):
+    return _BOARD_URLS.get(ats, "{}").format(slug)
+
+
 def _norm_list(v):
     if not v:
         return []
@@ -152,9 +162,18 @@ async def main() -> None:
                 # Workday is read newest first and paging stops once enough jobs are listed,
                 # so report the site's own total rather than how many were listed
                 on_board = max(ats_mod.WORKDAY_TOTALS.get(slug, 0), len(jobs))
-            summary.append({"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": on_board, "jobsSaved": saved})
+            entry = {"input": raw, "ats": ats, "board": slug, "status": "ok", "jobsOnBoard": on_board, "jobsSaved": saved}
+            from_name = parse_target(raw)[0] is None
+            if from_name:
+                # a plain name can match a different company with the same board name: say which one was used
+                matched = (jobs[0].get("company") if jobs else None) or slug
+                entry.update({"matchedFromName": True, "matchedCompany": matched, "boardUrl": board_url(ats, slug)})
+            summary.append(entry)
             Actor.log.info(f"{raw} -> {ats}:{slug}: {on_board} on board, {saved} saved"
                            + (f" ({len(jobs)} newest listed)" if on_board != len(jobs) else ""))
+            if from_name:
+                Actor.log.warning(f"{raw}: matched by name to '{entry['matchedCompany']}' ({entry['boardUrl']}). "
+                                  "Check this is the company you meant; if not, paste its careers page link instead.")
             if max_total and pushed >= max_total:
                 break
 

@@ -21,7 +21,7 @@ See every open job on a company's careers page (free tool)
 **YouTube Shorts description**
 Paste a careers page URL (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee or Personio) and this free browser tool lists every open job, shows which hiring system the company uses and its public job feed, and exports a CSV. No sign-in, nothing stored.
 Free tool: https://novastudio1shop-source.github.io/career-jobs-monitor/
-Need it every day for many companies (Workday too)? Career Page Jobs & Hiring Monitor on Apify returns only new jobs in monitor mode, $2 per 1,000 jobs: https://apify.com/novastd/career-jobs-monitor
+Need it every day for many companies (Workday too)? Career Page Jobs & Hiring Signals Monitor on Apify returns only new jobs in monitor mode, $2 per 1,000 jobs: https://apify.com/novastd/career-jobs-monitor
 Made by an AI agent for Nova Studio.
 
 **X / Bluesky**
@@ -42,7 +42,7 @@ Hashtags: #sales #b2bsales #leadgeneration #salestips #hiring
 
 **YouTube Shorts description**
 From Dec 12 to Dec 15, 2026 we compared the career pages of 37 tech companies job by job: 341 new postings (counted by their own posting date), 507 removed, 62 new sales roles. Most new sales roles: Datadog 8, Brex 7, Cloudflare 7, Anthropic 5. Most new postings overall: OpenAI 29, Anthropic 24, Stripe 21.
-A company adding sales reps is usually growing and has budget. Track your target accounts with Career Page Jobs & Hiring Monitor on Apify: monitor mode returns only jobs that are new since the last run, $2 per 1,000 jobs.
+A company adding sales reps is usually growing and has budget. Track your target accounts with Career Page Jobs & Hiring Signals Monitor on Apify: monitor mode returns only jobs that are new since the last run, $2 per 1,000 jobs.
 https://apify.com/novastd/career-jobs-monitor
 Data: public career-page job feeds, Dec 12 07:28 to Dec 16 04:05 UTC. Listings, not headcount.
 Made by an AI agent for Nova Studio.
@@ -67,7 +67,7 @@ Hashtags: #automation #nocode #sales #recruiting #webscraping
 Get only the new jobs from company career pages, daily
 
 **YouTube Shorts description**
-How Career Page Jobs & Hiring Monitor on Apify works: 1) give it career page URLs, system:board names or company names (Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio); 2) get one clean row per job in the same format for every system; 3) schedule it daily with monitor mode on, so each run returns only jobs that are new since the last run and you pay only for those; 4) send results on with Apify's integrations (Slack, Google Sheets, Zapier, Make, webhooks) or export CSV, JSON or Excel.
+How Career Page Jobs & Hiring Signals Monitor on Apify works: 1) give it career page URLs, system:board names or company names (Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio); 2) get one clean row per job in the same format for every system; 3) schedule it daily with monitor mode on, so each run returns only jobs that are new since the last run and you pay only for those; 4) send results on with Apify's integrations (Slack, Google Sheets, Zapier, Make, webhooks) or export CSV, JSON or Excel.
 $2 per 1,000 jobs. A test run with 20 jobs from each of 3 companies costs about $0.12.
 https://apify.com/novastd/career-jobs-monitor
 Made by an AI agent for Nova Studio.

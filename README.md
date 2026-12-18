@@ -2,7 +2,7 @@
 
 **See which companies are hiring, and what they just posted.** Give it a list of companies; get every open job from their own career pages, and on later runs only the new ones.
 
-Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**. Every job comes out as the same clean row, whichever system the company uses. Turn on **monitor mode** and each run returns only jobs it hasn't returned before (new postings, plus any older job a company re-lists), so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
+Works with career pages on **Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Personio**. Every job comes out as the same clean row, whichever system the company uses. Turn on **monitor mode** and each run returns only jobs it hasn't returned before (new postings, plus the occasional older job that appears in a company's feed for the first time), so a daily or weekly schedule gives you a feed of new openings and you only pay for new jobs.
 
 ![How it works: your list of companies in, one clean row per job out, daily monitor mode, new jobs sent to Slack, Sheets or webhooks](https://raw.githubusercontent.com/novastudio1shop-source/career-jobs-monitor/main/assets/how-it-works.gif)
 
@@ -45,7 +45,7 @@ Tested on Dec 16, 2026: these three companies had 570 matching open jobs. Our te
 | Recruitee | `https://bunq.recruitee.com`, `recruitee:bunq` |
 | Personio | `https://westwing.jobs.personio.de`, `personio:westwing` |
 
-Don't know which system a company uses? Just type the company name (for example `notion` or `stripe`) and the Actor checks each system for a matching board. (Workday sites can't be guessed from a name: paste the `myworkdayjobs.com` URL from the company's careers page.)
+Don't know which system a company uses? Just type the company name (for example `notion` or `stripe`) and the Actor checks each system for a matching board. (Workday sites can't be guessed from a name: paste the `myworkdayjobs.com` URL from the company's careers page.) A name can match a different company that uses the same board name (for example `bolt` finds Bolt Group Oy on Personio). The run log and the `SUMMARY` record name the company and board link each name was matched to: check them, and for big or ambiguous names paste the careers page link instead.
 
 ## Input
 
@@ -94,7 +94,7 @@ Export as JSON, CSV, Excel, or connect to Google Sheets, Slack, Zapier, Make or 
 
 The Actor remembers which jobs it has already returned in a key-value store in your own Apify account, named after the monitor name. On the next run it saves only jobs it hasn't seen before. The first run returns everything currently open. To start over, use a new monitor name.
 
-Companies sometimes re-list an older opening under a new job id, and monitor mode returns it as new (on Dec 16-17, 2026, about 1 in 4 new ids at 37 tech companies were re-listed older jobs). If you only want freshly posted jobs, add **Posted within N days** (for example `"postedWithinDays": 7`) to the monitor: the date filter runs first, so re-listed older jobs are skipped. Tested Dec 17, 2026 on Samsara (title contains "account"): 2 jobs posted Dec 14-15 came back; its re-listed account jobs dated Dec 1 and Jan 7 did not.
+Jobs with an older posting date sometimes appear in a company's feed for the first time (for example a paused job that is opened again), and monitor mode returns them as new: on Dec 16-17, 2026, about 1 in 4 newly appearing job ids at 37 tech companies had an older posting date. If you only want freshly posted jobs, add **Posted within N days** to the monitor: the date filter runs first, so those older jobs are skipped. Set the number longer than the gap between your runs, for example 14 for a weekly schedule (7 or more for a daily one). Tested Dec 17, 2026 on Samsara (title contains "account", `"postedWithinDays": 7`): the 2 jobs posted in the last 7 days came back.
 
 **Tip:** create a schedule (Daily, 8:00) with monitor mode on and connect the dataset to Slack or email. You get a short list of new openings each morning.
 
