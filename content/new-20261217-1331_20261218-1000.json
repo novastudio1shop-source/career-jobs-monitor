@@ -1,0 +1,1417 @@
+{
+ "from": "20261217-1331",
+ "to": "20261218-1000",
+ "companiesCompared": 37,
+ "failed": [
+  "ashby:vercel",
+  "ashby:deel",
+  "ashby:cursor",
+  "lever:spotify",
+  "greenhouse:grammarly",
+  "greenhouse:canva",
+  "ashby:mistral",
+  "greenhouse:hubspot"
+ ],
+ "added": 143,
+ "newIdOldDate": 45,
+ "removed": 219,
+ "cats": [
+  [
+   "Engineering",
+   28
+  ],
+  [
+   "Sales / account exec",
+   25
+  ],
+  [
+   "Product / design",
+   11
+  ],
+  [
+   "Marketing",
+   10
+  ],
+  [
+   "AI / ML / research",
+   9
+  ],
+  [
+   "Customer success / support",
+   8
+  ]
+ ],
+ "salesBy": [
+  [
+   "Cloudflare",
+   5
+  ],
+  [
+   "Openai",
+   3
+  ],
+  [
+   "GitLab",
+   2
+  ],
+  [
+   "Affirm",
+   2
+  ],
+  [
+   "Samsara",
+   2
+  ],
+  [
+   "Vercel",
+   2
+  ],
+  [
+   "Airbnb",
+   1
+  ],
+  [
+   "Databricks",
+   1
+  ],
+  [
+   "Figma",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Dropbox",
+   1
+  ],
+  [
+   "Pinterest",
+   1
+  ],
+  [
+   "Datadog",
+   1
+  ],
+  [
+   "MongoDB",
+   1
+  ],
+  [
+   "Elastic",
+   1
+  ]
+ ],
+ "perCompany": [
+  {
+   "company": "Openai",
+   "new": 22,
+   "removed": 27,
+   "open": 891
+  },
+  {
+   "company": "Airbnb",
+   "new": 10,
+   "removed": 8,
+   "open": 180
+  },
+  {
+   "company": "Cloudflare",
+   "new": 10,
+   "removed": 9,
+   "open": 557
+  },
+  {
+   "company": "Samsara",
+   "new": 8,
+   "removed": 8,
+   "open": 310
+  },
+  {
+   "company": "Anthropic",
+   "new": 6,
+   "removed": 7,
+   "open": 720
+  },
+  {
+   "company": "Stripe",
+   "new": 6,
+   "removed": 7,
+   "open": 742
+  },
+  {
+   "company": "MongoDB",
+   "new": 6,
+   "removed": 7,
+   "open": 450
+  },
+  {
+   "company": "Perplexity",
+   "new": 6,
+   "removed": 0,
+   "open": 152
+  },
+  {
+   "company": "Okta",
+   "new": 6,
+   "removed": 10,
+   "open": 337
+  },
+  {
+   "company": "Robinhood",
+   "new": 5,
+   "removed": 4,
+   "open": 214
+  },
+  {
+   "company": "GitLab",
+   "new": 5,
+   "removed": 10,
+   "open": 234
+  },
+  {
+   "company": "Lyft",
+   "new": 5,
+   "removed": 1,
+   "open": 148
+  },
+  {
+   "company": "Affirm",
+   "new": 5,
+   "removed": 10,
+   "open": 215
+  },
+  {
+   "company": "Elastic",
+   "new": 4,
+   "removed": 4,
+   "open": 310
+  },
+  {
+   "company": "Roblox",
+   "new": 4,
+   "removed": 8,
+   "open": 253
+  },
+  {
+   "company": "Databricks",
+   "new": 3,
+   "removed": 33,
+   "open": 751
+  },
+  {
+   "company": "Figma",
+   "new": 3,
+   "removed": 2,
+   "open": 156
+  },
+  {
+   "company": "Reddit",
+   "new": 3,
+   "removed": 8,
+   "open": 175
+  },
+  {
+   "company": "Coinbase",
+   "new": 3,
+   "removed": 5,
+   "open": 223
+  },
+  {
+   "company": "Datadog",
+   "new": 3,
+   "removed": 4,
+   "open": 402
+  },
+  {
+   "company": "Twilio",
+   "new": 3,
+   "removed": 1,
+   "open": 108
+  },
+  {
+   "company": "Vercel",
+   "new": 3,
+   "removed": 0,
+   "open": 83
+  },
+  {
+   "company": "Notion",
+   "new": 2,
+   "removed": 1,
+   "open": 172
+  },
+  {
+   "company": "Ramp",
+   "new": 2,
+   "removed": 4,
+   "open": 183
+  },
+  {
+   "company": "Instacart",
+   "new": 2,
+   "removed": 15,
+   "open": 89
+  },
+  {
+   "company": "Duolingo",
+   "new": 2,
+   "removed": 1,
+   "open": 61
+  },
+  {
+   "company": "Dropbox",
+   "new": 1,
+   "removed": 3,
+   "open": 85
+  },
+  {
+   "company": "Pinterest",
+   "new": 1,
+   "removed": 5,
+   "open": 131
+  },
+  {
+   "company": "Palantir",
+   "new": 1,
+   "removed": 0,
+   "open": 314
+  },
+  {
+   "company": "Scale AI",
+   "new": 1,
+   "removed": 9,
+   "open": 153
+  },
+  {
+   "company": "Asana",
+   "new": 1,
+   "removed": 4,
+   "open": 116
+  },
+  {
+   "company": "Squarespace",
+   "new": 1,
+   "removed": 2,
+   "open": 23
+  },
+  {
+   "company": "Discord",
+   "new": 0,
+   "removed": 1,
+   "open": 24
+  },
+  {
+   "company": "Linear",
+   "new": 0,
+   "removed": 0,
+   "open": 32
+  },
+  {
+   "company": "Brex",
+   "new": 0,
+   "removed": 0,
+   "open": 274
+  },
+  {
+   "company": "Replit",
+   "new": 0,
+   "removed": 1,
+   "open": 33
+  },
+  {
+   "company": "Supabase",
+   "new": 0,
+   "removed": 0,
+   "open": 81
+  }
+ ],
+ "new": [
+  [
+   "Anthropic",
+   "Chip Packaging Engineer",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5513899008",
+   "2026-12-17T14:39:32-05:00"
+  ],
+  [
+   "Anthropic",
+   "Head of International Public Sector",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5513212008",
+   "2026-12-17T09:26:30-05:00"
+  ],
+  [
+   "Anthropic",
+   "Incentive Operations Manager",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5491596008",
+   "2026-12-17T20:31:32-05:00"
+  ],
+  [
+   "Anthropic",
+   "OT Security Engineer, Physical Security and Building Systems",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5513121008",
+   "2026-12-17T19:04:03-05:00"
+  ],
+  [
+   "Anthropic",
+   "Program Manager, Security GRC",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5513317008",
+   "2026-12-17T17:58:51-05:00"
+  ],
+  [
+   "Anthropic",
+   "Security Engineer - Threat Intel",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5513924008",
+   "2026-12-17T13:45:59-05:00"
+  ],
+  [
+   "Openai",
+   "Senior Counsel, AI Product",
+   "https://jobs.ashbyhq.com/openai/36a746ab-66a6-4f3e-b164-3ca8fa9e0658",
+   "2026-12-18T02:10:05.997+00:00"
+  ],
+  [
+   "Openai",
+   "Business Recruiter",
+   "https://jobs.ashbyhq.com/openai/5ba77799-2f8d-40d5-b873-ee97f2d48311",
+   "2026-12-18T01:37:32.461+00:00"
+  ],
+  [
+   "Openai",
+   "Sales Manager, Enterprise l Korea",
+   "https://jobs.ashbyhq.com/openai/cf9a13db-d145-4177-8f9b-2078b1554b5b",
+   "2026-12-18T01:31:16.383+00:00"
+  ],
+  [
+   "Openai",
+   "Software Engineer, Distributed Systems Reliability",
+   "https://jobs.ashbyhq.com/openai/3403e819-6b6b-4127-abf2-027d28dcee23",
+   "2026-12-17T19:19:29.060+00:00"
+  ],
+  [
+   "Openai",
+   "Sales Manager, Digital Natives l Korea",
+   "https://jobs.ashbyhq.com/openai/247afa9c-48ee-4b89-a2ba-6005c92f5e3e",
+   "2026-12-18T01:30:40.818+00:00"
+  ],
+  [
+   "Openai",
+   "Partner Programs Lead",
+   "https://jobs.ashbyhq.com/openai/e4ae48d1-e212-4ab2-a008-27b907e53271",
+   "2026-12-17T17:31:01.960+00:00"
+  ],
+  [
+   "Openai",
+   "Principal Full Stack Software Engineer, ChatSRE",
+   "https://jobs.ashbyhq.com/openai/ee38846e-d933-4711-a406-892c3872833e",
+   "2026-12-18T00:27:09.590+00:00"
+  ],
+  [
+   "Openai",
+   "Principal Applied AI Engineer, ChatSRE",
+   "https://jobs.ashbyhq.com/openai/e9a498f6-957c-4a46-921f-da7353baeef1",
+   "2026-12-18T00:26:54.446+00:00"
+  ],
+  [
+   "Openai",
+   "Principal Software Engineer, ChatSRE",
+   "https://jobs.ashbyhq.com/openai/bf959f6d-6542-45ca-9aee-44d51832b37a",
+   "2026-12-18T00:26:11.821+00:00"
+  ],
+  [
+   "Openai",
+   "Partner Sales and Development Manager",
+   "https://jobs.ashbyhq.com/openai/86d99884-5e88-4a65-ae17-8ec10971b8a0",
+   "2026-12-17T17:06:49.108+00:00"
+  ],
+  [
+   "Openai",
+   "Value Engineer, APAC",
+   "https://jobs.ashbyhq.com/openai/54d62cf0-405f-4436-9400-dccf783a8673",
+   "2026-12-18T09:35:33.240+00:00"
+  ],
+  [
+   "Openai",
+   "Deployment Lead, Cyber",
+   "https://jobs.ashbyhq.com/openai/1feb4383-2671-43f1-8ab6-6b06e63104ef",
+   "2026-12-17T22:28:13.216+00:00"
+  ],
+  [
+   "Openai",
+   "AI Support Engineer, Ads - San Francisco",
+   "https://jobs.ashbyhq.com/openai/9a625bed-2432-43c2-a31e-05e862633819",
+   "2026-12-17T22:14:26.666+00:00"
+  ],
+  [
+   "Openai",
+   "Manufacturing & Quality Engineer, Manufacturing Engineer Processes",
+   "https://jobs.ashbyhq.com/openai/923b8689-b5e6-4fb7-a08a-9c6f375c499d",
+   "2026-12-17T19:47:50.989+00:00"
+  ],
+  [
+   "Openai",
+   "Workday Integrations Engineer",
+   "https://jobs.ashbyhq.com/openai/e7562d50-063b-498e-a834-a8ff067e3b3e",
+   "2026-12-18T02:00:52.994+00:00"
+  ],
+  [
+   "Openai",
+   "Deployment Lead, Physical Engineering",
+   "https://jobs.ashbyhq.com/openai/e2eb2fe4-dcd3-4897-9d02-53c0b71aa54a",
+   "2026-12-17T22:27:31.137+00:00"
+  ],
+  [
+   "Openai",
+   "Forward Deployment Strategy & Operations",
+   "https://jobs.ashbyhq.com/openai/e86c5c00-30b7-4f96-a757-bf85629902b9",
+   "2026-12-17T19:05:39.009+00:00"
+  ],
+  [
+   "Openai",
+   "Solutions Engineer, Ads Solutions (Portuguese-Speaking)- NYC",
+   "https://jobs.ashbyhq.com/openai/81e7ff6f-d113-4ae1-b0e1-da18f724d904",
+   "2026-12-17T19:41:45.729+00:00"
+  ],
+  [
+   "Openai",
+   "Solutions Engineer, Ads Solutions (Portuguese-Speaking) - San Francisco",
+   "https://jobs.ashbyhq.com/openai/bc226545-baad-4178-9896-8a5c2f4c30aa",
+   "2026-12-17T19:40:58.646+00:00"
+  ],
+  [
+   "Openai",
+   "Global Safety Investigations Specialist",
+   "https://jobs.ashbyhq.com/openai/c114b3b0-6b33-4027-b6a3-6d4ef39a1b25",
+   "2026-12-17T20:21:57.373+00:00"
+  ],
+  [
+   "Openai",
+   "Enterprise Account Associate - EMEA (Arabic Speaking)",
+   "https://jobs.ashbyhq.com/openai/2c97f0c7-203f-44da-a9ea-875e9a755a82",
+   "2026-12-17T15:52:46.335+00:00"
+  ],
+  [
+   "Openai",
+   "Global Safety Investigations Specialist",
+   "https://jobs.ashbyhq.com/openai/33b634f9-b92c-4cc8-a632-c33011ea9a37",
+   "2026-12-17T20:26:13.479+00:00"
+  ],
+  [
+   "Stripe",
+   "AI Transformation Lead, Marketing",
+   "https://stripe.com/jobs/search?gh_jid=8499408",
+   "2026-12-17T14:58:09-05:00"
+  ],
+  [
+   "Stripe",
+   "Finance & Strategy Analyst Rotational Program",
+   "https://stripe.com/jobs/search?gh_jid=8325189",
+   "2026-12-17T13:01:53-05:00"
+  ],
+  [
+   "Stripe",
+   "Finance & Strategy Intern",
+   "https://stripe.com/jobs/search?gh_jid=8496305",
+   "2026-12-17T13:01:49-05:00"
+  ],
+  [
+   "Stripe",
+   "Product Designer, Revenue",
+   "https://stripe.com/jobs/search?gh_jid=8485545",
+   "2026-12-17T14:28:24-05:00"
+  ],
+  [
+   "Stripe",
+   "Program Manager, Deal Operations",
+   "https://stripe.com/jobs/search?gh_jid=8486347",
+   "2026-12-17T11:34:51-05:00"
+  ],
+  [
+   "Stripe",
+   "Solutions Architect, Canada",
+   "https://stripe.com/jobs/search?gh_jid=8477560",
+   "2026-12-17T16:21:02-05:00"
+  ],
+  [
+   "Airbnb",
+   "Account Executive, Hotels",
+   "https://careers.airbnb.com/positions/8496460?gh_jid=8496460",
+   "2026-12-18T03:25:04-05:00"
+  ],
+  [
+   "Airbnb",
+   "Business Operations and Growth Lead",
+   "https://careers.airbnb.com/positions/8498326?gh_jid=8498326",
+   "2026-12-17T21:33:30-05:00"
+  ],
+  [
+   "Airbnb",
+   "Complex Claims Manager",
+   "https://careers.airbnb.com/positions/8495429?gh_jid=8495429",
+   "2026-12-17T14:57:41-05:00"
+  ],
+  [
+   "Airbnb",
+   "Complex Claims Manager",
+   "https://careers.airbnb.com/positions/8495284?gh_jid=8495284",
+   "2026-12-17T14:57:39-05:00"
+  ],
+  [
+   "Airbnb",
+   "Gestionnaire des réclamations complexes",
+   "https://careers.airbnb.com/positions/8495472?gh_jid=8495472",
+   "2026-12-17T14:57:43-05:00"
+  ],
+  [
+   "Airbnb",
+   "Lead Program Manager, Marketing, APAC",
+   "https://careers.airbnb.com/positions/8490917?gh_jid=8490917",
+   "2026-12-17T20:51:30-05:00"
+  ],
+  [
+   "Airbnb",
+   "Market Manager (12 Month Fixed-Term Contract)",
+   "https://careers.airbnb.com/positions/8498206?gh_jid=8498206",
+   "2026-12-17T11:16:15-05:00"
+  ],
+  [
+   "Airbnb",
+   "Principal, LATAM Tax",
+   "https://careers.airbnb.com/positions/8477985?gh_jid=8477985",
+   "2026-12-17T15:02:13-05:00"
+  ],
+  [
+   "Airbnb",
+   "Programs and Business Operations Lead, Partnerships",
+   "https://careers.airbnb.com/positions/8485956?gh_jid=8485956",
+   "2026-12-17T11:25:17-05:00"
+  ],
+  [
+   "Airbnb",
+   "Senior Fullstack Software Engineer",
+   "https://careers.airbnb.com/positions/8495674?gh_jid=8495674",
+   "2026-12-17T17:23:01-05:00"
+  ],
+  [
+   "Databricks",
+   "Enterprise Account Executive, State and Local (PA/NJ)",
+   "https://databricks.com/company/careers/open-positions/job?gh_jid=8989061002",
+   "2026-12-17T09:10:42-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Solutions Engineer",
+   "https://databricks.com/company/careers/open-positions/job?gh_jid=8969901002",
+   "2026-12-17T11:49:23-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Specialist Solutions Architect - Data Engineering & Warehousing UAE",
+   "https://databricks.com/company/careers/open-positions/job?gh_jid=8857994002",
+   "2026-12-17T14:26:02-05:00"
+  ],
+  [
+   "Figma",
+   "Growth Marketing Manager",
+   "https://boards.greenhouse.io/figma/jobs/6281440004?gh_jid=6281440004",
+   "2026-12-17T10:30:35-05:00"
+  ],
+  [
+   "Figma",
+   "International Communications Manager (London, United Kingdom)",
+   "https://boards.greenhouse.io/figma/jobs/6293029004?gh_jid=6293029004",
+   "2026-12-17T10:31:03-05:00"
+  ],
+  [
+   "Figma",
+   "Sales Operations Manager (London, United Kingdom)",
+   "https://boards.greenhouse.io/figma/jobs/6295398004?gh_jid=6295398004",
+   "2026-12-18T04:57:33-05:00"
+  ],
+  [
+   "Notion",
+   "Customer Security Assurance Analyst",
+   "https://jobs.ashbyhq.com/notion/c2dbf320-838c-4740-8744-54393fc6f823",
+   "2026-12-18T00:27:43.050+00:00"
+  ],
+  [
+   "Notion",
+   "Applied AI Architect, Enterprise",
+   "https://jobs.ashbyhq.com/notion/f1c9385c-3be2-4f91-afdf-dadf302b5fe5",
+   "2026-12-17T21:41:08.363+00:00"
+  ],
+  [
+   "Ramp",
+   "Bank Controller",
+   "https://jobs.ashbyhq.com/ramp/611472be-800f-4c85-907d-d864d515fbe2",
+   "2026-12-17T18:48:31.448+00:00"
+  ],
+  [
+   "Ramp",
+   "Country Launcher",
+   "https://jobs.ashbyhq.com/ramp/ddceca80-3bf8-42c0-84ca-39d5ad09f736",
+   "2026-12-17T21:19:36.922+00:00"
+  ],
+  [
+   "Reddit",
+   "Client Account Manager, Large Customer Sales (Media & Entertainment)",
+   "https://job-boards.greenhouse.io/reddit/jobs/8443418",
+   "2026-12-17T19:05:48-05:00"
+  ],
+  [
+   "Reddit",
+   "Revenue Strategy & Operations Lead",
+   "https://job-boards.greenhouse.io/reddit/jobs/8498140",
+   "2026-12-17T10:07:37-05:00"
+  ],
+  [
+   "Reddit",
+   "Senior Product Manager, Ads Ranking",
+   "https://job-boards.greenhouse.io/reddit/jobs/8316020",
+   "2026-12-17T17:37:39-05:00"
+  ],
+  [
+   "Robinhood",
+   "Manager of Quality & Supervision",
+   "https://boards.greenhouse.io/robinhood/jobs/8457759?t=gh_src=&gh_jid=8457759",
+   "2026-12-17T14:11:32-05:00"
+  ],
+  [
+   "Robinhood",
+   "PeopleX Operations Specialist",
+   "https://boards.greenhouse.io/robinhood/jobs/8430344?t=gh_src=&gh_jid=8430344",
+   "2026-12-17T17:59:06-05:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Product Designer, Prediction Markets",
+   "https://boards.greenhouse.io/robinhood/jobs/8333782?t=gh_src=&gh_jid=8333782",
+   "2026-12-17T13:20:42-05:00"
+  ],
+  [
+   "Robinhood",
+   "Senior Product Designer, Trading",
+   "https://boards.greenhouse.io/robinhood/jobs/8457021?t=gh_src=&gh_jid=8457021",
+   "2026-12-17T12:59:36-05:00"
+  ],
+  [
+   "Robinhood",
+   "Software Developer, Compute",
+   "https://boards.greenhouse.io/robinhood/jobs/8496628?t=gh_src=&gh_jid=8496628",
+   "2026-12-17T11:26:17-05:00"
+  ],
+  [
+   "Coinbase",
+   "Inbound Specialist II, Premium & Wealth",
+   "https://www.coinbase.com/careers/positions/8499597?gh_jid=8499597",
+   "2026-12-17T16:52:04-05:00"
+  ],
+  [
+   "Coinbase",
+   "Senior Manager, US Policy",
+   "https://www.coinbase.com/careers/positions/8485330?gh_jid=8485330",
+   "2026-12-17T17:47:48-05:00"
+  ],
+  [
+   "Coinbase",
+   "Senior Product Manager, Derivatives",
+   "https://www.coinbase.com/careers/positions/8498908?gh_jid=8498908",
+   "2026-12-17T13:02:43-05:00"
+  ],
+  [
+   "Dropbox",
+   "Account Executive, Growth",
+   "https://jobs.dropbox.com/listing/8487913?gh_jid=8487913",
+   "2026-12-17T09:33:59-05:00"
+  ],
+  [
+   "Pinterest",
+   "Sales Financial Analyst II",
+   "https://www.pinterestcareers.com/jobs/?gh_jid=8474621",
+   "2026-12-17T13:49:08-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Product Manager - Order Quality",
+   "https://instacart.careers/job/?gh_jid=8499296",
+   "2026-12-17T15:18:00-05:00"
+  ],
+  [
+   "Instacart",
+   "Senior Product Manager - Order Quality",
+   "https://instacart.careers/job/?gh_jid=8499294",
+   "2026-12-17T15:17:58-05:00"
+  ],
+  [
+   "GitLab",
+   "Ecosystem Sales Manager, Named",
+   "https://job-boards.greenhouse.io/gitlab/jobs/8989582002",
+   "2026-12-17T13:46:35-05:00"
+  ],
+  [
+   "GitLab",
+   "Ecosystem Sales Manager, Scale",
+   "https://job-boards.greenhouse.io/gitlab/jobs/8989579002",
+   "2026-12-17T13:42:15-05:00"
+  ],
+  [
+   "GitLab",
+   "Engineering Manager, Architecture Engineering",
+   "https://job-boards.greenhouse.io/gitlab/jobs/8976624002",
+   "2026-12-17T11:15:32-05:00"
+  ],
+  [
+   "GitLab",
+   "Solutions Architect - PubSec",
+   "https://job-boards.greenhouse.io/gitlab/jobs/8988862002",
+   "2026-12-17T12:27:38-05:00"
+  ],
+  [
+   "GitLab",
+   "Staff Product Manager - Continuous Deployment",
+   "https://job-boards.greenhouse.io/gitlab/jobs/8982507002",
+   "2026-12-18T00:02:55-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Analyst Relations Director",
+   "https://boards.greenhouse.io/cloudflare/jobs/8495039?gh_jid=8495039",
+   "2026-12-17T12:49:48-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Customer Engineering Manager, Majors",
+   "https://boards.greenhouse.io/cloudflare/jobs/8495615?gh_jid=8495615",
+   "2026-12-17T16:39:23-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Principal Oracle Finance Lead",
+   "https://boards.greenhouse.io/cloudflare/jobs/8496796?gh_jid=8496796",
+   "2026-12-17T12:25:02-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Director, Alliances, Cloud & Platform Partnerships",
+   "https://boards.greenhouse.io/cloudflare/jobs/8487897?gh_jid=8487897",
+   "2026-12-17T09:52:56-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Named Account Executive, Digital Natives",
+   "https://boards.greenhouse.io/cloudflare/jobs/7493493?gh_jid=7493493",
+   "2026-12-17T17:20:49-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Territory Account Executive, iGaming (ASEAN) - 2027",
+   "https://boards.greenhouse.io/cloudflare/jobs/8355470?gh_jid=8355470",
+   "2026-12-17T20:42:23-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Territory Account Executive, iGaming (Philippines)",
+   "https://boards.greenhouse.io/cloudflare/jobs/8485020?gh_jid=8485020",
+   "2026-12-18T00:50:51-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Senior Territory Account Executive, iGaming (Taiwan)",
+   "https://boards.greenhouse.io/cloudflare/jobs/8484185?gh_jid=8484185",
+   "2026-12-18T00:51:47-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Technical Accounting Analyst (Infrastructure)",
+   "https://boards.greenhouse.io/cloudflare/jobs/8485088?gh_jid=8485088",
+   "2026-12-18T00:11:11-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Territory Account Executive, Digital Natives",
+   "https://boards.greenhouse.io/cloudflare/jobs/8499831?gh_jid=8499831",
+   "2026-12-17T17:54:00-05:00"
+  ],
+  [
+   "Datadog",
+   "Field Marketing Manager (TOLA)",
+   "https://careers.datadoghq.com/detail/8473467/?gh_jid=8473467",
+   "2026-12-17T13:29:58-05:00"
+  ],
+  [
+   "Datadog",
+   "Legal Operations Analyst",
+   "https://careers.datadoghq.com/detail/8494463/?gh_jid=8494463",
+   "2026-12-17T09:19:32-05:00"
+  ],
+  [
+   "Datadog",
+   "Manager, Commercial Sales",
+   "https://careers.datadoghq.com/detail/8487508/?gh_jid=8487508",
+   "2026-12-17T09:31:36-05:00"
+  ],
+  [
+   "MongoDB",
+   "2027 - Legal Intern, Dublin",
+   "https://www.mongodb.com/careers/job/?gh_jid=8313416",
+   "2026-12-17T11:23:21-05:00"
+  ],
+  [
+   "MongoDB",
+   "Executive Assistant",
+   "https://www.mongodb.com/careers/job/?gh_jid=8474102",
+   "2026-12-17T10:16:20-05:00"
+  ],
+  [
+   "MongoDB",
+   "Regional Director, Enterprise",
+   "https://www.mongodb.com/careers/job/?gh_jid=8500222",
+   "2026-12-18T03:17:36-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Manager, Partner Sales Programs and Offerings",
+   "https://www.mongodb.com/careers/job/?gh_jid=8499562",
+   "2026-12-17T16:30:08-05:00"
+  ],
+  [
+   "MongoDB",
+   "Senior Software Engineer, Atlas Clusters",
+   "https://www.mongodb.com/careers/job/?gh_jid=8486016",
+   "2026-12-17T20:05:21-05:00"
+  ],
+  [
+   "MongoDB",
+   "Solutions Architect",
+   "https://www.mongodb.com/careers/job/?gh_jid=8484336",
+   "2026-12-18T00:47:51-05:00"
+  ],
+  [
+   "Twilio",
+   "Principal Product Manager",
+   "https://job-boards.greenhouse.io/twilio/jobs/8499302",
+   "2026-12-17T17:51:49-05:00"
+  ],
+  [
+   "Twilio",
+   "Senior Program Manager - Disaster Recovery",
+   "https://job-boards.greenhouse.io/twilio/jobs/8494787",
+   "2026-12-17T16:46:35-05:00"
+  ],
+  [
+   "Twilio",
+   "Staff Product Designer",
+   "https://job-boards.greenhouse.io/twilio/jobs/8316004",
+   "2026-12-17T12:27:53-05:00"
+  ],
+  [
+   "Palantir",
+   "Software Engineer - Connectivity Platform and Product",
+   "https://jobs.lever.co/palantir/3fad64c5-8560-483b-a73e-c34dec2fda7b",
+   "2026-12-17T14:31:53.277000Z"
+  ],
+  [
+   "Scale AI",
+   "European Enterprise Lead",
+   "https://job-boards.greenhouse.io/scaleai/jobs/4765385005",
+   "2026-12-17T13:07:24-05:00"
+  ],
+  [
+   "Asana",
+   "Senior Security Engineer, Threat Response",
+   "https://www.asana.com/jobs/apply/8221780?gh_jid=8221780",
+   "2026-12-17T11:59:32-05:00"
+  ],
+  [
+   "Duolingo",
+   "Creator & Social Marketing Manager",
+   "https://careers.duolingo.com/jobs/8990927002?gh_jid=8990927002",
+   "2026-12-17T13:01:02-05:00"
+  ],
+  [
+   "Duolingo",
+   "Senior Growth Marketing Manager, Japan",
+   "https://careers.duolingo.com/jobs/8990736002?gh_jid=8990736002",
+   "2026-12-17T11:47:10-05:00"
+  ],
+  [
+   "Lyft",
+   "Claims Partner Manager",
+   "https://app.careerpuck.com/job-board/lyft/job/8989760002?gh_jid=8989760002",
+   "2026-12-17T09:47:01-05:00"
+  ],
+  [
+   "Lyft",
+   "Customs Compliance Manager",
+   "https://app.careerpuck.com/job-board/lyft/job/8989764002?gh_jid=8989764002",
+   "2026-12-17T18:42:58-05:00"
+  ],
+  [
+   "Lyft",
+   "Executive Business Partner",
+   "https://app.careerpuck.com/job-board/lyft/job/8989741002?gh_jid=8989741002",
+   "2026-12-17T17:05:40-05:00"
+  ],
+  [
+   "Lyft",
+   "Staff Data Scientist, Rider Experience",
+   "https://app.careerpuck.com/job-board/lyft/job/8988738002?gh_jid=8988738002",
+   "2026-12-17T15:07:37-05:00"
+  ],
+  [
+   "Lyft",
+   "Staff Data Scientist, Rider Experience",
+   "https://app.careerpuck.com/job-board/lyft/job/8989165002?gh_jid=8989165002",
+   "2026-12-17T15:07:39-05:00"
+  ],
+  [
+   "Affirm",
+   "Revenue Operations Lead (Compensation)",
+   "https://job-boards.greenhouse.io/affirm/jobs/8233608003",
+   "2026-12-17T13:04:44-05:00"
+  ],
+  [
+   "Affirm",
+   "Revenue Operations Lead (Compensation)",
+   "https://job-boards.greenhouse.io/affirm/jobs/8233606003",
+   "2026-12-17T13:04:29-05:00"
+  ],
+  [
+   "Affirm",
+   "Senior Director, Revenue Enablement",
+   "https://job-boards.greenhouse.io/affirm/jobs/8238129003",
+   "2026-12-17T18:12:27-05:00"
+  ],
+  [
+   "Affirm",
+   "Staff Technical Account Manager",
+   "https://job-boards.greenhouse.io/affirm/jobs/8232056003",
+   "2026-12-17T09:59:21-05:00"
+  ],
+  [
+   "Affirm",
+   "Staff Technical Account Manager",
+   "https://job-boards.greenhouse.io/affirm/jobs/8232058003",
+   "2026-12-17T09:59:23-05:00"
+  ],
+  [
+   "Perplexity",
+   "Head of Channel Partnerships, Resellers & SIs",
+   "https://jobs.ashbyhq.com/Perplexity/0205dea3-f7dd-4f16-81a0-34538b8390c8",
+   "2026-12-17T22:20:56.200+00:00"
+  ],
+  [
+   "Perplexity",
+   "Sr. Technical Recruiter",
+   "https://jobs.ashbyhq.com/Perplexity/cb38c5e7-b3ec-449c-ab4b-b749cc735863",
+   "2026-12-18T09:34:30.790+00:00"
+  ],
+  [
+   "Perplexity",
+   "Sovereign AI Lead, Europe & UK",
+   "https://jobs.ashbyhq.com/Perplexity/f047cb7c-f736-45fd-90fe-731ab61a8264",
+   "2026-12-17T22:36:20.546+00:00"
+  ],
+  [
+   "Perplexity",
+   "Head of Fintech Partnerships",
+   "https://jobs.ashbyhq.com/Perplexity/1946c126-3af8-4a5d-8bac-f13f398f0e66",
+   "2026-12-17T22:25:02.235+00:00"
+  ],
+  [
+   "Perplexity",
+   "Technical Partnerships Lead",
+   "https://jobs.ashbyhq.com/Perplexity/c31bb807-030d-4e17-af7b-c9b03950a820",
+   "2026-12-17T22:29:46.789+00:00"
+  ],
+  [
+   "Perplexity",
+   "AI Partnerships Lead",
+   "https://jobs.ashbyhq.com/Perplexity/72fffe1a-8425-451a-a630-8671eb2a4a3a",
+   "2026-12-17T22:32:40.870+00:00"
+  ],
+  [
+   "Elastic",
+   "Digital Marketing Manager - Global",
+   "https://jobs.elastic.co/jobs?gh_jid=8496981&gh_jid=8496981",
+   "2026-12-17T16:18:57-05:00"
+  ],
+  [
+   "Elastic",
+   "Enterprise Account Executive - Chicago, IL",
+   "https://jobs.elastic.co/jobs?gh_jid=8498362&gh_jid=8498362",
+   "2026-12-17T10:32:08-05:00"
+  ],
+  [
+   "Elastic",
+   "Partner Revenue Strategy & Operations Manager",
+   "https://jobs.elastic.co/jobs?gh_jid=8487240&gh_jid=8487240",
+   "2026-12-17T12:03:55-05:00"
+  ],
+  [
+   "Elastic",
+   "Regional Vice President",
+   "https://jobs.elastic.co/jobs?gh_jid=8498927&gh_jid=8498927",
+   "2026-12-17T13:55:23-05:00"
+  ],
+  [
+   "Okta",
+   "Director, Product Marketing - Analyst Relations & Market Influence",
+   "https://www.okta.com/company/careers/job-listing/?gh_jid=8497263",
+   "2026-12-17T12:46:41-05:00"
+  ],
+  [
+   "Okta",
+   "Partner Marketing Manager, Cloud Service Providers",
+   "https://www.okta.com/company/careers/job-listing/?gh_jid=8497261",
+   "2026-12-17T16:34:04-05:00"
+  ],
+  [
+   "Okta",
+   "Partner Marketing Manager, GSI/SI, Solution Providers",
+   "https://www.okta.com/company/careers/job-listing/?gh_jid=8500028",
+   "2026-12-17T21:31:23-05:00"
+  ],
+  [
+   "Okta",
+   "Principal, Product Strategy",
+   "https://www.okta.com/company/careers/job-listing/?gh_jid=8495217",
+   "2026-12-17T15:12:42-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Blueprint Activation Engineer",
+   "https://www.okta.com/company/careers/job-listing/?gh_jid=8494258",
+   "2026-12-17T16:04:10-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Software Engineer",
+   "https://www.okta.com/company/careers/job-listing/?gh_jid=8356549",
+   "2026-12-17T13:58:39-05:00"
+  ],
+  [
+   "Samsara",
+   "Applied Product Manager, AI Agents",
+   "https://www.samsara.com/company/careers/roles/8439071?gh_jid=8439071",
+   "2026-12-17T14:18:01-05:00"
+  ],
+  [
+   "Samsara",
+   "Head of Machine Learning - Perception and Detections",
+   "https://www.samsara.com/company/careers/roles/8429945?gh_jid=8429945",
+   "2026-12-17T18:44:38-05:00"
+  ],
+  [
+   "Samsara",
+   "Regional Sales Director, Asset Tags, Product Specialists",
+   "https://www.samsara.com/company/careers/roles/8498830?gh_jid=8498830",
+   "2026-12-17T16:02:37-05:00"
+  ],
+  [
+   "Samsara",
+   "Regional Sales Director, Connected Asset Maintenance, Product Specialists",
+   "https://www.samsara.com/company/careers/roles/8498772?gh_jid=8498772",
+   "2026-12-17T16:02:01-05:00"
+  ],
+  [
+   "Samsara",
+   "Scaled Implementation Consultant, Canada",
+   "https://www.samsara.com/company/careers/roles/8498922?gh_jid=8498922",
+   "2026-12-17T19:32:28-05:00"
+  ],
+  [
+   "Samsara",
+   "Senior Applied Scientist",
+   "https://www.samsara.com/company/careers/roles/8430045?gh_jid=8430045",
+   "2026-12-17T12:22:20-05:00"
+  ],
+  [
+   "Samsara",
+   "Senior Applied Scientist",
+   "https://www.samsara.com/company/careers/roles/8498750?gh_jid=8498750",
+   "2026-12-17T12:22:22-05:00"
+  ],
+  [
+   "Samsara",
+   "Technical Recruiter",
+   "https://www.samsara.com/company/careers/roles/8486458?gh_jid=8486458",
+   "2026-12-17T14:55:27-05:00"
+  ],
+  [
+   "Roblox",
+   "[2027] Analytics Data Product Intern",
+   "https://careers.roblox.com/jobs/8347779?gh_jid=8347779",
+   "2026-12-17T19:23:06-05:00"
+  ],
+  [
+   "Roblox",
+   "Quality Analyst",
+   "https://careers.roblox.com/jobs/8443993?gh_jid=8443993",
+   "2026-12-18T02:14:04-05:00"
+  ],
+  [
+   "Roblox",
+   "Security Software Engineer Technical Lead - Threat Vulnerability Management",
+   "https://careers.roblox.com/jobs/8440816?gh_jid=8440816",
+   "2026-12-17T17:38:13-05:00"
+  ],
+  [
+   "Roblox",
+   "Senior Network Reliability Engineer - Physical",
+   "https://careers.roblox.com/jobs/8440680?gh_jid=8440680",
+   "2026-12-17T18:17:45-05:00"
+  ],
+  [
+   "Squarespace",
+   "Executive Assistant, Engineering & Product",
+   "http://www.squarespace.com/about/careers?gh_jid=8498112",
+   "2026-12-17T09:21:20-05:00"
+  ],
+  [
+   "Vercel",
+   "Account Executive, Startups, Activations",
+   "https://job-boards.greenhouse.io/vercel/jobs/6298893004",
+   "2026-12-17T16:37:58-05:00"
+  ],
+  [
+   "Vercel",
+   "Account Executive, Startups, Activations",
+   "https://job-boards.greenhouse.io/vercel/jobs/5752958004",
+   "2026-12-17T14:18:35-05:00"
+  ],
+  [
+   "Vercel",
+   "Senior Partner Manager",
+   "https://job-boards.greenhouse.io/vercel/jobs/6297106004",
+   "2026-12-17T17:12:21-05:00"
+  ]
+ ],
+ "relisted": [
+  [
+   "Anthropic",
+   "Accounting Analytics & BI Engineer",
+   "2026-11-04T11:39:44-05:00"
+  ],
+  [
+   "Anthropic",
+   "Head of APAC Recruiting",
+   "2026-09-02T03:47:45-04:00"
+  ],
+  [
+   "Stripe",
+   "Benefits Program Manager, EMEA",
+   "2026-09-15T07:05:28-04:00"
+  ],
+  [
+   "Stripe",
+   "Customer Support Specialist, Clerky",
+   "2026-10-28T10:28:34-04:00"
+  ],
+  [
+   "Stripe",
+   "Engineering Manager, Collaboration Engineering",
+   "2026-11-16T10:33:12-05:00"
+  ],
+  [
+   "Stripe",
+   "Sales Manager, Startups - Hunter",
+   "2026-09-17T14:04:16-04:00"
+  ],
+  [
+   "Airbnb",
+   "Senior Program Operations Manager",
+   "2026-11-30T12:15:28-05:00"
+  ],
+  [
+   "Databricks",
+   "Delivery Solutions Architect Manager - Public Sector, DHS, DOD & IC",
+   "2026-08-26T15:49:58-04:00"
+  ],
+  [
+   "Databricks",
+   "Deployment Strategist - AMER Industries",
+   "2026-12-04T17:18:55-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (FDE) - Manufacturing",
+   "2026-04-03T17:46:09-04:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Forward Deployed Engineer (FDE) - Manufacturing",
+   "2025-12-17T13:09:09-05:00"
+  ],
+  [
+   "Databricks",
+   "Sr. Technical Program Manager, FDE - Public Sector",
+   "2026-08-31T12:43:26-04:00"
+  ],
+  [
+   "Databricks",
+   "Strategic Core Account Executive",
+   "2026-11-09T11:59:29-05:00"
+  ],
+  [
+   "Robinhood",
+   "Customer Experience Representative, Executive Office",
+   "2026-06-23T10:23:45-04:00"
+  ],
+  [
+   "Dropbox",
+   "Director of Product Design",
+   "2026-12-07T20:32:20-05:00"
+  ],
+  [
+   "Dropbox",
+   "Director of Product Design",
+   "2026-12-07T20:32:22-05:00"
+  ],
+  [
+   "Dropbox",
+   "Research Operations Lead",
+   "2026-12-02T19:36:43-05:00"
+  ],
+  [
+   "Dropbox",
+   "Research Operations Lead",
+   "2026-12-02T19:36:40-05:00"
+  ],
+  [
+   "Pinterest",
+   "Payroll Analyst, EMEA & APAC",
+   "2026-12-03T11:29:46-05:00"
+  ],
+  [
+   "Pinterest",
+   "Software Engineer II, Backend",
+   "2024-08-22T15:10:20-04:00"
+  ],
+  [
+   "Pinterest",
+   "Sr. Software Engineer, Backend",
+   "2023-12-15T14:26:24-05:00"
+  ],
+  [
+   "Instacart",
+   "Security Incident Manager",
+   "2026-11-12T12:03:36-05:00"
+  ],
+  [
+   "Cloudflare",
+   "Network Security Engineer",
+   "2026-09-02T08:58:38-04:00"
+  ],
+  [
+   "MongoDB",
+   "Account Development Representative - English Speaking (SDR/BDR)",
+   "2026-10-22T03:55:06-04:00"
+  ],
+  [
+   "Twilio",
+   "Software Engineer (L2) Messaging Channels Team",
+   "2026-10-13T15:12:15-04:00"
+  ],
+  [
+   "Affirm",
+   "Staff Software Engineer, Backend (Online Storage)",
+   "2026-08-10T18:39:50-04:00"
+  ],
+  [
+   "Affirm",
+   "Staff Software Engineer, Backend (Online Storage)",
+   "2026-08-10T18:39:50-04:00"
+  ],
+  [
+   "Elastic",
+   "Enterprise Account Executive",
+   "2026-09-18T06:02:03-04:00"
+  ],
+  [
+   "Okta",
+   "Director, Content Strategy & Messaging",
+   "2026-11-25T11:32:18-05:00"
+  ],
+  [
+   "Okta",
+   "Finance Manager, Products & Technology",
+   "2026-06-04T12:58:46-04:00"
+  ],
+  [
+   "Okta",
+   "Principal People Business Partner",
+   "2026-12-09T11:10:44-05:00"
+  ],
+  [
+   "Okta",
+   "Principal People Business Partner",
+   "2026-12-09T14:57:01-05:00"
+  ],
+  [
+   "Okta",
+   "Staff Federal Security Compliance Analyst - Classified Programs (TS/SCI)",
+   "2026-09-14T11:32:13-04:00"
+  ],
+  [
+   "Samsara",
+   "Account Executive, Mid-Market - DACH",
+   "2026-11-17T09:24:38-05:00"
+  ],
+  [
+   "Samsara",
+   "Account Validation Specialist (CDMX)",
+   "2026-11-17T18:25:32-05:00"
+  ],
+  [
+   "Samsara",
+   "Mid Market Account Executive - Benelux",
+   "2026-11-03T08:33:59-05:00"
+  ],
+  [
+   "Samsara",
+   "Mid-Market Account Executive - UK&I",
+   "2026-11-17T15:19:53-05:00"
+  ],
+  [
+   "Samsara",
+   "Mid-Market Sales Engineer",
+   "2026-12-02T12:06:02-05:00"
+  ],
+  [
+   "Samsara",
+   "Regional Sales Director, Enterprise Select",
+   "2026-12-02T17:40:36-05:00"
+  ],
+  [
+   "Samsara",
+   "Sales Engineer, SE Desk- Mexico",
+   "2026-11-17T14:59:05-05:00"
+  ],
+  [
+   "Samsara",
+   "Technical Account Manager (Mexico)",
+   "2026-11-17T19:21:24-05:00"
+  ],
+  [
+   "Roblox",
+   "Principal Software Engineer - Compute (Kubernetes)",
+   "2026-06-24T15:16:13-04:00"
+  ],
+  [
+   "Roblox",
+   "Senior Technical Program Manager: Privacy",
+   "2026-11-06T12:37:28-05:00"
+  ],
+  [
+   "Vercel",
+   "Majors Account Executive, DACH",
+   "2026-04-10T10:32:48-04:00"
+  ],
+  [
+   "Vercel",
+   "Software Engineer, Trust & Safety",
+   "2026-02-02T00:12:15-05:00"
+  ]
+ ]
+}
