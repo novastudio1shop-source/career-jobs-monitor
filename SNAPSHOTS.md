@@ -77,7 +77,7 @@ Same 37 companies, compared job by job (by posting id) between Dec 12 07:28 UTC 
 Same 37 companies (content/daily_new.py; data in content/new-20261216-0405_20261217-1331.json). A job counts as new only if its id is new and its own posting date is inside the window.
 
 - 165 new postings; 63 more new ids were re-listed older jobs and are left out. 225 posting ids taken down.
-- New sales roles (account executive, SDR/BDR, business development, account manager): 27. Most: Stripe 6, Cloudflare 3, Datadog 3, Elastic 2, GitLab 2, Okta 2, Ramp 2.
+- New sales roles (account executive, SDR/BDR, business development, account manager): 27. Most: Stripe 6, Cloudflare 3, Datadog 3, Elastic 2, GitLab 2, Okta 2, Ramp 2. (Correction 2026-12-19: one of the 27, Ramp's "Senior Business Systems Analyst, Post-Sales", is not a sales role; with post-sales titles excluded it is 26, Ramp 1. The rule is stricter from Dec 19 on.)
 - Most new postings overall: OpenAI 18, Anthropic 15, Elastic 15, Stripe 14, Databricks 13, Cloudflare 12, Airbnb 8, Datadog 8.
 - By type (a title can count twice): engineering 52, sales 27, customer success and support 18, AI/ML/research 13, product and design 9, marketing 6.
 
@@ -89,3 +89,12 @@ Same 37 companies (content/daily_new.py; data in content/new-20261217-1331_20261
 - New sales roles: 25. Most: Cloudflare 5, OpenAI 3, Affirm 2, GitLab 2, Samsara 2, Vercel 2.
 - Most new postings overall: OpenAI 22, Airbnb 10, Cloudflare 10, Samsara 8, Anthropic 6, Stripe 6, MongoDB 6, Perplexity 6.
 - By type (a title can count twice): engineering 28, sales / account exec 25, product / design 11, marketing 10, ai / ml / research 9, customer success / support 8.
+
+## New postings, Dec 18 10:00 to Dec 19 10:00 UTC
+
+Same 37 companies (content/daily_new.py; data in content/new-20261218-1000_20261219-1000.json). A job counts as new only if its id is new and its own posting date is inside the window. Sales titles now exclude "post-sales".
+
+- 151 new postings; 25 more newly appearing ids had an older posting date and are left out. 166 posting ids taken down.
+- New sales roles: 13. Most: Elastic 4, Airbnb 2, MongoDB 2, Roblox 2; Databricks, GitLab, Perplexity 1 each.
+- Most new postings overall: OpenAI 27, Elastic 14, Anthropic 13, Airbnb 12, Brex 9, GitLab 9, Roblox 9, Stripe 7.
+- By type (a title can count twice): engineering 51, customer success / support 21, AI / ML / research 19, sales / account exec 13, product / design 6, marketing 4.

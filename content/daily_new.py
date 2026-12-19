@@ -16,7 +16,7 @@ src = open("content/hiring_snapshot.py", encoding="utf-8").read()
 COMPANIES = eval(re.search(r"COMPANIES = (\[.*?\])", src, re.S).group(1))
 sys.argv = sys.argv_saved
 
-CATS = {"Sales / account exec": r"\b(account executive|sales|sdr|bdr|business development|account manager)\b",
+CATS = {"Sales / account exec": r"\b(account executive|(?<!post-)sales|sdr|bdr|business development|account manager)\b",
         "Engineering": r"\b(engineer|developer|sre|devops|architect)\b",
         "AI / ML / research": r"\b(machine learning|ml|ai|research)\b",
         "Customer success / support": r"\b(customer success|support|solutions)\b",
