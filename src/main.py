@@ -22,6 +22,9 @@ _BOARD_URLS = {"greenhouse": "https://boards.greenhouse.io/{}", "lever": "https:
 
 
 def board_url(ats, slug):
+    if ats == "workday" and "/" in slug:  # slug is "tenant.wdN/site"
+        host, site = slug.split("/", 1)
+        return f"https://{host}.myworkdayjobs.com/{site}"
     return _BOARD_URLS.get(ats, "{}").format(slug)
 
 

@@ -573,6 +573,7 @@ def parse_target(raw: str):
 # Checked by hand: board name and job links belong to the company named on the left.
 KNOWN_BOARDS = {
     "gong": ("greenhouse", "gongio"),  # plain "gong" hits an unrelated "GONG" board on Recruitee
+    "postman": ("workday", "postman.wd108/careers"),  # linked from postman.com/company/careers
 }
 
 DETECT_ORDER = ["greenhouse", "lever", "ashby", "workable", "recruitee", "personio", "smartrecruiters"]
@@ -585,13 +586,12 @@ def fetch_company(raw: str, details: bool, ats_hint: str | None = None,
     ats, slug = parse_target(raw)
     if ats_hint and not ats:
         ats = ats_hint
+    if not ats and slug.strip().lower() in KNOWN_BOARDS:
+        ats, slug = KNOWN_BOARDS[slug.strip().lower()]
     if ats == "workday":
         return ats, slug, workday(slug, details, limit=workday_limit, search=workday_search, known=workday_known)
     if ats:
         return ats, slug, FETCHERS[ats](slug, details)
-    known = KNOWN_BOARDS.get(slug.strip().lower())
-    if known:
-        return known[0], known[1], FETCHERS[known[0]](known[1], details)
     tried = []
     for name in DETECT_ORDER:
         for cand in dict.fromkeys([slug, slug.lower(), slug.replace(" ", ""), slug.replace(" ", "-").lower()]):
