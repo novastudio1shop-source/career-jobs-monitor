@@ -12,7 +12,7 @@ COMPANIES = ["greenhouse:anthropic","ashby:openai","greenhouse:stripe","greenhou
  "greenhouse:scaleai","ashby:linear","ashby:vercel","greenhouse:asana","greenhouse:duolingo","greenhouse:lyft",
  "greenhouse:affirm","greenhouse:brex","ashby:deel","ashby:perplexity","ashby:cursor","greenhouse:elastic",
  "greenhouse:okta","greenhouse:samsara","greenhouse:roblox","greenhouse:squarespace","ashby:replit","lever:spotify",
- "ashby:supabase","greenhouse:vercel","greenhouse:grammarly","greenhouse:canva","ashby:mistral","greenhouse:hubspot"]
+ "ashby:supabase","greenhouse:vercel","greenhouse:grammarly","smartrecruiters:canva","ashby:mistral","greenhouse:hubspotjobs"]
 
 def one(c):
     try:
