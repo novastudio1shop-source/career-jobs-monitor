@@ -592,20 +592,23 @@ def fetch_company(raw: str, details: bool, ats_hint: str | None = None,
         return ats, slug, workday(slug, details, limit=workday_limit, search=workday_search, known=workday_known)
     if ats:
         return ats, slug, FETCHERS[ats](slug, details)
-    tried = []
+    # A plain name can exist on several systems (e.g. "ramp": a 1-job "RAMP" board on Greenhouse
+    # and Ramp's real board on Ashby). Check every system and keep the board with the most jobs.
+    tried, found = [], []
     for name in DETECT_ORDER:
         for cand in dict.fromkeys([slug, slug.lower(), slug.replace(" ", ""), slug.replace(" ", "-").lower()]):
             try:
                 jobs = FETCHERS[name](cand, details)
-            except NotFound:
-                tried.append(f"{name}:{cand}")
-                continue
             except Exception:
                 tried.append(f"{name}:{cand}")
                 continue
             if jobs:
-                return name, cand, jobs
+                found.append((len(jobs), -DETECT_ORDER.index(name), name, cand, jobs))
+                break
             tried.append(f"{name}:{cand} (empty)")
+    if found:
+        _, _, name, cand, jobs = max(found, key=lambda f: (f[0], f[1]))
+        return name, cand, jobs
     # Second pass: common board-name variants (e.g. HubSpot's Greenhouse board is "hubspotjobs").
     base = slug.replace(" ", "").lower()
     for name in ("greenhouse", "lever", "ashby"):
