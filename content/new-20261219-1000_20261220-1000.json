@@ -1,0 +1,290 @@
+{
+ "from": "20261219-1000",
+ "to": "20261220-1000",
+ "companiesCompared": 39,
+ "failed": [
+  "ashby:vercel",
+  "ashby:deel",
+  "ashby:cursor",
+  "lever:spotify",
+  "greenhouse:grammarly",
+  "ashby:mistral"
+ ],
+ "added": 2,
+ "newIdOldDate": 3,
+ "removed": 12,
+ "cats": [
+  [
+   "Engineering",
+   1
+  ]
+ ],
+ "salesBy": [],
+ "perCompany": [
+  {
+   "company": "Anthropic",
+   "new": 1,
+   "removed": 0,
+   "open": 727
+  },
+  {
+   "company": "Roblox",
+   "new": 1,
+   "removed": 2,
+   "open": 257
+  },
+  {
+   "company": "Openai",
+   "new": 0,
+   "removed": 4,
+   "open": 904
+  },
+  {
+   "company": "Stripe",
+   "new": 0,
+   "removed": 0,
+   "open": 741
+  },
+  {
+   "company": "Airbnb",
+   "new": 0,
+   "removed": 0,
+   "open": 189
+  },
+  {
+   "company": "Databricks",
+   "new": 0,
+   "removed": 0,
+   "open": 745
+  },
+  {
+   "company": "Figma",
+   "new": 0,
+   "removed": 0,
+   "open": 152
+  },
+  {
+   "company": "Notion",
+   "new": 0,
+   "removed": 1,
+   "open": 172
+  },
+  {
+   "company": "Ramp",
+   "new": 0,
+   "removed": 0,
+   "open": 183
+  },
+  {
+   "company": "Discord",
+   "new": 0,
+   "removed": 0,
+   "open": 23
+  },
+  {
+   "company": "Reddit",
+   "new": 0,
+   "removed": 0,
+   "open": 175
+  },
+  {
+   "company": "Robinhood",
+   "new": 0,
+   "removed": 0,
+   "open": 215
+  },
+  {
+   "company": "Coinbase",
+   "new": 0,
+   "removed": 0,
+   "open": 221
+  },
+  {
+   "company": "Dropbox",
+   "new": 0,
+   "removed": 0,
+   "open": 78
+  },
+  {
+   "company": "Pinterest",
+   "new": 0,
+   "removed": 0,
+   "open": 129
+  },
+  {
+   "company": "Instacart",
+   "new": 0,
+   "removed": 0,
+   "open": 82
+  },
+  {
+   "company": "GitLab",
+   "new": 0,
+   "removed": 0,
+   "open": 228
+  },
+  {
+   "company": "Cloudflare",
+   "new": 0,
+   "removed": 1,
+   "open": 560
+  },
+  {
+   "company": "Datadog",
+   "new": 0,
+   "removed": 0,
+   "open": 392
+  },
+  {
+   "company": "MongoDB",
+   "new": 0,
+   "removed": 0,
+   "open": 455
+  },
+  {
+   "company": "Twilio",
+   "new": 0,
+   "removed": 0,
+   "open": 103
+  },
+  {
+   "company": "Palantir",
+   "new": 0,
+   "removed": 0,
+   "open": 315
+  },
+  {
+   "company": "Scale AI",
+   "new": 0,
+   "removed": 0,
+   "open": 152
+  },
+  {
+   "company": "Linear",
+   "new": 0,
+   "removed": 0,
+   "open": 32
+  },
+  {
+   "company": "Asana",
+   "new": 0,
+   "removed": 0,
+   "open": 116
+  },
+  {
+   "company": "Duolingo",
+   "new": 0,
+   "removed": 0,
+   "open": 61
+  },
+  {
+   "company": "Lyft",
+   "new": 0,
+   "removed": 0,
+   "open": 141
+  },
+  {
+   "company": "Affirm",
+   "new": 0,
+   "removed": 1,
+   "open": 218
+  },
+  {
+   "company": "Brex",
+   "new": 0,
+   "removed": 0,
+   "open": 283
+  },
+  {
+   "company": "Perplexity",
+   "new": 0,
+   "removed": 0,
+   "open": 152
+  },
+  {
+   "company": "Elastic",
+   "new": 0,
+   "removed": 1,
+   "open": 323
+  },
+  {
+   "company": "Okta",
+   "new": 0,
+   "removed": 0,
+   "open": 331
+  },
+  {
+   "company": "Samsara",
+   "new": 0,
+   "removed": 2,
+   "open": 312
+  },
+  {
+   "company": "Squarespace",
+   "new": 0,
+   "removed": 0,
+   "open": 20
+  },
+  {
+   "company": "Replit",
+   "new": 0,
+   "removed": 0,
+   "open": 33
+  },
+  {
+   "company": "Supabase",
+   "new": 0,
+   "removed": 0,
+   "open": 83
+  },
+  {
+   "company": "Vercel",
+   "new": 0,
+   "removed": 0,
+   "open": 82
+  },
+  {
+   "company": "Canva",
+   "new": 0,
+   "removed": 0,
+   "open": 39
+  },
+  {
+   "company": "HubSpot",
+   "new": 0,
+   "removed": 0,
+   "open": 31
+  }
+ ],
+ "new": [
+  [
+   "Anthropic",
+   "Finance Systems Integration Engineer",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5515771008",
+   "2026-12-19T16:47:23-05:00"
+  ],
+  [
+   "Roblox",
+   "General Manager, India",
+   "https://careers.roblox.com/jobs/8473879?gh_jid=8473879",
+   "2026-12-19T20:11:57-05:00"
+  ]
+ ],
+ "relisted": [
+  [
+   "Robinhood",
+   "Customer Experience Representative, Concierge",
+   "2026-05-27T13:34:57-04:00"
+  ],
+  [
+   "Samsara",
+   "Outbound Account Development Representative - UK",
+   "2026-11-18T06:51:17-05:00"
+  ],
+  [
+   "Samsara",
+   "Sr. Workplace Coordinator UK",
+   "2026-12-04T09:15:37-05:00"
+  ]
+ ]
+}

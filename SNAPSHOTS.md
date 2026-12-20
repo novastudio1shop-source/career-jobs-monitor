@@ -98,3 +98,10 @@ Same 37 companies (content/daily_new.py; data in content/new-20261218-1000_20261
 - New sales roles: 13. Most: Elastic 4, Airbnb 2, MongoDB 2, Roblox 2; Databricks, GitLab, Perplexity 1 each.
 - Most new postings overall: OpenAI 27, Elastic 14, Anthropic 13, Airbnb 12, Brex 9, GitLab 9, Roblox 9, Stripe 7.
 - By type (a title can count twice): engineering 51, customer success / support 21, AI / ML / research 19, sales / account exec 13, product / design 6, marketing 4.
+
+## New postings, Dec 19 10:00 to Dec 20 10:00 UTC (and the week Dec 16-20)
+
+39 companies compared (HubSpot and Canva added to the list; data in content/new-20261219-1000_20261220-1000.json).
+
+- A quiet Saturday: 2 new postings (Anthropic 1, Roblox 1), 0 sales roles; 3 older-dated ids left out; 12 posting ids taken down.
+- Week Dec 16 04:05 to Dec 20 10:00 UTC (four windows above, sales titles counted with the stricter rule that excludes post-sales): 461 new postings, 64 sales roles. Most sales roles: Cloudflare 8, Elastic 7, Stripe 6, GitLab 5, OpenAI 4, Datadog 4, MongoDB 4, Databricks 3, Airbnb 3. 136 older-dated ids left out, 622 posting ids taken down.
